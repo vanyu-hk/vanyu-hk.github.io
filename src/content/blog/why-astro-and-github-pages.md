@@ -3,6 +3,7 @@ title: "用 Astro + GitHub Pages 搭建零成本个人网站"
 description: "对比常见静态博客方案，聊聊为什么 Astro 搭配 GitHub Pages 非常适合现代个人博客，以及自动化构建的核心配置。"
 pubDate: 2026-12-18
 tags: ["技术", "Astro", "GitHub Pages"]
+category: "technology"
 ---
 
 如果想长期维护一个个人博客，**低心智负担**和**高可控性**是最核心的两个指标。如果每次写文章前都要先修服务器、升级数据库或者处理依赖冲突，写作热情很快就会被消磨殆尽。

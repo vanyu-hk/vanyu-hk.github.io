@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   estimateReadingTime,
   formatDateCN,
+  formatDateISO,
   getColumn,
   getPublishedPosts,
   type BlogPost,
@@ -30,8 +31,12 @@ interface Props {
 const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const topSections = headings.filter((h) => h.depth === 2);
 const readingTime = estimateReadingTime(post.body);
 const column = getColumn(post);
+const showUpdated =
+  post.data.updatedDate &&
+  formatDateISO(post.data.updatedDate) !== formatDateISO(post.data.pubDate);
 ---
 
 <BaseLayout
@@ -50,6 +55,14 @@ const column = getColumn(post);
           <time datetime={post.data.pubDate.toISOString()}>
             {formatDateCN(post.data.pubDate)}
           </time>
+          {
+            showUpdated && post.data.updatedDate && (
+              <>
+                <span class="meta-dot" aria-hidden="true" />
+                <span>更新于 {formatDateISO(post.data.updatedDate)}</span>
+              </>
+            )
+          }
           <span class="meta-dot" aria-hidden="true" />
           <span>{readingTime}</span>
         </div>
@@ -77,6 +90,21 @@ const column = getColumn(post);
               loading="eager"
             />
           </figure>
+        )
+      }
+
+      {
+        column.slug === 'ai' && topSections.length >= 2 && (
+          <nav class="bilingual-jump" aria-label="双语与来源快速跳转">
+            {topSections.map((section) => {
+              const label = section.text.includes('AI 早报') || section.text.includes('AI早报')
+                ? '中文早报'
+                : section.text.includes('一手来源')
+                  ? '一手来源'
+                  : 'English Brief';
+              return <a href={`#${section.slug}`} class="bilingual-jump-link">{label}</a>;
+            })}
+          </nav>
         )
       }
 
@@ -147,12 +175,18 @@ const column = getColumn(post);
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
 
-      // Copy button for code blocks
+      // Wrap code blocks so the copy button stays pinned during horizontal scroll
       document.querySelectorAll('.prose pre').forEach((pre) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+        pre.parentNode?.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'code-copy-btn';
         btn.textContent = '复制';
+        btn.setAttribute('aria-label', '复制代码');
         btn.addEventListener('click', async () => {
           const code = pre.querySelector('code')?.innerText || pre.innerText;
           try {
@@ -167,7 +201,32 @@ const column = getColumn(post);
             btn.textContent = '复制失败';
           }
         });
-        pre.appendChild(btn);
+        wrap.appendChild(btn);
+      });
+
+      // Wrap tables in a horizontal scroll container so narrow tables stay full-width
+      document.querySelectorAll('.prose table').forEach((table) => {
+        if (table.parentElement?.classList.contains('table-scroll')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        table.parentNode?.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+
+      // Open external prose links and full-size SVG links in a new tab cleanly
+      document.querySelectorAll('.prose a[href]').forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        if (/^https?:\/\//.test(href) || href.endsWith('.svg')) {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        }
+        if (
+          href.endsWith('.svg') &&
+          a.parentElement?.tagName === 'P' &&
+          a.parentElement.childNodes.length === 1
+        ) {
+          a.parentElement.classList.add('figure-action');
+        }
       });
 
       // Scroll-spy for TOC

@@ -3,6 +3,7 @@ title: "REALITY 流量异常：案例复盘与排查清单"
 description: "理解服务商与代理面板用量差异，定位异常来源并逐步止损。"
 pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
+category: "network"
 draft: false
 updatedDate: "2026-12-22"
 ---
@@ -13,14 +14,16 @@ updatedDate: "2026-12-22"
 
 总电表统计整间房，房间的小电表可能只统计一台设备。服务商流量与面板认证流量同样可能不同。
 
-![两个计量表为何不同？。服务商网卡用量和已认证会话不是同一口径](/images/network-guide/reality-traffic-troubleshooting.svg)
+![两个计量表为何不同？服务商网卡用量和已认证会话不是同一口径](/images/network-guide/reality-traffic-troubleshooting.svg)
 
 [查看清晰原图](/images/network-guide/reality-traffic-troubleshooting.svg)
 
 ## 为什么服务商用量可能高于代理面板
+
 REALITY 部署可能将未完成认证的连接转发至回落目标。这些连接不是已认证的用户会话，但仍可能经过网卡并计入服务商配额。账期、上下行、计量单位和覆盖范围也会导致差异。这是第三方案例的归纳，并非有人成功入侵某台服务器的证据。
 
 ## 先定位再止损
+
 1. 对齐服务商账期和网卡监控的起止时间、代理客户端统计。
 2. 排除备份、下载、测速、系统更新等合法流量。
 3. 利用授权的日志和网卡计数找出异常入口。只隔离已经确认异常的服务，保留备用管理渠道。
@@ -53,6 +56,7 @@ REALITY 部署可能将未完成认证的连接转发至回落目标。这些连
 ip -s link show dev eth0
 ss -s
 journalctl -u x-ui --since '15 minutes ago' --no-pager
+
 ```
 
 - 第一次收集 RX/TX 计数，五分钟后再收集；两次相减得到窗口增量。

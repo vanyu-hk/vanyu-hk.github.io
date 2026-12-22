@@ -2,10 +2,13 @@
 title: "Hy2 与 VLESS：协议区别、替代方案与对照测试"
 description: "从传输、验证、入口出口和实际性能理解常见代理协议。"
 pubDate: "2026-12-22"
-tags: ["VPS","网络","技术笔记"]
+tags: ["VPS", "网络", "技术笔记"]
+category: "network"
 draft: false
 updatedDate: "2026-12-22"
 ---
+
+> 本文整理自既有运维知识库，为公开脱敏版；原件与私密配置独立保留。
 
 ## 一分钟看懂
 
@@ -15,9 +18,7 @@ updatedDate: "2026-12-22"
 
 [查看清晰原图](/images/network-guide/hy2-vless-comparison.svg)
 
-**更新：2026 年 12 月 18 日｜VPS 与网络运维笔记**
-
-**结论：将 VLESS + REALITY 与 Hy2 平行对照，不急于替换。** 在本次案例中，VLESS 对照配置使用 TCP，Hy2 使用基于 UDP 的 QUIC。应以同一接入网络晚高峰的实际视频表现而非单次延迟决定。
+> **结论：将 VLESS + REALITY 与 Hy2 平行对照，不急于替换。** 在本次案例中，VLESS 对照配置使用 TCP，Hy2 使用基于 UDP 的 QUIC。应以同一接入网络晚高峰的实际视频表现而非单次延迟决定。
 
 ## 1. 先分清协议、传输和出口
 

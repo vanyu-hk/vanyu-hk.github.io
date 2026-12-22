@@ -1,12 +1,30 @@
 ---
-title: "AI早报｜Muse 登陆欧盟"
-description: "2026-12-08 VANYU AI 早报：双语正文、图解与一手来源。"
+title: "AI 早报｜Muse 登陆欧盟"
+description: "Meta Muse 面向欧盟开放，四家科技公司联合推进 AI 助手互通标准，Cohere 开源 14 语种转写模型，Grok Build 支持多人接力。"
 pubDate: "2026-12-08"
 tags: ["AI", "AI 早报"]
+category: "ai"
 draft: false
 featured: false
 cover: "/images/ai-briefing/2026-12-08/vanyu-ai-2026-12-08-zh.png"
-coverAlt: "AI早报｜Muse 登陆欧盟"
+coverAlt: "AI 早报｜Muse 登陆欧盟"
+---
+
+## AI 早报｜Muse 登陆欧盟
+
+![AI 早报｜Muse 登陆欧盟](/images/ai-briefing/2026-12-08/vanyu-ai-2026-12-08-zh.png)
+
+2026-12-08 · 过去24小时（北京时间 08:00 截止）
+
+1. **Meta Muse 登陆欧盟**：面向欧盟 18 岁及以上用户开放，可用手机或网页让它规划任务、跨应用执行。
+2. **四家公司提议让 AI 助手互通**：OpenAI、微软、英伟达和 Notion 承诺推进共享标准，让技能和指令有望跨工具复用。
+3. **Cohere 发布两款开放权重转写模型**：Transcribe 2 和 Nano 支持普通话等 14 种语言，并能自动识别语言、输出逐词时间戳。
+4. **Grok Build 支持多人接力**：符合权限的队友可在 Slack、GitHub 等共享场景补充背景，或调整同一个云端编码助手的任务。
+
+你最想试哪一项？
+
+*话题标签：AI早报 · 人工智能 · AI助手 · 语音转写*
+
 ---
 
 ## AI Briefing | Muse in the EU
@@ -22,22 +40,9 @@ December 8, 2026 · The past 24 hours, as of 08:00 Beijing time
 
 Which update would you try first?
 
-#AIBriefing #AIAgents #SpeechToText #TechNews
+*Topics: AIBriefing · AIAgents · SpeechToText · TechNews*
 
-## AI早报｜Muse 登陆欧盟
-
-![AI早报｜Muse 登陆欧盟](/images/ai-briefing/2026-12-08/vanyu-ai-2026-12-08-zh.png)
-
-2026-12-08 · 过去24小时（北京时间 08:00 截止）
-
-1. **Meta Muse 登陆欧盟**：面向欧盟 18 岁及以上用户开放，可用手机或网页让它规划任务、跨应用执行。
-2. **四家公司提议让 AI 助手互通**：OpenAI、微软、英伟达和 Notion 承诺推进共享标准，让技能和指令有望跨工具复用。
-3. **Cohere 发布两款开放权重转写模型**：Transcribe 2 和 Nano 支持普通话等 14 种语言，并能自动识别语言、输出逐词时间戳。
-4. **Grok Build 支持多人接力**：符合权限的队友可在 Slack、GitHub 等共享场景补充背景，或调整同一个云端编码助手的任务。
-
-你最想试哪一项？
-
-#AI早报 #人工智能 #AI助手 #语音转写
+---
 
 ## 一手来源 / Source audit
 

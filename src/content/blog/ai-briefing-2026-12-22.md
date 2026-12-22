@@ -1,12 +1,35 @@
 ---
-title: "AI早报｜Claude 5.6 上线"
-description: "2026-12-22 VANYU AI 早报：双语正文、图解与一手来源。"
+title: "AI 早报｜Claude 5.6 上线"
+description: "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6 并同步接入 Claude Code，FineRich 开源文档理解模型权重，MCP Python SDK 2.4.1 修复安全边界。"
 pubDate: "2026-12-22"
 tags: ["AI", "AI 早报"]
+category: "ai"
 draft: false
 featured: false
 cover: "/images/ai-briefing/2026-12-22/vanyu-ai-2026-12-22-zh.png"
-coverAlt: "AI早报｜Claude 5.6 上线"
+coverAlt: "AI 早报｜Claude 5.6 上线"
+---
+
+## AI 早报｜Claude 5.6 上线
+
+![AI 早报｜Claude 5.6 上线](/images/ai-briefing/2026-12-22/vanyu-ai-2026-12-22-zh.png)
+
+1. Claude Opus 5.6 和 Sonnet 5.6 上线了。用免费版 Claude 的话，默认就是 Sonnet 5.6。Claude Platform API 仍按每百万输入／输出 token 计费：Opus 4／20 美元，Sonnet 2／10 美元。北京时间 12 月 22 日 03:35 发布的 Claude Code 2.1.354 已加入这两款模型；企业版在 Claude Code 里需要管理员先启用。
+
+2. 北京时间 12 月 21 日 17:14 至 18:11，FineRich 公开了 4B、8B 和 27B 三档模型权重，专门读取扫描件、演示文稿、图表等文字密集的图片。这次是开放权重，不是上线托管服务。
+
+3. 北京时间 12 月 21 日 21:12，MCP Python SDK 2.4.1 发布。它会限制过长的日志，并更早拒绝嵌套过深的 JSON 请求。这是开发工具更新，不是新模型。
+
+**来源链接：**
+
+- <https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6>
+- <https://github.com/anthropics/claude-code/releases/tag/v2.1.354>
+- <https://github.com/inclusionAI/FineRich>
+- <https://huggingface.co/inclusionAI/finerich_27B>
+- <https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1>
+
+*话题标签：AI早报 · Claude · FineRich · MCP*
+
 ---
 
 ## AI Brief | Claude 5.6
@@ -19,33 +42,17 @@ coverAlt: "AI早报｜Claude 5.6 上线"
 
 3. MCP’s Python SDK 2.4.1 shipped at 21:12 Beijing time on Dec 21. The patch limits oversized log messages and rejects excessively nested JSON earlier in the request flow. It’s a developer update, not a new AI model.
 
-Sources:
-https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
-https://github.com/anthropics/claude-code/releases/tag/v2.1.354
-https://github.com/inclusionAI/FineRich
-https://huggingface.co/inclusionAI/finerich_27B
-https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1
+**Sources:**
 
-#AINews #Claude #FineRich #MCP
+- <https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6>
+- <https://github.com/anthropics/claude-code/releases/tag/v2.1.354>
+- <https://github.com/inclusionAI/FineRich>
+- <https://huggingface.co/inclusionAI/finerich_27B>
+- <https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1>
 
-## AI早报｜Claude 5.6 上线
+*Topics: AINews · Claude · FineRich · MCP*
 
-![AI早报｜Claude 5.6 上线](/images/ai-briefing/2026-12-22/vanyu-ai-2026-12-22-zh.png)
-
-1. Claude Opus 5.6 和 Sonnet 5.6 上线了。用免费版 Claude 的话，默认就是 Sonnet 5.6。Claude Platform API 仍按每百万输入／输出 token 计费：Opus 4／20 美元，Sonnet 2／10 美元。北京时间 12 月 22 日 03:35 发布的 Claude Code 2.1.354 已加入这两款模型；企业版在 Claude Code 里需要管理员先启用。
-
-2. 北京时间 12 月 21 日 17:14 至 18:11，FineRich 公开了 4B、8B 和 27B 三档模型权重，专门读取扫描件、演示文稿、图表等文字密集的图片。这次是开放权重，不是上线托管服务。
-
-3. 北京时间 12 月 21 日 21:12，MCP Python SDK 2.4.1 发布。它会限制过长的日志，并更早拒绝嵌套过深的 JSON 请求。这是开发工具更新，不是新模型。
-
-来源：
-https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
-https://github.com/anthropics/claude-code/releases/tag/v2.1.354
-https://github.com/inclusionAI/FineRich
-https://huggingface.co/inclusionAI/finerich_27B
-https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1
-
-#AI早报 #Claude #FineRich #MCP
+---
 
 ## 一手来源 / Source audit
 

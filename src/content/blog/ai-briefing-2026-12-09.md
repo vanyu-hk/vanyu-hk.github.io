@@ -1,12 +1,33 @@
 ---
-title: "AI早报｜Gemini 上线 Nano Banana 3"
-description: "2026-12-09 VANYU AI 早报：双语正文、图解与一手来源。"
+title: "AI 早报｜Gemini 上线 Nano Banana 3"
+description: "Gemini 推送 Nano Banana 3 图像编辑工具，Meta 发布 Muse Ember 1.1，微软提出前沿 AI 安全建议，Ai2 开源科研检索模型 SPECTER3。"
 pubDate: "2026-12-09"
 tags: ["AI", "AI 早报"]
+category: "ai"
 draft: false
 featured: false
 cover: "/images/ai-briefing/2026-12-09/vanyu-ai-2026-12-09-zh.png"
-coverAlt: "AI早报｜Gemini 上线 Nano Banana 3"
+coverAlt: "AI 早报｜Gemini 上线 Nano Banana 3"
+---
+
+## AI 早报｜Gemini 上线 Nano Banana 3
+
+![AI 早报｜Gemini 上线 Nano Banana 3](/images/ai-briefing/2026-12-09/vanyu-ai-2026-12-09-zh.png)
+
+过去 24 小时值得看的 4 条 AI 动态。统计截至 12 月 9 日 08:00（北京时间）。
+
+1. Gemini 上线 Nano Banana 3：新版图片工具开始推送：能单独编辑画面里的物体、保存自定义风格，还能直接生成透明背景。
+
+2. Meta 发布 Muse Ember 1.1：这款轻量多模态模型已上线 Muse Code 和 Meta Model API，面向代码、工具调用和文档处理。
+
+3. 微软提出前沿 AI 安全立法建议：白皮书建议政府评估先进模型，并设立高风险能力的法律限制。这是提议，不是已通过的法律。
+
+4. Ai2 发布科研检索模型 SPECTER3：这组嵌入模型面向论文和专利检索，并配套 SPECTER-Bench 来训练和评估检索系统。
+
+英文原文：Google、Meta、Microsoft、Ai2（链接见归档）。
+
+*话题标签：AI早报 · Gemini · NanoBanana3 · 科技资讯*
+
 ---
 
 ## Nano Banana 3 lands in Gemini
@@ -25,25 +46,9 @@ Four AI updates in 24 hours, through 08:00 Beijing time on Dec 9.
 
 Original sources: Google, Meta, Microsoft and Ai2 (links in the archive).
 
-#AI #Gemini #NanoBanana3 #MachineLearning
+*Topics: AI · Gemini · NanoBanana3 · MachineLearning*
 
-## AI早报｜Gemini 上线 Nano Banana 3
-
-![AI早报｜Gemini 上线 Nano Banana 3](/images/ai-briefing/2026-12-09/vanyu-ai-2026-12-09-zh.png)
-
-过去 24 小时值得看的 4 条 AI 动态。统计截至 12 月 9 日 08:00（北京时间）。
-
-1. Gemini 上线 Nano Banana 3：新版图片工具开始推送：能单独编辑画面里的物体、保存自定义风格，还能直接生成透明背景。
-
-2. Meta 发布 Muse Ember 1.1：这款轻量多模态模型已上线 Muse Code 和 Meta Model API，面向代码、工具调用和文档处理。
-
-3. 微软提出前沿 AI 安全立法建议：白皮书建议政府评估先进模型，并设立高风险能力的法律限制。这是提议，不是已通过的法律。
-
-4. Ai2 发布科研检索模型 SPECTER3：这组嵌入模型面向论文和专利检索，并配套 SPECTER-Bench 来训练和评估检索系统。
-
-英文原文：Google、Meta、Microsoft、Ai2（链接见归档）。
-
-#AI早报 #Gemini #NanoBanana3 #科技资讯
+---
 
 ## 一手来源 / Source audit
 

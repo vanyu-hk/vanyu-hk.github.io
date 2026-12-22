@@ -22,7 +22,7 @@ const {column, posts} = Astro.props;
         <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>{formatDateISO(post.data.pubDate)}</time>
         <div class="post-row-main column-post-main">
           <div>
-            <h2 class="post-row-title">{post.data.title}</h2>
+            <h3 class="post-row-title">{post.data.title}</h3>
             <p class="post-row-desc">{post.data.description}</p>
             <div class="tag-list">{post.data.tags.map(tag => <span class="tag"># {tag}</span>)}</div>
           </div>

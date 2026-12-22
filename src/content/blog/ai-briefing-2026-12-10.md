@@ -1,12 +1,32 @@
 ---
-title: "AI早报｜Gemini 办公智能体全球推送"
-description: "2026-12-10 VANYU AI 早报：双语正文、图解与一手来源。"
+title: "AI 早报｜Gemini 办公智能体全球推送"
+description: "Gemini 办公智能体向 Workspace 推送，Claude Explore 开启测试，Fireworks 开放无服务器 LoRA 托管，Hugging Face 发布 recall-eval。"
 pubDate: "2026-12-10"
 tags: ["AI", "AI 早报"]
+category: "ai"
 draft: false
 featured: false
 cover: "/images/ai-briefing/2026-12-10/vanyu-ai-2026-12-10-zh.png"
-coverAlt: "AI早报｜Gemini 办公智能体全球推送"
+coverAlt: "AI 早报｜Gemini 办公智能体全球推送"
+---
+
+## AI 早报｜Gemini 办公智能体全球推送
+
+![AI 早报｜Gemini 办公智能体全球推送](/images/ai-briefing/2026-12-10/vanyu-ai-2026-12-10-zh.png)
+
+12 月 10 日｜截至北京时间 08:00 的过去 24 小时
+
+1. Gemini 办公智能体向符合条件的 Workspace 套餐分批推送，团队 minis 进入预览。
+2. Claude Explore 网页和桌面测试版上线，团队可以找到同事共享的工具并复制修改。
+3. Fireworks 的无服务器 LoRA 托管正式开放，推理按 token 计费，空闲不收费。
+4. Hugging Face 发布 recall-eval，用英、中、葡文的 676 道题测试智能体能否找回正确的历史消息。
+
+活动雷达：NeurIPS 悉尼站持续至当地时间 12 月 12 日，10–11 日为主会日程。
+
+让 AI 跨应用办事，还是复用同事做好的工具，你更想先试哪个？
+
+*话题标签：AI早报 · Gemini · Claude · HuggingFace · NeurIPS*
+
 ---
 
 ## AI Brief | Gemini at Work
@@ -24,24 +44,9 @@ Event watch: NeurIPS Sydney continues through Dec 12, local time. Dec 10–11 ar
 
 Which change would you try first: the work agent or reusable team tools?
 
-#AIBrief #Gemini #Claude #HuggingFace #NeurIPS
+*Topics: AIBrief · Gemini · Claude · HuggingFace · NeurIPS*
 
-## AI早报｜Gemini 办公智能体全球推送
-
-![AI早报｜Gemini 办公智能体全球推送](/images/ai-briefing/2026-12-10/vanyu-ai-2026-12-10-zh.png)
-
-12 月 10 日｜截至北京时间 08:00 的过去 24 小时
-
-1. Gemini 办公智能体向符合条件的 Workspace 套餐分批推送，团队 minis 进入预览。
-2. Claude Explore 网页和桌面测试版上线，团队可以找到同事共享的工具并复制修改。
-3. Fireworks 的无服务器 LoRA 托管正式开放，推理按 token 计费，空闲不收费。
-4. Hugging Face 发布 recall-eval，用英、中、葡文的 676 道题测试智能体能否找回正确的历史消息。
-
-活动雷达：NeurIPS 悉尼站持续至当地时间 12 月 12 日，10–11 日为主会日程。
-
-让 AI 跨应用办事，还是复用同事做好的工具，你更想先试哪个？
-
-#AI早报 #Gemini #Claude #HuggingFace #NeurIPS
+---
 
 ## 一手来源 / Source audit
 

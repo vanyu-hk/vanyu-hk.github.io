@@ -111,7 +111,8 @@ const groups = getColumnGroups(posts);
   </div>
 
   <div id="archive-empty" class="empty-state" hidden>
-    没有找到匹配的文章，试试更换关键词或切换为「全部」。
+    <p style="margin: 0 0 14px;">当前筛选条件下没有匹配的文章。</p>
+    <button id="archive-reset-btn" type="button" class="btn btn-ghost">重置全部筛选</button>
   </div>
     </div>
   </div>
@@ -122,6 +123,8 @@ const groups = getColumnGroups(posts);
       const pills = Array.from(document.querySelectorAll('[data-filter-tag]'));
       const rows = Array.from(document.querySelectorAll('#archive-post-list .post-row'));
       const emptyEl = document.getElementById('archive-empty');
+      const resetBtn = document.getElementById('archive-reset-btn');
+      const archiveMain = document.getElementById('all');
       const groups = Array.from(document.querySelectorAll('[data-archive-group]'));
       const columnLinks = Array.from(document.querySelectorAll('[data-filter-column]'));
       const sidebar = document.querySelector('[data-responsive-sidebar]');
@@ -131,6 +134,16 @@ const groups = getColumnGroups(posts);
       const setSidebarMode = () => { if (sidebar) sidebar.open = !mobile.matches; };
       setSidebarMode();
       mobile.addEventListener('change', setSidebarMode);
+
+      function resetTagAndSearch() {
+        currentTag = 'all';
+        if (searchInput) searchInput.value = '';
+        pills.forEach(pill => {
+          const active = pill.getAttribute('data-filter-tag') === 'all';
+          pill.classList.toggle('active', active);
+          pill.setAttribute('aria-pressed', String(active));
+        });
+      }
 
       function applyFilter() {
         const query = (searchInput?.value || '').trim().toLowerCase();
@@ -174,21 +187,24 @@ const groups = getColumnGroups(posts);
         if (updateURL) {
           history.replaceState(null, '', currentColumn === 'all' ? location.pathname : `#column-${currentColumn}`);
           if (mobile.matches && sidebar) sidebar.open = false;
+          if (archiveMain && archiveMain.getBoundingClientRect().top < 72) {
+            archiveMain.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
         applyFilter();
       }
 
       columnLinks.forEach(link => link.addEventListener('click', event => {
         event.preventDefault();
-        currentTag = 'all';
-        if (searchInput) searchInput.value = '';
-        pills.forEach(pill => {
-          const active = pill.getAttribute('data-filter-tag') === 'all';
-          pill.classList.toggle('active', active);
-          pill.setAttribute('aria-pressed', String(active));
-        });
+        resetTagAndSearch();
         selectColumn(link.getAttribute('data-filter-column'), true);
       }));
+
+      resetBtn?.addEventListener('click', () => {
+        resetTagAndSearch();
+        selectColumn('all', true);
+      });
+
       selectColumn(location.hash.startsWith('#column-') ? location.hash.slice(8) : 'all');
       window.addEventListener('hashchange', () => selectColumn(location.hash.startsWith('#column-') ? location.hash.slice(8) : 'all'));
       searchInput?.addEventListener('input', applyFilter);

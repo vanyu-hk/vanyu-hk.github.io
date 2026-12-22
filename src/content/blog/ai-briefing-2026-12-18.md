@@ -1,12 +1,29 @@
 ---
 title: "AI 早报｜混元直接出透明底图"
-description: "2026-12-18 VANYU AI 早报：双语正文、图解与一手来源。"
+description: "腾讯混元 Hy Image 3.5 支持透明底 PNG 与组图编辑，Mistral 5 预览版开源，Meta 开放 Muse 实时语音 API，Claude Code 支持跨分支审查。"
 pubDate: "2026-12-18"
 tags: ["AI", "AI 早报"]
+category: "ai"
 draft: false
 featured: false
 cover: "/images/ai-briefing/2026-12-18/vanyu-ai-2026-12-18-zh.png"
 coverAlt: "AI 早报｜混元直接出透明底图"
+---
+
+## AI 早报｜混元直接出透明底图
+
+![AI 早报｜混元直接出透明底图](/images/ai-briefing/2026-12-18/vanyu-ai-2026-12-18-zh.png)
+
+12.17 08:00 → 12.18 08:00 (UTC+8)
+
+1. **Hy Image 3.5**：腾讯混元新模型能生成透明底 PNG 和风格一致的组图，还能指着画面中的位置做局部修改。 [官方来源](https://x.com/TencentHunyuan/status/2133395826034794800)
+2. **Mistral 5 Nano & Flash**：Mistral 与 NVIDIA 合作推出两款开放权重预览模型。Nano 约有 70 亿激活参数，Flash 约有 240 亿。 [官方来源](https://mistral.ai/news/mistral-5/)
+3. **Muse Realtime Voice**：Muse 已在用的语音模型开放了 API，可一边与用户对话，一边把复杂任务交给后台智能体。 [官方来源](https://research.meta.ai/blog/muse-realtime-voice)
+4. **Firefly Model Showcase**：Adobe 上线模型展示页，可并排看三个图像模型的预生成结果，并提供 200 多个模板。 [官方来源](https://community.adobe.com/announcements-402/compare-models-side-by-side-with-the-new-firefly-model-showcase-1660786)
+5. **Claude Code v2.1.352**：Claude Code 现在可以一次审查一组上下游关联分支，并按分支汇总发现的问题。 [官方来源](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
+
+*话题标签：AI早报 · 混元 · Mistral · Muse · AdobeFirefly · ClaudeCode*
+
 ---
 
 ## AI Briefing | AI images with no background
@@ -15,29 +32,15 @@ coverAlt: "AI 早报｜混元直接出透明底图"
 
 12.17 08:00 → 12.18 08:00 (UTC+8)
 
-
 1. **Hy Image 3.5:** The Tencent image model makes transparent PNGs and matching image sets, and lets you point to the area you want to edit. [Official source](https://x.com/TencentHunyuan/status/2133395826034794800)
 2. **Mistral 5 Nano & Flash:** Mistral released two open-weight previews with NVIDIA. Nano uses about 7B active parameters; Flash uses about 24B. [Official source](https://mistral.ai/news/mistral-5/)
 3. **Muse Realtime Voice:** The voice model already used in Muse is now on the Meta Model API. It can keep talking while an agent works in the background. [Official source](https://research.meta.ai/blog/muse-realtime-voice)
 4. **Firefly Model Showcase:** The Adobe gallery shows pre-made results from three image models side by side and offers 200+ templates. [Official source](https://community.adobe.com/announcements-402/compare-models-side-by-side-with-the-new-firefly-model-showcase-1660786)
 5. **Claude Code v2.1.352:** Claude Code can now review linked branches in one pass and group its findings by branch. [Official source](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
 
-#AIBriefing #Hunyuan #Mistral #Muse #AdobeFirefly #ClaudeCode
+*Topics: AIBriefing · Hunyuan · Mistral · Muse · AdobeFirefly · ClaudeCode*
 
-## AI 早报｜混元直接出透明底图
-
-![AI 早报｜混元直接出透明底图](/images/ai-briefing/2026-12-18/vanyu-ai-2026-12-18-zh.png)
-
-12.17 08:00 → 12.18 08:00 (UTC+8)
-
-
-1. **Hy Image 3.5**：腾讯混元新模型能生成透明底 PNG 和风格一致的组图，还能指着画面中的位置做局部修改。 [官方来源](https://x.com/TencentHunyuan/status/2133395826034794800)
-2. **Mistral 5 Nano & Flash**：Mistral 与 NVIDIA 合作推出两款开放权重预览模型。Nano 约有 70 亿激活参数，Flash 约有 240 亿。 [官方来源](https://mistral.ai/news/mistral-5/)
-3. **Muse Realtime Voice**：Muse 已在用的语音模型开放了 API，可一边与用户对话，一边把复杂任务交给后台智能体。 [官方来源](https://research.meta.ai/blog/muse-realtime-voice)
-4. **Firefly Model Showcase**：Adobe 上线模型展示页，可并排看三个图像模型的预生成结果，并提供 200 多个模板。 [官方来源](https://community.adobe.com/announcements-402/compare-models-side-by-side-with-the-new-firefly-model-showcase-1660786)
-5. **Claude Code v2.1.352**：Claude Code 现在可以一次审查一组上下游关联分支，并按分支汇总发现的问题。 [官方来源](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
-
-#AI早报 #混元 #Mistral #Muse #AdobeFirefly #ClaudeCode
+---
 
 ## 一手来源 / Source audit
 
