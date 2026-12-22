@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+import { getPublishedPosts } from '../utils/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.author} 与本博客的技术架构与写作说明。`}>
+  <header class="page-head">
+    <h1 class="page-title">关于本站</h1>
+    <p class="page-subtitle">一处轻量、安静、完全由 Git 驱动的个人写作空间。</p>
+  </header>
+
+  <section class="about-grid">
+    <div class="prose">
+      <h2 style="margin-top: 0;">你好，我是 {SITE.author}</h2>
+      <p>
+        {SITE.authorBio}
+        这个博客用于沉淀学习笔记、项目复盘、效率工具经验以及日常生活中的细碎思考。
+      </p>
+
+      <h2>如何定制这个博客？</h2>
+      <p>所有站点信息和文章都以纯文本保存在 Git 仓库中，修改非常直接：</p>
+      <ul>
+        <li>
+          <strong>修改站点名称与个人简介</strong>：编辑 <code>src/site.config.ts</code>。
+        </li>
+        <li>
+          <strong>发布新文章</strong>：在 <code>src/content/blog/</code> 目录下新建一个
+          <code>.md</code> 文件，写好 Frontmatter 和正文。
+        </li>
+        <li>
+          <strong>自动部署上线</strong>：执行 <code>git push</code> 推送到 <code>main</code>
+          分支，GitHub Actions 会在约 1 分钟内自动构建并更新线上站点。
+        </li>
+      </ul>
+
+      <h2>设计原则</h2>
+      <blockquote>
+        <p>少即是多。让排版服务于阅读，让工具退居幕后，把注意力留给思考和表达本身。</p>
+      </blockquote>
+      <p>
+        整站使用 Astro 静态生成与原生 CSS 构建，不引入臃肿的前端运行时框架；支持自动/手动深色模式、代码语法高亮与一键复制、文章目录导航、即时站内检索以及
+        RSS 订阅。
+      </p>
+    </div>
+
+    <aside class="info-panel" aria-label="站点信息">
+      <h3>站点速览</h3>
+      <ul class="info-list">
+        <li>
+          <span class="info-key">作者</span>
+          <span class="info-val">{SITE.author}</span>
+        </li>
+        <li>
+          <span class="info-key">已发布文章</span>
+          <span class="info-val">{posts.length} 篇</span>
+        </li>
+        <li>
+          <span class="info-key">构建框架</span>
+          <span class="info-val">Astro + Vanilla CSS</span>
+        </li>
+        <li>
+          <span class="info-key">托管方式</span>
+          <span class="info-val">GitHub Pages</span>
+        </li>
+        <li>
+          <span class="info-key">自动部署</span>
+          <span class="info-val">GitHub Actions</span>
+        </li>
+        <li>
+          <span class="info-key">GitHub</span>
+          <span class="info-val">
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">@vanyu-hk</a>
+          </span>
+        </li>
+      </ul>
+    </aside>
+  </section>
+</BaseLayout>

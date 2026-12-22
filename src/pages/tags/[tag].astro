@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  estimateReadingTime,
+  formatDateISO,
+  getPublishedPosts,
+  getTagCounts,
+  type BlogPost,
+} from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = getTagCounts(posts);
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts.filter((post) => post.data.tags.includes(tag)),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: BlogPost[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`标签：${tag}`} description={`包含标签「${tag}」的全部文章。`}>
+  <header class="page-head">
+    <a href="/tags/" class="back-link">← 全部标签</a>
+    <h1 class="page-title"># {tag}</h1>
+    <p class="page-subtitle">该标签下共有 {posts.length} 篇文章。</p>
+  </header>
+
+  <div class="post-list">
+    {
+      posts.map((post) => (
+        <a href={`/posts/${post.id}/`} class="post-row">
+          <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>
+            {formatDateISO(post.data.pubDate)}
+          </time>
+          <div class="post-row-main">
+            <h2 class="post-row-title">{post.data.title}</h2>
+            <p class="post-row-desc">{post.data.description}</p>
+            <div class="tag-list">
+              {post.data.tags.map((t) => (
+                <span class:list={['tag', { active: t === tag }]}># {t}</span>
+              ))}
+            </div>
+          </div>
+          <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>
