@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
+---
+<BaseLayout title="实用工具" description="自用工具箱：隐私优先、可自主控制的实用工具。">
+  <SectionPageHeader eyebrow="THE TOOLBOX" title="实用工具" description="不只是阅读，把常用操作做成可以直接使用的工具。" />
+  <section class="portal-feed">
+    <article class="feed-card" data-column="technology">
+      <div class="feed-copy">
+        <div class="feed-meta"><span class="feed-category">网络工具</span><span>浏览器本地处理</span></div>
+        <h3><a href="/tools/subscription-converter/">订阅规则转换</a></h3>
+        <p>输入订阅链接与自定义 Mihomo YAML，生成客户端自动更新配置；也可导入节点生成静态快照。不依赖公共中转。</p>
+        <a class="section-link" href="/tools/subscription-converter/">打开工具 →</a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

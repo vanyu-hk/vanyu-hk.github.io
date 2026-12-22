@@ -35,6 +35,7 @@ const archive = currentPath === '/posts/';
         ))}
         <a class="sidebar-all" href="/columns/">专栏总览 →</a>
       </nav>
+      <a class:list={['sidebar-link', {active: currentPath.startsWith('/tools/')}]} href="/tools/"><span>实用工具</span><span aria-hidden="true">↗</span></a>
       <div class="portal-rail-links"><a href="/tags/">全部标签</a><a href="/rss.xml">RSS</a></div>
     </div>
   </details>

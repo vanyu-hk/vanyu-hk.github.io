@@ -1816,3 +1816,5 @@ a.rail-index:hover { color: var(--accent); }
   .portal-welcome { padding: 15px 16px; }
   .portal-welcome h1 { font-size: 1.4rem; }
 }
+.welcome-tools { color: var(--accent); font-weight: 600; }
+.welcome-tools:hover { text-decoration: underline; }

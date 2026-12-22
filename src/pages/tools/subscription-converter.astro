@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
+import {DEFAULT_TEMPLATE,DEFAULT_GROUP} from '../../utils/subscription-converter.mjs';
+---
+<BaseLayout title="订阅规则转换" description="本地生成 Mihomo 配置，支持自定义模板、多个订阅和客户端自动更新。" sensitive>
+  <SectionPageHeader eyebrow="NETWORK / PRIVATE BY DESIGN" title="订阅规则转换"
+    description="Mihomo / Clash Meta · 把订阅源与你自己的分流规则解耦。" backHref="/tools/" backLabel="工具箱" />
+  <div class="converter-privacy" aria-label="隐私说明">
+    <strong>本地处理，不设公共中转</strong>
+    <p>订阅链接可能含令牌。此页不保存历史、不经公共中转，也不生成公网托管链接。导出的 YAML 含凭据，请勿分享或上传 GitHub。</p>
+  </div>
+  <div class="converter-panel">
+    <div class="converter-step"><span>01</span><h2>选择转换方式</h2></div>
+    <fieldset class="converter-modes">
+      <legend class="converter-sr">转换方式</legend>
+      <label class="converter-mode"><input type="radio" name="convert-mode" value="provider" checked/><span><strong>客户端自动更新</strong><small>推荐 · 无需网页拉取，客户端按间隔从原地址更新节点。</small></span></label>
+      <label class="converter-mode"><input type="radio" name="convert-mode" value="snapshot"/><span><strong>静态节点快照</strong><small>浏览器直接读取订阅，或本地导入节点内容；导出一次性配置。</small></span></label>
+    </fieldset>
+    <label class="converter-label" for="converter-urls">订阅链接（每行一个，最多 8 个）</label>
+    <textarea id="converter-urls" rows="3" placeholder="https://subscription.example.invalid/…" autocomplete="off" autocapitalize="off" spellcheck="false" data-sensitive></textarea>
+    <p id="provider-hint" class="converter-hint">不必在这里检测订阅：Mihomo 原生支持 YAML、URI 与 Base64 provider。导入后由你自己的客户端请求原订阅。</p>
+    <div id="snapshot-fields" hidden>
+      <p class="converter-hint">浏览器仅可读取允许跨域的 HTTPS 地址。失败时，请使用客户端自动更新模式，或手动下载源文件后在此导入。</p>
+      <label class="converter-label" for="converter-source">粘贴订阅内容 / 分享链接列表（可与 URL 合并）</label>
+      <textarea id="converter-source" rows="5" placeholder="proxies: … 或 vless://… / hysteria2://… / vmess://… / Base64" autocomplete="off" autocapitalize="off" spellcheck="false" data-sensitive></textarea>
+      <div class="converter-actions"><label class="btn btn-ghost file-pick">选择本地订阅文件<input id="converter-source-file" type="file" accept=".yaml,.yml,.txt,.conf,text/plain,application/yaml"/></label>
+        <button class="btn btn-ghost" id="converter-example" type="button">加载虚构示例</button></div>
+      <label class="converter-check"><input id="converter-partial" type="checkbox"/> 明确允许跳过暂不支持的节点（默认不跳过）</label>
+    </div>
+  </div>
+  <div class="converter-panel">
+    <div class="converter-step"><span>02</span><h2>自定义配置与规则</h2></div>
+    <p class="converter-hint">使用下方基础模板，或粘贴自己信任的 YAML。保留模板中的策略组、分流、DNS 等设置，仅将订阅追加至指定策略组。不要导入陌生人提供的基础模板。</p>
+    <div class="converter-grid">
+      <label class="converter-field"><span>目标策略组名称</span><input id="converter-group" value={DEFAULT_GROUP} autocomplete="off" data-sensitive/></label>
+      <label class="converter-field" id="interval-field"><span>自动更新间隔（秒）</span><input id="converter-interval" type="number" min="900" max="604800" step="60" value="3600"/></label>
+      <label class="converter-field"><span>保留节点关键词（可选）</span><input id="converter-include" placeholder="香港, 日本, US" autocomplete="off" data-sensitive/></label>
+      <label class="converter-field"><span>排除节点关键词（可选）</span><input id="converter-exclude" placeholder="剩余流量, 到期" autocomplete="off" data-sensitive/></label>
+    </div>
+    <p class="converter-hint">关键词不区分大小写，逗号分隔。更复杂的分流可直接编辑规则列表。</p>
+    <details class="converter-template">
+      <summary>基础 YAML 模板</summary>
+      <textarea id="converter-template" rows="13" autocomplete="off" autocapitalize="off" spellcheck="false" data-sensitive>{DEFAULT_TEMPLATE}</textarea>
+      <div class="converter-actions"><label class="btn btn-ghost file-pick">导入模板文件<input id="converter-template-file" type="file" accept=".yaml,.yml,text/plain,application/yaml"/></label>
+        <button type="button" id="converter-template-reset" class="btn btn-ghost">恢复默认模板</button></div>
+    </details>
+  </div>
+  <div class="converter-panel">
+    <div class="converter-step"><span>03</span><h2>生成并下载</h2></div>
+    <div class="converter-actions"><button type="button" id="converter-generate" class="btn btn-primary">生成配置</button>
+      <button type="button" id="converter-clear" class="btn btn-ghost">清空敏感数据</button></div>
+    <p id="converter-status" role="status" aria-live="polite" class="converter-status">准备就绪。生成前不会访问订阅地址。</p>
+    <div id="converter-result" hidden>
+      <div class="converter-summary" id="converter-summary"></div>
+      <p class="converter-hint">配置可能含订阅令牌及节点凭据，仅保存在自己设备。默认隐藏内容。</p>
+      <div class="converter-actions"><button class="btn btn-primary" id="converter-download" type="button">下载 YAML</button>
+        <button class="btn btn-ghost" id="converter-copy" type="button">复制配置</button></div>
+      <details id="converter-reveal" class="converter-template"><summary>查看敏感配置（含凭据，谨慎展开）</summary>
+        <textarea id="converter-output" readonly rows="13" autocomplete="off" spellcheck="false" data-sensitive></textarea></details>
+    </div>
+  </div>
+  <section class="converter-panel converter-help">
+    <h2>怎么使用？</h2>
+    <ol>
+      <li>推荐选择客户端自动更新，输入原订阅 URL。按需要修改基础模板、策略组和分流。</li>
+      <li>点击生成，下载 YAML，在支持 Mihomo provider 的客户端中导入本地配置。</li>
+      <li>初次导入后更新 provider 并测试节点。若客户端不支持 provider 或源格式，可尝试静态快照；不支持的 URI 参数会提示，不会静默删除。</li>
+    </ol>
+    <p>自动更新模式尚未读取源内容，无法提前保证订阅可用；快照仅做结构转换，不能替代真实连接测试。生成的 YAML 不会自动发布成远程订阅链接。<a href="https://wiki.metacubex.one/en/config/proxy-providers/content/" target="_blank" rel="noopener noreferrer">Mihomo 格式说明</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import {DEFAULT_TEMPLATE, DEFAULT_GROUP, SAMPLE, MAX_BYTES, buildProvider, buildSnapshot, urlList, fetchDirect} from '../../utils/subscription-converter.mjs';
+  const byId = (id) => document.getElementById(id);
+  const urls=byId('converter-urls'), source=byId('converter-source'), template=byId('converter-template'),
+    group=byId('converter-group'), interval=byId('converter-interval'), include=byId('converter-include'), exclude=byId('converter-exclude'),
+    status=byId('converter-status'), result=byId('converter-result'), summary=byId('converter-summary'), output=byId('converter-output'),
+    generate=byId('converter-generate'), partial=byId('converter-partial'), reveal=byId('converter-reveal');
+  const mode=()=>document.querySelector<HTMLInputElement>('[name="convert-mode"]:checked')?.value;
+  let latest='', generation=0;
+  const say=(msg,kind='')=>{status.textContent=msg;status.dataset.kind=kind;};
+  function invalidate(){
+    generation++;latest='';output.value='';result.hidden=true;reveal.open=false;generate.disabled=false;
+  }
+  function syncMode(){
+    const snap=mode()==='snapshot';
+    byId('snapshot-fields').hidden=!snap;byId('provider-hint').hidden=snap;byId('interval-field').hidden=snap;
+    invalidate();say(snap?'静态快照：仅在点击生成时直接请求已填写的 HTTPS 来源。':'自动更新：生成时不会访问订阅地址。');
+  }
+  document.querySelectorAll('[name="convert-mode"]').forEach(e=>e.addEventListener('change',syncMode));
+  [urls,source,template,group,interval,include,exclude,partial].forEach(e=>e.addEventListener('input',()=>{invalidate();say('配置已变更，请重新生成。');}));
+  byId('converter-example').addEventListener('click',()=>{
+    source.value=SAMPLE;urls.value='';invalidate();say('已加载虚构示例，不包含可用真实节点。');
+  });
+  byId('converter-template-reset').addEventListener('click',()=>{template.value=DEFAULT_TEMPLATE;group.value=DEFAULT_GROUP;invalidate();say('已恢复默认模板。');});
+  function clear(){
+    invalidate();urls.value='';source.value='';template.value=DEFAULT_TEMPLATE;group.value=DEFAULT_GROUP;interval.value='3600';include.value='';exclude.value='';partial.checked=false;
+    byId('converter-source-file').value='';byId('converter-template-file').value='';say('已清空输入、配置和文件选择；已下载、复制或发出的请求无法撤回。');
+  }
+  byId('converter-clear').addEventListener('click',clear);
+  window.addEventListener('pagehide',clear);
+  async function loadFile(el,dest){
+    const file=el.files?.[0];if(!file)return;
+    try{if(file.size>MAX_BYTES)throw Error('文件过大');dest.value=await file.text();invalidate();say('已在当前页面载入本地文件。');}
+    catch{say('文件无法读取或超过 1 MiB。','error');}finally{el.value='';}
+  }
+  byId('converter-source-file').addEventListener('change',e=>loadFile(e.target,source));
+  byId('converter-template-file').addEventListener('change',e=>loadFile(e.target,template));
+  generate.addEventListener('click',async()=>{
+    invalidate();const ticket=generation;generate.disabled=true;say('处理中…');
+    const opts={template:template.value,groupName:group.value.trim(),include:include.value,exclude:exclude.value};
+    try{
+      const addresses=urlList(urls.value);
+      let built, message;
+      if(mode()==='provider'){
+        built=buildProvider({...opts,urls:addresses,interval:interval.value});
+        message=`已生成 ${built.count} 个原始订阅源，保留你的基础规则。未发起网络请求；由客户端导入后更新。`;
+      }else{
+        const sources=source.value.trim()?[source.value]:[];
+        if(!addresses.length&&!sources.length)throw Error('请填写订阅链接或导入节点内容。');
+        for(const address of addresses){if(ticket!==generation)return;sources.push(await fetchDirect(address));}
+        if(ticket!==generation)return;
+        built=buildSnapshot({...opts,sources,allowPartial:partial.checked});
+        message=`已新增 ${built.count} 个节点；原始 ${built.total} 个，去重 ${built.duplicates} 个，${built.issues.length} 条不支持提示。`;
+        if(built.issues.length)message+=' 已按你的选择跳过无法转换的节点。';
+        if(built.insecure)message+=` 注意：${built.insecure} 个新增节点的原配置跳过证书验证。`;
+      }
+      if(ticket!==generation)return;
+      latest=built.yaml;output.value=latest;result.hidden=false;summary.textContent=message;
+      say('生成成功。先在客户端测试，不要覆盖唯一可用的配置。','ok');
+    }catch(err){if(ticket===generation)say(err instanceof Error?err.message:'转换失败。','error');}
+    finally{if(ticket===generation)generate.disabled=false;}
+  });
+  byId('converter-download').addEventListener('click',()=>{
+    if(!latest)return;const url=URL.createObjectURL(new Blob([latest],{type:'application/yaml;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='vanyu-mihomo.yaml';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);say('已发起本地 YAML 下载。','ok');
+  });
+  byId('converter-copy').addEventListener('click',async()=>{
+    if(!latest)return;
+    try{await navigator.clipboard.writeText(latest);say('已复制敏感配置到剪贴板，请妥善保管。','ok');}
+    catch{reveal.open=true;output.focus();output.select();say('浏览器不允许自动复制，已选中配置，可手动复制。');}
+  });
+  syncMode();
+</script>
+<style>
+  .converter-privacy { padding: 16px 18px; border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 10px; margin-bottom: 18px; }
+  .converter-privacy strong { color: var(--accent); font-size: .95rem; }
+  .converter-privacy p,.converter-hint {color: var(--text-secondary); font-size: .85rem; line-height: 1.65; margin: 8px 0 12px;}
+  .converter-panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 0 0 15px; min-width: 0; }
+  .converter-step { display: flex; align-items: center; gap: 9px; margin-bottom: 17px; }
+  .converter-step > span { font-family: var(--font-mono); color: var(--accent); font-size: .8rem; font-weight: 600; }
+  .converter-panel h2 { margin: 0; font: 600 1.17rem/1.4 var(--font-sans); }
+  .converter-modes { display: grid; gap: 9px; border: 0; padding: 0; margin: 0 0 15px; min-width: 0; }
+  .converter-mode { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+  .converter-mode:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .converter-mode input { accent-color:var(--accent); margin-top: 5px; flex: none; }
+  .converter-mode strong, .converter-mode small { display: block; }
+  .converter-mode strong { font-size: .95rem; }
+  .converter-mode small { color: var(--text-muted); font-size: .82rem; line-height: 1.5; }
+  .converter-label, .converter-field span { display: block; font-size: .83rem; font-weight: 600; margin: 8px 0 5px; }
+  .converter-panel textarea, .converter-field input { width: 100%; min-width: 0; border: 1px solid var(--border-strong); border-radius: 7px; padding: 10px; background: var(--bg); color: var(--text); font: .81rem/1.6 var(--font-mono); outline-offset: 2px; resize: vertical; }
+  .converter-panel textarea:focus,.converter-field input:focus { outline: 2px solid var(--accent); }
+  .converter-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;}
+  .converter-template { border: 1px solid var(--border); border-radius: 9px; padding: 12px; margin-top: 13px; }
+  .converter-template summary { cursor: pointer; font-size: .86rem; font-weight: 600; color: var(--text-secondary); }
+  .converter-template textarea { display: block; margin-top: 10px; }
+  .converter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+  .converter-actions .btn { font-size: .83rem; cursor: pointer; }
+  .converter-actions .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .file-pick { position:relative; overflow:hidden; cursor:pointer; }
+  .file-pick input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer;}
+  .converter-check { display: flex; gap: 8px; align-items: baseline; font-size: .84rem; color: var(--text-secondary); }
+  .converter-status { font-size: .87rem; color: var(--text-secondary); margin: 11px 0 0; overflow-wrap: anywhere; }
+  .converter-status[data-kind=error] { color:var(--accent); font-weight:600; }
+  .converter-status[data-kind=ok] { color:var(--text); font-weight:600; }
+  .converter-summary { background:var(--bg-subtle); border-radius:7px; padding:12px; margin:12px 0; font-size:.88rem; }
+  .converter-help ol, .converter-help p {font-size:.88rem; color:var(--text-secondary); line-height:1.8;}
+  .converter-help a {color: var(--accent);text-decoration:underline;}
+  .converter-sr { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  :global(.site-header) { background:var(--bg); backdrop-filter:none; -webkit-backdrop-filter:none; }
+  @media(max-width:640px){.converter-panel{padding:15px 13px;}.converter-grid{grid-template-columns:1fr;}.converter-panel textarea,.converter-field input{font-size:16px;}}
+</style>

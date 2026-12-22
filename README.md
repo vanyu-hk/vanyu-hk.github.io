@@ -19,6 +19,13 @@ npm install
 npm run dev
 ```
 
+## 工具箱
+
+- `/tools/subscription-converter/`：Mihomo 订阅规则转换。推荐客户端原生 provider 自动更新模式；静态快照可处理允许 CORS 的 HTTPS 订阅和本地文件。
+- 工具不上传用户配置、不保留历史，不使用公共中转；输入和导出文件含密钥时严禁提交代码仓库。未知或不支持的节点格式默认阻止静态导出。
+- 测试：`node scripts/check-subscription-converter.mjs`，仅使用虚构的示例数据。
+- [Mihomo provider 文档](https://wiki.metacubex.one/en/config/proxy-providers/content/)。
+
 ## 发布新文章
 
 在 `src/content/blog/` 目录新增 `.md` 文件并推送到 `main` 分支，GitHub Actions 将自动构建并发布上线。
