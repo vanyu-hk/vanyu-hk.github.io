@@ -11,7 +11,6 @@ export const SITE = {
   email: 'hello@example.com',
   nav: [
     { label: '首页', href: '/' },
-    { label: '专栏', href: '/columns/' },
     { label: '文章', href: '/posts/' },
     { label: '标签', href: '/tags/' },
     { label: '关于', href: '/about/' },

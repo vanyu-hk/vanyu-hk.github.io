@@ -12,7 +12,7 @@ function scan(dir) {
   }
 }
 scan(base);
-const expected = ['/', '/columns/', '/posts/', '/tags/', '/about/'];
+const expected = ['/', '/posts/', '/tags/', '/about/'];
 const read = file => readFileSync(file, 'utf8');
 let linksChecked = 0;
 const broken = new Set();
@@ -28,7 +28,7 @@ function verifyLocal(url) {
 
 for (const file of files) {
   const text = read(file);
-  // All public routes must share the five primary navigation destinations.
+  // All public routes must share the four primary navigation destinations.
   const nav = text.match(/<nav\b[^>]*aria-label="主导航"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(nav, `Missing primary navigation: ${file}`);
   const hrefs = [...nav[1].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
@@ -40,6 +40,11 @@ for (const file of files) {
   for (const match of text.matchAll(/<a\b[^>]*href="([^"]+)"/g)) verifyLocal(match[1].replaceAll('&amp;', '&'));
   for (const match of text.matchAll(/<img\b[^>]*src="([^"]+)"/g)) verifyLocal(match[1]);
 }
+// Removing the tab must not remove the home-page column section or its links.
+const home = read(join(base, 'index.html'));
+assert.match(home, /<section\b[^>]*class="[^"]*home-columns[^"]*"/, 'Missing home column section');
+assert.match(home, /href="\/columns\/"/, 'Missing home column index link');
+assert.match(home, /href="\/columns\/network\/"/, 'Missing network column link');
 assert.equal(broken.size, 0, `Broken internal links or images: ${[...broken].join(', ')}`);
 for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html']) {
   assert.ok(existsSync(join(base,route)), `Missing main route: ${route}`);

@@ -1505,10 +1505,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .archive-sidebar { margin-bottom: 0; }
 }
 
-/* Keep all five top-level tabs visible on narrow viewports. */
+/* Keep all four top-level tabs visible on narrow viewports. */
 @media (max-width: 640px) {
   .nav-group { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px; }
-  .nav-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; width: 100%; }
+  .nav-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; width: 100%; }
   .nav-link { display: flex; justify-content: center; white-space: nowrap; padding: 6px 1px; font-size: .82rem; }
   .nav-links li { min-width: 0; }
 }
