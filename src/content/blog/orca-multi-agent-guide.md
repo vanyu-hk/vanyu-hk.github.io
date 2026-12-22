@@ -136,6 +136,34 @@ orca orchestration worker-start --task <task-id> --worktree new-child --name ui-
 
 `<task-id>` 是占位符，必须换成实际 ID；执行 Worker 时也可按支持的 Agent 标识更换 `--agent`，例如 `claude`。Orca 的调度会把 Worker 的完成或阻塞消息返回给协调 Agent，让它继续处理。详见 [官方调度命令](https://orca.dev/docs/cli/orchestration)。
 
+### 调度时怎样指定模型和推理强度？
+
+Agent 与 Model 是两层设置。比如 Codex 是执行工具，具体的 GPT 模型是这个工具调用的 AI 大脑。**选择模型原本就是各家 Agent CLI 的能力**，Orca 将支持的模型选择统一成工作区启动和调度参数；它不负责让不支持某个模型的 CLI 突然获得该模型，也不提供额外的模型使用权限。
+
+- 总指挥：创建 Bot 时选运行电脑、Agent、Model 和推理选项；也可在 Bot 的聊天界面调整支持的启动设置。
+- 执行者：总指挥创建 Worker 时，可以针对该次启动选择 Agent、模型和推理强度，不必与总指挥的配置相同。
+- 默认值：未显式覆盖时，使用相应 Agent 的默认或当前配置；支持范围取决于 Orca、CLI 版本、账号和模型服务。
+
+| 参数 | 决定什么 | 示例 |
+| --- | --- | --- |
+| `--agent` | 调用哪个 AI 工具 | `codex`、`claude` |
+| `--model` | 从该工具可用的模型中选择哪一个 | 使用实际模型 ID |
+| `--effort` | 推理强度（并非所有工具/模型均支持） | `high` |
+
+例如，假设你想让 Codex 用较强模型审查代码。下面是一条命令结构示例（两个尖括号都需要替换为实际值）：
+
+```bash
+orca orchestration worker-start --task <task-id> --worktree new-child --name review --agent codex --model <model-id> --effort high
+```
+
+截至本文核查日，官方说明部分 Agent 支持调度时覆盖模型与推理强度；未支持的 Agent 使用其自身配置。推理强度需搭配模型参数，并且这些覆盖项只影响这一次 Worker 启动。复用现有终端时不能直接套用这两个启动参数。具体模型 ID 应以当前 CLI 或 Orca 中显示的可用列表为准。
+
+初学者不需要记这些命令。直接告诉总指挥：「用能力较强的模型制定方案，用常规模型完成简单修改，再用支持高推理的模型检查关键安全问题；启动前说明每项任务用哪个 Agent、哪种模型，结束后汇报实际配置。」如果没有相应权限或模型不支持，要求总指挥报告，而不是默默替换。
+
+这也解释了为什么同一个 Codex 可以当总管和 Worker：它们是独立会话，各自可使用受支持的模型设置，但同账号的使用量仍共同计算。
+
+参考：[Orca 调度的 Agent、模型与推理参数](https://orca.dev/docs/cli/orchestration) · [Bot 启动配置](https://orca.dev/docs/bots)。
+
 ## 5. 实操例子：让 AI 团队优化一个订阅管理工具
 
 假设这是一个用虚构节点数据的演示应用，有前端表单、后端转换逻辑、单元测试。无需先给任何 Agent 生产服务器权限。
