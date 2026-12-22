@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, getColumnGroups } from '../../utils/posts';
+const groups = getColumnGroups(await getPublishedPosts());
+---
+<BaseLayout title="专栏" description="按主题独立浏览 Vanyu 的 AI 早报、VPS 网络知识库、技术工具和随笔。">
+  <header class="page-head">
+    <p class="hero-eyebrow">Explore the collection</p>
+    <h1 class="page-title">文章专栏</h1>
+    <p class="page-subtitle">不再把所有内容堆在一起。选择感兴趣的主题，阅读独立的知识库与文章归档。</p>
+  </header>
+  <div class="column-grid">
+    {groups.map(({column, posts}) => (
+      <div class="column-card">
+        <a class="column-card-head" href={`/columns/${column.slug}/`}>
+          <div><span class="column-eyebrow">{column.en}</span><h2>{column.title}</h2></div>
+          <span class="column-count">{posts.length} 篇 →</span>
+        </a>
+        <p class="column-description">{column.description}</p>
+        <ul class="column-recent">
+          {posts.slice(0,3).map(post => <li><a href={`/posts/${post.id}/`}>{post.data.title}</a></li>)}
+        </ul>
+        <a class="section-link column-all" href={`/columns/${column.slug}/`}>查看全部 {posts.length} 篇 →</a>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

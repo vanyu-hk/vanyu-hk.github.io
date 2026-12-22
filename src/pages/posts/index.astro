@@ -4,20 +4,26 @@ import {
   estimateReadingTime,
   formatDateISO,
   getPublishedPosts,
+  getColumnGroups,
   getTagCounts,
 } from '../../utils/posts';
 
 const posts = await getPublishedPosts();
 const tags = getTagCounts(posts);
+const groups = getColumnGroups(posts);
 ---
 
 <BaseLayout title="文章" description="按时间归档的全部博客文章，支持关键词即时检索与标签筛选。">
   <header class="page-head">
     <h1 class="page-title">全部文章</h1>
     <p class="page-subtitle">
-      共收录 {posts.length} 篇文章。支持按标题、摘要关键词即时筛选，或点击下方标签聚焦主题。
+      共收录 {posts.length} 篇文章，按专栏分组。支持搜索或标签筛选，也可进入独立专栏。
     </p>
   </header>
+
+  <nav class="column-shortcuts" aria-label="专栏入口">
+    {groups.map(({column, posts: entries}) => <a href={`/columns/${column.slug}/`}>{column.title} ({entries.length})</a>)}
+  </nav>
 
   <section class="filter-controls" aria-label="文章筛选与搜索">
     <div class="search-wrap">
@@ -59,9 +65,12 @@ const tags = getTagCounts(posts);
     </div>
   </section>
 
-  <div id="archive-post-list" class="post-list">
-    {
-      posts.map((post) => (
+  <div id="archive-post-list">
+    {groups.map(({column, posts: entries}) => (
+      <section class="archive-column" data-archive-group>
+        <div class="section-header"><h2 class="section-title">{column.title}</h2><a class="section-link" href={`/columns/${column.slug}/`}>进入专栏 →</a></div>
+        <div class="post-list">
+          {entries.map((post) => (
         <a
           href={`/posts/${post.id}/`}
           class="post-row"
@@ -73,7 +82,7 @@ const tags = getTagCounts(posts);
             {formatDateISO(post.data.pubDate)}
           </time>
           <div class="post-row-main">
-            <h2 class="post-row-title">{post.data.title}</h2>
+            <h3 class="post-row-title">{post.data.title}</h3>
             <p class="post-row-desc">{post.data.description}</p>
             <div class="tag-list">
               {post.data.tags.map((tag) => (
@@ -83,8 +92,10 @@ const tags = getTagCounts(posts);
           </div>
           <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
         </a>
-      ))
-    }
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 
   <div id="archive-empty" class="empty-state" hidden>
@@ -97,6 +108,7 @@ const tags = getTagCounts(posts);
       const pills = Array.from(document.querySelectorAll('[data-filter-tag]'));
       const rows = Array.from(document.querySelectorAll('#archive-post-list .post-row'));
       const emptyEl = document.getElementById('archive-empty');
+      const groups = Array.from(document.querySelectorAll('[data-archive-group]'));
       let currentTag = 'all';
 
       function applyFilter() {
@@ -119,6 +131,10 @@ const tags = getTagCounts(posts);
           const show = matchesTag && matchesQuery;
           row.style.display = show ? '' : 'none';
           if (show) visibleCount++;
+        }
+
+        for (const group of groups) {
+          group.hidden = !Array.from(group.querySelectorAll('.post-row')).some((row) => row.style.display !== 'none');
         }
 
         if (emptyEl) {

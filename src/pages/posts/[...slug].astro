@@ -4,20 +4,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   estimateReadingTime,
   formatDateCN,
+  getColumn,
   getPublishedPosts,
   type BlogPost,
 } from '../../utils/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post, index) => ({
-    params: { slug: post.id },
-    props: {
-      post,
-      prevPost: posts[index + 1] ?? null,
-      nextPost: posts[index - 1] ?? null,
-    },
-  }));
+  return posts.map((post) => {
+    const group = posts.filter((entry) => getColumn(entry).slug === getColumn(post).slug);
+    const index = group.findIndex((entry) => entry.id === post.id);
+    return {
+      params: { slug: post.id },
+      props: { post, prevPost: group[index + 1] ?? null, nextPost: group[index - 1] ?? null },
+    };
+  });
 }
 
 interface Props {
@@ -30,6 +31,7 @@ const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const readingTime = estimateReadingTime(post.body);
+const column = getColumn(post);
 ---
 
 <BaseLayout
@@ -41,7 +43,7 @@ const readingTime = estimateReadingTime(post.body);
   <div class="article-layout">
     <article>
       <header class="article-header">
-        <a href="/posts/" class="back-link">← 返回文章列表</a>
+        <a href={`/columns/${column.slug}/`} class="back-link">← 返回{column.title}专栏</a>
 
         <div class="post-meta">
           <time datetime={post.data.pubDate.toISOString()}>

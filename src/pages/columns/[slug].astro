@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COLUMNS, getColumn, getPublishedPosts, formatDateISO, estimateReadingTime, type BlogPost, type Column } from '../../utils/posts';
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return COLUMNS.map(column => ({
+    params: { slug: column.slug },
+    props: { column, posts: posts.filter(post => getColumn(post).slug === column.slug) },
+  }));
+}
+interface Props { column: Column; posts: BlogPost[]; }
+const {column, posts} = Astro.props;
+---
+<BaseLayout title={column.title} description={column.description}>
+  <header class="page-head">
+    <a href="/columns/" class="back-link">← 所有专栏</a>
+    <p class="hero-eyebrow">{column.en}</p>
+    <h1 class="page-title">{column.title}</h1>
+    <p class="page-subtitle">{column.description} 共 {posts.length} 篇。</p>
+  </header>
+  <div class="post-list">
+    {posts.map(post => (
+      <a class="post-row" href={`/posts/${post.id}/`}>
+        <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>{formatDateISO(post.data.pubDate)}</time>
+        <div class="post-row-main">
+          <h2 class="post-row-title">{post.data.title}</h2>
+          <p class="post-row-desc">{post.data.description}</p>
+          <div class="tag-list">{post.data.tags.map(tag => <span class="tag"># {tag}</span>)}</div>
+        </div>
+        <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
+      </a>
+    ))}
+    {posts.length === 0 && <p class="empty-state">这个专栏的文章正在积累中。</p>}
+  </div>
+</BaseLayout>

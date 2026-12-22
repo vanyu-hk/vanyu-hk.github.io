@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../site.config';
 import {
   estimateReadingTime,
+  getColumnGroups,
   formatDateISO,
   getPublishedPosts,
   getTagCounts,
@@ -10,7 +11,7 @@ import {
 
 const posts = await getPublishedPosts();
 const featuredPost = posts.find((p) => p.data.featured) ?? posts[0];
-const recentPosts = posts.filter((p) => p.id !== featuredPost?.id);
+const groups = getColumnGroups(posts);
 const topTags = getTagCounts(posts).slice(0, 6);
 ---
 
@@ -26,8 +27,8 @@ const topTags = getTagCounts(posts).slice(0, 6);
         Markdown 撰写并通过 Git 持续演进。
       </p>
       <div class="hero-actions">
-        <a id="cta-read-posts" href="/posts/" class="btn btn-primary">
-          浏览全部文章
+        <a id="cta-read-posts" href="/columns/" class="btn btn-primary">
+          浏览专栏
           <svg
             width="15"
             height="15"
@@ -98,32 +99,30 @@ const topTags = getTagCounts(posts).slice(0, 6);
     )
   }
 
-  <section class="section" aria-labelledby="latest-heading">
+  <section class="section" aria-labelledby="columns-heading">
     <div class="section-header">
-      <h2 id="latest-heading" class="section-title">近期文章</h2>
-      <a href="/posts/" class="section-link">查看全部 ({posts.length}) →</a>
+      <h2 id="columns-heading" class="section-title">文章专栏</h2>
+      <a href="/columns/" class="section-link">查看所有专栏 →</a>
     </div>
-
-    <div class="post-list">
-      {
-        (recentPosts.length > 0 ? recentPosts : posts).map((post) => (
-          <a href={`/posts/${post.id}/`} class="post-row">
-            <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>
-              {formatDateISO(post.data.pubDate)}
-            </time>
-            <div class="post-row-main">
-              <h3 class="post-row-title">{post.data.title}</h3>
-              <p class="post-row-desc">{post.data.description}</p>
-              <div class="tag-list">
-                {post.data.tags.map((tag) => (
-                  <span class="tag"># {tag}</span>
-                ))}
-              </div>
+    <div class="column-grid">
+      {groups.map(({ column, posts: entries }) => (
+        <div class="column-card">
+          <a class="column-card-head" href={`/columns/${column.slug}/`}>
+            <div>
+              <span class="column-eyebrow">{column.en}</span>
+              <h3>{column.title}</h3>
             </div>
-            <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
+            <span class="column-count">{entries.length} 篇 →</span>
           </a>
-        ))
-      }
+          <p class="column-description">{column.description}</p>
+          <ul class="column-recent">
+            {entries.slice(0, 3).map((post) => (
+              <li><a href={`/posts/${post.id}/`}>{post.data.title}</a></li>
+            ))}
+          </ul>
+          <a class="section-link column-all" href={`/columns/${column.slug}/`}>进入专栏 →</a>
+        </div>
+      ))}
     </div>
   </section>
 

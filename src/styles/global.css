@@ -1200,3 +1200,76 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+/* Editorial column navigation */
+.column-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.column-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  background: var(--bg-elevated);
+}
+.column-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text);
+}
+.column-eyebrow {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  color: var(--accent);
+}
+.column-card-head h2, .column-card-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+.column-card-head:hover h2, .column-card-head:hover h3 { color: var(--accent); }
+.column-count {
+  color: var(--text-muted);
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: .78rem;
+}
+.column-description { font-size: .92rem; line-height: 1.7; color: var(--text-secondary); margin: 12px 0; }
+.column-recent { list-style: none; padding: 0; margin: 4px 0 20px; }
+.column-recent li { padding: 9px 0; border-top: 1px solid var(--border); }
+.column-recent a { color: var(--text); font-size: .93rem; line-height: 1.6; overflow-wrap: anywhere; }
+.column-recent a:hover { color: var(--accent); }
+.column-all { margin-top: auto; align-self: flex-start; }
+.column-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.column-shortcuts a {
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: .84rem;
+}
+.column-shortcuts a:hover { color: var(--accent); border-color: var(--accent); }
+.archive-column { margin-bottom: 36px; }
+.archive-column[hidden] { display: none; }
+@media (max-width: 640px) {
+  .column-grid { grid-template-columns: 1fr; gap: 14px; }
+  .column-card { padding: 20px; }
+  .header-inner { height: auto; min-height: 60px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .nav-group { width: 100%; justify-content: space-between; min-width: 0; }
+  .nav-links { flex-wrap: wrap; gap: 2px; }
+  .nav-link { padding: 5px 8px; }
+}

@@ -48,3 +48,36 @@ export function getTagCounts(posts: BlogPost[]): Array<{ tag: string; count: num
     .map(([tag, count]) => ({ tag, count }))
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh-CN'));
 }
+
+export const COLUMNS = [
+  { slug: 'ai', title: 'AI 科技早报', en: 'AI Briefing', description: '每日双语 AI 动态、图解和一手来源。' },
+  { slug: 'network', title: 'VPS 与网络运维', en: 'Network & VPS', description: '服务器、线路、协议、部署与故障排查知识库。' },
+  { slug: 'technology', title: '技术与工具', en: 'Technology & Tools', description: '软件工程、网站搭建、开发工具与效率实践。' },
+  { slug: 'learning', title: '学习与成长', en: 'Learning', description: '学习笔记、语言与长期成长记录。' },
+  { slug: 'life', title: '生活与手作', en: 'Life & Craft', description: '手作、设计灵感、日常生活与体验。' },
+  { slug: 'notes', title: '随笔与写作', en: 'Notes & Writing', description: '长期思考、写作方法与零散记录。' },
+] as const;
+
+export type Column = typeof COLUMNS[number];
+
+export function getColumn(post: BlogPost): Column {
+  const specified = COLUMNS.find((item) => item.slug === post.data.category);
+  if (specified) return specified;
+  const tags = post.data.tags.map((tag) => tag.toLowerCase());
+  const has = (...choices: string[]) => choices.some((tag) => tags.includes(tag.toLowerCase()));
+  const slug = has('ai 早报', 'ai日报', 'ai briefing') || post.id.startsWith('ai-briefing-') ? 'ai'
+    : has('vps', '网络', '服务器', '运维') ? 'network'
+    : has('学习', '雅思', '英语', '留学', '教育') ? 'learning'
+    : has('生活', '手作', '皮具', '旅行', '设计灵感') ? 'life'
+    : has('随笔', '写作') ? 'notes'
+    : has('ai', '技术', '编程', '工具', '软件工程', 'astro', 'github pages') ? 'technology'
+    : 'notes';
+  return COLUMNS.find((item) => item.slug === slug)!;
+}
+
+export function getColumnGroups(posts: BlogPost[]) {
+  return COLUMNS.map((column) => ({
+    column,
+    posts: posts.filter((post) => getColumn(post).slug === column.slug),
+  })).filter((group) => group.posts.length > 0);
+}

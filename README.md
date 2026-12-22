@@ -20,3 +20,16 @@ npm run dev
 ## 发布新文章
 
 在 `src/content/blog/` 目录新增 `.md` 文件并推送到 `main` 分支，GitHub Actions 将自动构建并发布上线。
+
+### 文章专栏
+
+文章保留原有链接 `/posts/<slug>/`，在 `/columns/` 按专栏独立浏览。新文章可在 Markdown front matter 中指定 `category`：
+
+- `ai`：AI 科技早报
+- `network`：VPS 与网络运维
+- `technology`：技术与工具
+- `learning`：学习与成长
+- `life`：生活与手作
+- `notes`：随笔与写作
+
+未填写时会根据现有标签自动归类，不能匹配的文章进入随笔与写作。只显示含已发布文章的专栏。原标签、RSS、全文搜索及文章 URL 保留。
