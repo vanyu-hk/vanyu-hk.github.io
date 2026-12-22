@@ -1,6 +1,6 @@
 ---
 import { formatDateISO, type BlogPost, type Column } from '../utils/posts';
-interface Props { column: Column; posts: BlogPost[]; heading?: 'h2' | 'h3'; }
+interface Props { column: Column; posts: BlogPost[]; heading?: 'h2' | 'h3' | 'h4'; }
 const { column, posts, heading = 'h3' } = Astro.props;
 const Heading = heading;
 const columnURL = `/columns/${column.slug}/`;
@@ -13,6 +13,9 @@ const columnURL = `/columns/${column.slug}/`;
           : column.slug === 'network' ? <><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></>
           : column.slug === 'technology' ? <><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></>
           : column.slug === 'learning' ? <><path d="M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></>
+          : column.slug === 'games' ? <><path d="M7 8h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4Z"/><path d="M7 10v4m-2-2h4m7 0h.01m3 2h.01"/></>
+          : column.slug === 'travel' ? <><path d="M12 22s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></>
+          : ['finance','personal-finance','investing'].includes(column.slug) ? <><path d="M3 20h18M5 16v-4m5 4V8m5 8v-5m5 5V5M4 8l5-4 6 3 5-4"/></>
           : column.slug === 'life' ? <><path d="M12 20C7 16 4 13 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4-3 7-8 11Z"/><path d="m9 12 2 2 4-4"/></>
           : <><path d="M4 4h12l4 4v12H4zM15 4v5h5M8 13h8M8 17h6"/></>}
       </svg>

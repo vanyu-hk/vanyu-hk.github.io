@@ -1,0 +1,22 @@
+---
+import ColumnCard from './ColumnCard.astro';
+import { getColumnFamilies, type BlogPost } from '../utils/posts';
+interface Props { posts: BlogPost[]; heading?: 'h2' | 'h3'; }
+const { posts, heading = 'h3' } = Astro.props;
+const Heading = heading;
+const childHeading = heading === 'h2' ? 'h3' : 'h4';
+const families = getColumnFamilies(posts);
+---
+<div class="column-families">
+  {families.map(({ family, groups }) => (
+    <section class="column-family" data-family={family.slug} aria-labelledby={`family-${family.slug}`}>
+      <div class="column-family-heading">
+        <div><p class="section-kicker">{family.en}</p><Heading id={`family-${family.slug}`}>{family.title}</Heading></div>
+        <span class="column-count">{groups.length} 个专栏</span>
+      </div>
+      <div class="column-grid">
+        {groups.map(({ column, posts: entries }) => <ColumnCard column={column} posts={entries} heading={childHeading} />)}
+      </div>
+    </section>
+  ))}
+</div>

@@ -1,14 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionPageHeader from '../../components/SectionPageHeader.astro';
-import ColumnCard from '../../components/ColumnCard.astro';
-import { getPublishedPosts, getColumnGroups } from '../../utils/posts';
-const groups = getColumnGroups(await getPublishedPosts());
+import ColumnFamilies from '../../components/ColumnFamilies.astro';
+import { getPublishedPosts } from '../../utils/posts';
+const posts = await getPublishedPosts();
 ---
 <BaseLayout title="专栏" description="按主题独立浏览 Vanyu 的 AI 早报、VPS 网络知识库、技术工具和随笔。">
   <SectionPageHeader eyebrow="THE COLLECTIONS" title="文章专栏"
     description="把技术、知识与生活分成独立的收藏。找到感兴趣的专栏，从一篇笔记开始。" />
-  <div class="column-grid">
-    {groups.map(({column, posts}) => <ColumnCard column={column} posts={posts} heading="h2" />)}
-  </div>
+  <ColumnFamilies posts={posts} heading="h2" />
 </BaseLayout>

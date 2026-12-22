@@ -25,14 +25,12 @@ npm run dev
 
 文章保留原有链接 `/posts/<slug>/`，在 `/columns/` 按专栏独立浏览。新文章可在 Markdown front matter 中指定 `category`：
 
-- `ai`：AI 科技早报
-- `network`：VPS 与网络运维
-- `technology`：技术与工具
-- `learning`：学习与成长
-- `life`：生活与手作
-- `notes`：随笔与写作
+- **技术与工具**：`ai` AI 科技早报；`network` 网络与 VPS；`technology` 软件与工具。
+- **生活与兴趣**：`life` 日常与手作；`games` 游戏；`travel` 旅行；`notes` 随笔与写作。
+- **金融与财富**：`finance` 金融知识；`personal-finance` 个人理财；`investing` 投资与市场。只发布适合公开的内容，不提交个人账单、账户或投资明细。
+- **学习与成长**：`learning` 学习与成长。
 
-未填写时会根据现有标签自动归类，不能匹配的文章进入随笔与写作。只显示含已发布文章的专栏。原标签、RSS、全文搜索及文章 URL 保留。
+未填写时会根据现有标签自动归类，不能匹配的文章进入随笔与写作。首页、专栏页与文章侧栏只显示含已发布文章的专栏及其所属大组；空栏目保留分类，不对外展示入口。原标签、RSS、全文搜索及文章 URL 保留。
 
 
 ### 提交前检查

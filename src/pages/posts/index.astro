@@ -6,12 +6,14 @@ import {
   formatDateISO,
   getPublishedPosts,
   getColumnGroups,
+  getColumnFamilies,
   getTagCounts,
 } from '../../utils/posts';
 
 const posts = await getPublishedPosts();
 const tags = getTagCounts(posts);
 const groups = getColumnGroups(posts);
+const families = getColumnFamilies(posts);
 ---
 
 <BaseLayout title="文章" description="按时间归档的全部博客文章，支持关键词即时检索与标签筛选。">
@@ -27,10 +29,15 @@ const groups = getColumnGroups(posts);
           <a class="sidebar-link active" href="#all" data-filter-column="all" aria-current="true">
             <span>全部文章</span><span class="sidebar-count">{posts.length}</span>
           </a>
-          {groups.map(({ column, posts: entries }) => (
-            <a class="sidebar-link" href={`#column-${column.slug}`} data-filter-column={column.slug}>
-              <span>{column.title}</span><span class="sidebar-count">{entries.length}</span>
-            </a>
+          {families.map(({ family, groups: familyGroups }) => (
+            <div class="sidebar-family" data-family={family.slug}>
+              <p class="sidebar-family-heading">{family.title}</p>
+              {familyGroups.map(({ column, posts: entries }) => (
+                <a class="sidebar-link" href={`#column-${column.slug}`} data-filter-column={column.slug}>
+                  <span>{column.title}</span><span class="sidebar-count">{entries.length}</span>
+                </a>
+              ))}
+            </div>
           ))}
           <a class="sidebar-all" href="/columns/">浏览专栏首页 →</a>
         </nav>

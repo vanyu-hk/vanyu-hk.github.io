@@ -51,13 +51,25 @@ export function getTagCounts(posts: BlogPost[]): Array<{ tag: string; count: num
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh-CN'));
 }
 
+export const COLUMN_FAMILIES = [
+  { slug: 'tech-tools', title: '技术与工具', en: 'TECH & TOOLS' },
+  { slug: 'life-interests', title: '生活与兴趣', en: 'LIFE & INTERESTS' },
+  { slug: 'finance-wealth', title: '金融与财富', en: 'FINANCE & WEALTH' },
+  { slug: 'learning-growth', title: '学习与成长', en: 'LEARNING & GROWTH' },
+] as const;
+
 export const COLUMNS = [
-  { slug: 'ai', title: 'AI 科技早报', en: 'AI Briefing', description: '每日双语 AI 动态、图解和一手来源。' },
-  { slug: 'network', title: 'VPS 与网络运维', en: 'Network & VPS', description: '服务器、线路、协议、部署与故障排查知识库。' },
-  { slug: 'technology', title: '技术与工具', en: 'Technology & Tools', description: '软件工程、网站搭建、开发工具与效率实践。' },
-  { slug: 'learning', title: '学习与成长', en: 'Learning', description: '学习笔记、语言与长期成长记录。' },
-  { slug: 'life', title: '生活与手作', en: 'Life & Craft', description: '手作、设计灵感、日常生活与体验。' },
-  { slug: 'notes', title: '随笔与写作', en: 'Notes & Writing', description: '长期思考、写作方法与零散记录。' },
+  { slug: 'ai', family: 'tech-tools', title: 'AI 科技早报', en: 'AI Briefing', description: '每日双语 AI 动态、图解和一手来源。' },
+  { slug: 'network', family: 'tech-tools', title: '网络与 VPS', en: 'Network & VPS', description: '服务器、线路、协议、部署与故障排查知识库。' },
+  { slug: 'technology', family: 'tech-tools', title: '软件与工具', en: 'Software & Tools', description: '软件工程、网站、开发工具与效率实践。' },
+  { slug: 'life', family: 'life-interests', title: '日常与手作', en: 'Daily Life & Craft', description: '日常生活、手作、设计灵感与生活体验。' },
+  { slug: 'games', family: 'life-interests', title: '游戏', en: 'Games', description: '游戏体验、攻略、评测与游戏设备。' },
+  { slug: 'travel', family: 'life-interests', title: '旅行', en: 'Travel', description: '游记、路线、旅行攻略和地方观察。' },
+  { slug: 'notes', family: 'life-interests', title: '随笔与写作', en: 'Notes & Writing', description: '长期思考、写作方法与零散记录。' },
+  { slug: 'finance', family: 'finance-wealth', title: '金融知识', en: 'Finance', description: '金融概念、银行业务、风险管理与基础知识。' },
+  { slug: 'personal-finance', family: 'finance-wealth', title: '个人理财', en: 'Personal Finance', description: '储蓄、预算、资产配置与理财方法。' },
+  { slug: 'investing', family: 'finance-wealth', title: '投资与市场', en: 'Investing & Markets', description: '市场观察、投资原理、风险与长期财富思考。' },
+  { slug: 'learning', family: 'learning-growth', title: '学习与成长', en: 'Learning', description: '学习笔记、语言与长期成长记录。' },
 ] as const;
 
 export type Column = typeof COLUMNS[number];
@@ -70,7 +82,12 @@ export function getColumn(post: BlogPost): Column {
   const slug = has('ai 早报', 'ai日报', 'ai briefing') || post.id.startsWith('ai-briefing-') ? 'ai'
     : has('vps', '网络', '服务器', '运维') ? 'network'
     : has('学习', '雅思', '英语', '留学', '教育') ? 'learning'
-    : has('生活', '手作', '皮具', '旅行', '设计灵感') ? 'life'
+    : has('游戏', '游戏攻略', '游戏评测', 'gaming', 'games') ? 'games'
+    : has('旅行', '旅游', '游记', 'travel') ? 'travel'
+    : has('投资', '市场', '股票', '基金', 'investing') ? 'investing'
+    : has('理财', '个人理财', '财富', '预算', '储蓄') ? 'personal-finance'
+    : has('金融', '银行', '风控', '金融知识', 'finance') ? 'finance'
+    : has('生活', '日常', '手作', '皮具', '设计灵感') ? 'life'
     : has('随笔', '写作') ? 'notes'
     : has('ai', '技术', '编程', '工具', '软件工程', 'astro', 'github pages') ? 'technology'
     : 'notes';
@@ -82,4 +99,13 @@ export function getColumnGroups(posts: BlogPost[]) {
     column,
     posts: posts.filter((post) => getColumn(post).slug === column.slug),
   })).filter((group) => group.posts.length > 0);
+}
+
+/** Only published article groups are discoverable; empty categories are reserved. */
+export function getColumnFamilies(posts: BlogPost[]) {
+  const groups = getColumnGroups(posts);
+  return COLUMN_FAMILIES.map(family => ({
+    family,
+    groups: groups.filter(group => group.column.family === family.slug),
+  })).filter(family => family.groups.length > 0);
 }

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ColumnCard from '../components/ColumnCard.astro';
+import ColumnFamilies from '../components/ColumnFamilies.astro';
 import {
   estimateReadingTime,
   getColumnGroups,
@@ -23,7 +23,7 @@ const topTags = getTagCounts(posts).slice(0, 6);
         写给未来的自己，<br />也分享给路过的同行者。
       </h1>
       <p class="hero-desc">
-        这里记录 AI 动态、网络与技术实践，也收藏生活里的灵感与长期思考。用文字和代码整理知识，让时间可以被重新阅读。
+        这里记录 AI 动态、网络与技术实践，也收藏生活、旅行、游戏与财富思考。用文字和代码整理知识，让时间可以被重新阅读。
       </p>
       <div class="hero-stats" aria-label="博客概览">
         <span><strong>{posts.length}</strong> 篇文章</span>
@@ -73,9 +73,7 @@ const topTags = getTagCounts(posts).slice(0, 6);
       </div>
       <a href="/columns/" class="section-link">所有专栏 →</a>
     </div>
-    <div class="column-grid">
-      {groups.map(({ column, posts: entries }) => <ColumnCard column={column} posts={entries} />)}
-    </div>
+    <ColumnFamilies posts={posts} />
   </section>
 
   {
