@@ -21,10 +21,25 @@ const groups = getColumnGroups(posts);
     </p>
   </header>
 
-  <nav class="column-shortcuts" aria-label="专栏入口">
-    {groups.map(({column, posts: entries}) => <a href={`/columns/${column.slug}/`}>{column.title} ({entries.length})</a>)}
-  </nav>
-
+  <div class="archive-layout">
+    <aside class="reading-sidebar archive-sidebar" aria-label="按专栏浏览">
+      <details open data-responsive-sidebar>
+        <summary>专栏导航 <span class="sidebar-summary-note">{groups.length} 个专栏</span></summary>
+        <nav aria-label="文章专栏">
+          <p class="sidebar-heading">文章专栏</p>
+          <a class="sidebar-link active" href="#all" data-filter-column="all" aria-current="true">
+            <span>全部文章</span><span class="sidebar-count">{posts.length}</span>
+          </a>
+          {groups.map(({ column, posts: entries }) => (
+            <a class="sidebar-link" href={`#column-${column.slug}`} data-filter-column={column.slug}>
+              <span>{column.title}</span><span class="sidebar-count">{entries.length}</span>
+            </a>
+          ))}
+          <a class="sidebar-all" href="/columns/">浏览专栏首页 →</a>
+        </nav>
+      </details>
+    </aside>
+    <div class="archive-main" id="all">
   <section class="filter-controls" aria-label="文章筛选与搜索">
     <div class="search-wrap">
       <svg
@@ -67,7 +82,7 @@ const groups = getColumnGroups(posts);
 
   <div id="archive-post-list">
     {groups.map(({column, posts: entries}) => (
-      <section class="archive-column" data-archive-group>
+      <section class="archive-column" id={`column-${column.slug}`} data-archive-group={column.slug}>
         <div class="section-header"><h2 class="section-title">{column.title}</h2><a class="section-link" href={`/columns/${column.slug}/`}>进入专栏 →</a></div>
         <div class="post-list">
           {entries.map((post) => (
@@ -101,6 +116,8 @@ const groups = getColumnGroups(posts);
   <div id="archive-empty" class="empty-state" hidden>
     没有找到匹配的文章，试试更换关键词或切换为「全部」。
   </div>
+    </div>
+  </div>
 
   <script is:inline>
     (() => {
@@ -109,7 +126,14 @@ const groups = getColumnGroups(posts);
       const rows = Array.from(document.querySelectorAll('#archive-post-list .post-row'));
       const emptyEl = document.getElementById('archive-empty');
       const groups = Array.from(document.querySelectorAll('[data-archive-group]'));
+      const columnLinks = Array.from(document.querySelectorAll('[data-filter-column]'));
+      const sidebar = document.querySelector('[data-responsive-sidebar]');
+      const mobile = window.matchMedia('(max-width: 800px)');
       let currentTag = 'all';
+      let currentColumn = 'all';
+      const setSidebarMode = () => { if (sidebar) sidebar.open = !mobile.matches; };
+      setSidebarMode();
+      mobile.addEventListener('change', setSidebarMode);
 
       function applyFilter() {
         const query = (searchInput?.value || '').trim().toLowerCase();
@@ -121,6 +145,7 @@ const groups = getColumnGroups(posts);
           const tagsStr = row.getAttribute('data-tags') || '';
           const tagList = tagsStr ? tagsStr.split(',') : [];
 
+          const matchesColumn = currentColumn === 'all' || row.closest('[data-archive-group]')?.getAttribute('data-archive-group') === currentColumn;
           const matchesTag = currentTag === 'all' || tagList.includes(currentTag);
           const matchesQuery =
             !query ||
@@ -128,7 +153,7 @@ const groups = getColumnGroups(posts);
             desc.includes(query) ||
             tagsStr.toLowerCase().includes(query);
 
-          const show = matchesTag && matchesQuery;
+          const show = matchesColumn && matchesTag && matchesQuery;
           row.style.display = show ? '' : 'none';
           if (show) visibleCount++;
         }
@@ -142,6 +167,33 @@ const groups = getColumnGroups(posts);
         }
       }
 
+      function selectColumn(slug, updateURL = false) {
+        currentColumn = columnLinks.some(link => link.getAttribute('data-filter-column') === slug) ? slug : 'all';
+        for (const link of columnLinks) {
+          const active = link.getAttribute('data-filter-column') === currentColumn;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+        }
+        if (updateURL) {
+          history.replaceState(null, '', currentColumn === 'all' ? location.pathname : `#column-${currentColumn}`);
+          if (mobile.matches && sidebar) sidebar.open = false;
+        }
+        applyFilter();
+      }
+
+      columnLinks.forEach(link => link.addEventListener('click', event => {
+        event.preventDefault();
+        currentTag = 'all';
+        if (searchInput) searchInput.value = '';
+        pills.forEach(pill => {
+          const active = pill.getAttribute('data-filter-tag') === 'all';
+          pill.classList.toggle('active', active);
+          pill.setAttribute('aria-pressed', String(active));
+        });
+        selectColumn(link.getAttribute('data-filter-column'), true);
+      }));
+      selectColumn(location.hash.startsWith('#column-') ? location.hash.slice(8) : 'all');
+      window.addEventListener('hashchange', () => selectColumn(location.hash.startsWith('#column-') ? location.hash.slice(8) : 'all'));
       searchInput?.addEventListener('input', applyFilter);
 
       pills.forEach((pill) => {
