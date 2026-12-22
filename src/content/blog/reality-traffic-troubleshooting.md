@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false
+cover: "/images/network-guide/reality-traffic-troubleshooting.svg"
+coverAlt: "服务商网卡用量与面板认证流量口径对比"
 updatedDate: "2026-12-22"
 ---
 

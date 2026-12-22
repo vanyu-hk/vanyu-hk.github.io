@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["网络", "OpenWrt", "技术笔记"]
 category: "network"
 draft: false
+cover: "/images/guide/openwrt-test-topology.svg"
+coverAlt: "原主路由与 OpenWrt 单机测试网络拓扑示意"
 ---
 
 ## 先理解接口

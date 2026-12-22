@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false
+cover: "/images/network-guide/vps-migration-recovery.svg"
+coverAlt: "VPS 备份、恢复与逐项验收流程示意"
 updatedDate: "2026-12-22"
 ---
 

@@ -11,7 +11,6 @@ interface Props {
   image?: string;
   showProgress?: boolean;
   activeColumn?: string;
-  sensitive?: boolean;
 }
 
 const {
@@ -20,7 +19,6 @@ const {
   image = '/images/hero-desk.jpg',
   showProgress = false,
   activeColumn,
-  sensitive = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
@@ -53,15 +51,12 @@ const ogImageURL = new URL(image, Astro.site || SITE.siteUrl);
     <meta property="og:image" content={ogImageURL} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    {sensitive && <meta name="referrer" content="no-referrer" />}
-    {!sensitive && <>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    </>}
 
     <script is:inline>
       (() => {

@@ -2,9 +2,9 @@
 import { getTagCounts, getColumn, formatDateISO, type BlogPost } from '../utils/posts';
 interface Props { posts: BlogPost[]; }
 const {posts} = Astro.props;
-const selected = [...posts.filter(p => p.data.featured), ...posts.filter(p => !p.data.featured && getColumn(p).slug === 'network')].slice(0,4);
-const updates = [...posts].sort((a,b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf()).slice(0,4);
-const tags = getTagCounts(posts).slice(0,10);
+const selected = [...posts.filter(p => p.data.featured), ...posts.filter(p => !p.data.featured && getColumn(p).slug === 'network')].slice(0,3);
+const updates = [...posts].sort((a,b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf()).slice(0,3);
+const tags = getTagCounts(posts).slice(0,8);
 ---
 <section class="portal-panel">
   <h2 class="rail-heading"><span>精选阅读</span><span class="rail-index">01</span></h2>

@@ -83,7 +83,7 @@ const showUpdated =
       </header>
 
       {
-        post.data.cover && column.slug !== 'ai' && (
+        post.data.cover && column.slug !== 'ai' && !post.body?.includes(post.data.cover) && (
           <figure class="article-cover">
             <img
               src={post.data.cover}
@@ -226,7 +226,8 @@ const showUpdated =
         if (
           href.endsWith('.svg') &&
           a.parentElement?.tagName === 'P' &&
-          a.parentElement.childNodes.length === 1
+          a.parentElement.firstElementChild === a &&
+          a.parentElement.querySelectorAll('a').length === 1
         ) {
           a.parentElement.classList.add('figure-action');
         }

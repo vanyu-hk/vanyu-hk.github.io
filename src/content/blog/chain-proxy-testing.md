@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false
+cover: "/images/network-guide/chain-proxy-testing.svg"
+coverAlt: "链式代理入口与末端路径示意"
 updatedDate: "2026-12-22"
 ---
 

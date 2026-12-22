@@ -6,6 +6,8 @@ tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 featured: true
 draft: false
+cover: "/images/network-guide/hy2-vless-comparison.svg"
+coverAlt: "Hy2 与 VLESS + REALITY 传输对照示意"
 updatedDate: "2026-12-22"
 ---
 

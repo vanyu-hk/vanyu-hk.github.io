@@ -1557,19 +1557,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   border-bottom: none;
 }
 
-.prose img[src*='/images/network-guide/'] {
+.prose img[src*='/images/network-guide/'],
+.prose img[src*='/images/guide/'] {
   max-width: min(100%, 520px);
 }
 
 [data-theme='dark'] .prose img[src*='/images/network-guide/'],
+[data-theme='dark'] .prose img[src*='/images/guide/'],
 [data-theme='dark'] .prose-ai img {
   filter: brightness(0.92) contrast(1.03);
 }
 
 .prose .figure-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
   margin: -10px 0 24px;
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 .prose .figure-action a {
@@ -1787,9 +1795,9 @@ a.rail-index:hover { color: var(--accent); }
   .global-search svg { width: 14px; }
   .global-search button { padding: 4px 6px; }
   .nav-group { order: 3; margin-left: 0; width: 100%; }
-  .portal-welcome { padding: 16px; gap: 10px; }
-  .portal-welcome img { width: 88px; min-height: 82px; }
-  .portal-welcome h1 { font-size: 1.45rem; }
+  .portal-welcome { padding: 15px 16px; gap: 10px; }
+  .portal-welcome img { display: none; }
+  .portal-welcome h1 { font-size: 1.4rem; }
   .portal-welcome p:not(.hero-eyebrow) { font-size: .83rem; }
   .portal-feed-section { margin-top: 22px; }
   .feed-card { padding: 13px 12px; gap: 10px; }
@@ -1809,12 +1817,7 @@ a.rail-index:hover { color: var(--accent); }
 }
 @media (max-width: 355px) {
   .global-search svg { display: none; }
-  .portal-welcome img { display: none; }
-}
-@media (max-width: 640px) {
-  .portal-welcome img { display: none; }
-  .portal-welcome { padding: 15px 16px; }
-  .portal-welcome h1 { font-size: 1.4rem; }
 }
 .welcome-tools { color: var(--accent); font-weight: 600; }
 .welcome-tools:hover { text-decoration: underline; }
+.tool-links { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 4px; }

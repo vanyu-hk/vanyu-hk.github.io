@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false
+cover: "/images/network-guide/ipv6-ingress-ipv4-egress.svg"
+coverAlt: "IPv6 入站与 IPv4 出站双连接示意"
 updatedDate: "2026-12-22"
 ---
 

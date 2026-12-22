@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["技术", "工具", "WordPress"]
 category: "technology"
 draft: false
+cover: "/images/guide/wordpress-layout.svg"
+coverAlt: "杂志式个人博客首页结构示意"
 ---
 
 ## 一分钟理解 WordPress

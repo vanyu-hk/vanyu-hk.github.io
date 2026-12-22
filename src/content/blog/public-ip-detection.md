@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false
+cover: "/images/network-guide/public-ip-detection.svg"
+coverAlt: "公网 IP 登记、路由与地理定位观察角度示意"
 updatedDate: "2026-12-22"
 ---
 

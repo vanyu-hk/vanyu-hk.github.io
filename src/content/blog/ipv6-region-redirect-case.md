@@ -5,6 +5,8 @@ pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false
+cover: "/images/network-guide/ipv6-region-redirect-case.svg"
+coverAlt: "HTTP 302 与 200 首次响应对照示意"
 updatedDate: "2026-12-22"
 ---
 
