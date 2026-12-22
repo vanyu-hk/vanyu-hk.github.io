@@ -33,6 +33,10 @@ for (const file of files) {
   assert.ok(nav, `Missing primary navigation: ${file}`);
   const hrefs = [...nav[1].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(hrefs, expected, `Navigation mismatch: ${file}`);
+  assert.match(text, /aria-label="专栏导航"/, `Missing shared column navigation: ${file}`);
+  assert.match(text, /action="\/search\/"[^>]*method="get"/, `Missing global search: ${file}`);
+  assert.match(text, /class="[^"]*portal-right[^"]*"/, `Missing right rail: ${file}`);
+
   // Archive, tag, and column headings must share a single header component.
   if (/^dist\/(columns|tags)\//.test(file) || file === 'dist/posts/index.html') {
     assert.match(text, /<header\b[^>]*class="[^"]*section-page-header[^"]*"/, `Header mismatch: ${file}`);
@@ -46,7 +50,12 @@ assert.match(home, /<section\b[^>]*class="[^"]*home-columns[^"]*"/, 'Missing hom
 assert.match(home, /href="\/columns\/"/, 'Missing home column index link');
 assert.match(home, /href="\/columns\/network\/"/, 'Missing network column link');
 assert.equal(broken.size, 0, `Broken internal links or images: ${[...broken].join(', ')}`);
-for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html']) {
+const search = read(join(base, 'search/index.html'));
+const articles = files.filter(file => /^dist\/posts\/.+\/index\.html$/.test(file));
+assert.equal((search.match(/class="feed-card search-result"/g) || []).length, articles.length, 'Search index should contain exactly the published article routes');
+assert.match(home, /最新文章/, 'Missing home feed');
+assert.match(home, /置顶精选/, 'Missing pinned article');
+for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html','search/index.html']) {
   assert.ok(existsSync(join(base,route)), `Missing main route: ${route}`);
 }
 console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, ${linksChecked} internal links and images checked.`);

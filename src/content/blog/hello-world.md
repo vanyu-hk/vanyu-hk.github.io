@@ -6,7 +6,7 @@ tags: ["博客指南", "随笔", "GitHub Pages"]
 category: "notes"
 cover: "/images/writing-notes.jpg"
 coverAlt: "阳光斜照在棉纸卡片、黄铜书签与黑色钢笔上的极简桌面"
-featured: true
+featured: false
 ---
 
 欢迎来到你的个人博客 Demo！

@@ -1,0 +1,26 @@
+---
+import {getColumn, formatDateISO, estimateReadingTime, type BlogPost} from '../utils/posts';
+interface Props { post: BlogPost; pinned?: boolean; }
+const {post,pinned=false} = Astro.props;
+const {data} = post;
+const column = getColumn(post);
+const diagramSlugs = new Set(['3x-ui-domain-migration','chain-proxy-testing','hy2-vless-comparison','ipv6-ingress-ipv4-egress','ipv6-region-redirect-case','public-ip-detection','reality-traffic-troubleshooting','vps-cloud-browser-quick-reference','vps-migration-recovery']);
+const guides: Record<string,string> = {'wordpress-magazine-blog':'/images/guide/wordpress-layout.svg','openwrt-first-test-network':'/images/guide/openwrt-test-topology.svg'};
+const diagram = diagramSlugs.has(post.id) ? `/images/network-guide/${post.id}.svg` : guides[post.id];
+const image = data.cover || diagram;
+
+const recentUpdate = data.updatedDate && formatDateISO(data.updatedDate) !== formatDateISO(data.pubDate);
+---
+<article class:list={['feed-card', {'feed-pinned': pinned}]} data-column={column.slug}>
+  <div class="feed-copy">
+    <div class="feed-meta">
+      {pinned && <span class="pin-label">置顶</span>}
+      <a class="feed-category" href={`/columns/${column.slug}/`}>{column.title}</a>
+      <time datetime={data.pubDate.toISOString()}>{formatDateISO(data.pubDate)}</time>
+    </div>
+    <h3><a href={`/posts/${post.id}/`}>{data.title}</a></h3>
+    <p>{data.description}</p>
+    <div class="feed-foot"><span>{estimateReadingTime(post.body)}</span>{recentUpdate && data.updatedDate && <span>更新于 {formatDateISO(data.updatedDate)}</span>}</div>
+  </div>
+  {image && <a class:list={['feed-image',{'feed-image-portrait': column.slug === 'ai' || !!diagram}]} href={`/posts/${post.id}/`} aria-label={`阅读 ${data.title}`}><img src={image} alt={data.coverAlt || ''} loading="lazy" /></a>}
+</article>

@@ -1,12 +1,16 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../site.config';
+import PortalSidebar from '../components/PortalSidebar.astro';
+import PortalRail from '../components/PortalRail.astro';
+import { getPublishedPosts } from '../utils/posts';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   showProgress?: boolean;
+  activeColumn?: string;
 }
 
 const {
@@ -14,10 +18,12 @@ const {
   description = SITE.description,
   image = '/images/hero-desk.jpg',
   showProgress = false,
+  activeColumn,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const currentPath = Astro.url.pathname;
+const allPosts = await getPublishedPosts();
 const canonicalURL = new URL(currentPath, Astro.site || SITE.siteUrl);
 const ogImageURL = new URL(image, Astro.site || SITE.siteUrl);
 ---
@@ -54,7 +60,7 @@ const ogImageURL = new URL(image, Astro.site || SITE.siteUrl);
 
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem('blog-theme');
+        let stored; try { stored = localStorage.getItem('blog-theme'); } catch {}
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const theme = stored || (prefersDark ? 'dark' : 'light');
         if (theme === 'dark') {
@@ -140,12 +146,21 @@ const ogImageURL = new URL(image, Astro.site || SITE.siteUrl);
             </svg>
           </button>
         </nav>
+        <form action="/search/" method="get" class="global-search" role="search" aria-label="全站搜索">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+          <input name="q" type="search" placeholder="搜索全站" aria-label="搜索全站文章" />
+          <button type="submit">搜索</button>
+        </form>
       </div>
     </header>
 
     <main id="main-content" class="main-content">
-      <div class="container">
-        <slot />
+      <div class="container portal-grid">
+        <PortalSidebar posts={allPosts} currentPath={currentPath} activeColumn={activeColumn} />
+        <div class="portal-main"><slot /></div>
+        <aside class="portal-right" aria-label={showProgress ? '文章导航和相关阅读' : '精选与最近更新'}>
+          <slot name="rail"><PortalRail posts={allPosts} /></slot>
+        </aside>
       </div>
     </main>
 
@@ -165,16 +180,27 @@ const ogImageURL = new URL(image, Astro.site || SITE.siteUrl);
 
     <script is:inline>
       (() => {
+        const menu = document.querySelector('.portal-menu');
+        const compact = window.matchMedia('(max-width: 860px)');
+        const syncMenu = () => { if (menu) menu.open = !compact.matches; };
+        syncMenu();
+        compact.addEventListener('change', syncMenu);
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && compact.matches && menu?.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        });
         const toggle = document.getElementById('theme-toggle');
         if (toggle) {
           toggle.addEventListener('click', () => {
             const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             if (isDark) {
               document.documentElement.removeAttribute('data-theme');
-              localStorage.setItem('blog-theme', 'light');
+              try { localStorage.setItem('blog-theme', 'light'); } catch {}
             } else {
               document.documentElement.setAttribute('data-theme', 'dark');
-              localStorage.setItem('blog-theme', 'dark');
+              try { localStorage.setItem('blog-theme', 'dark'); } catch {}
             }
           });
         }

@@ -4,6 +4,7 @@ description: "从传输、验证、入口出口和实际性能理解常见代理
 pubDate: "2026-12-22"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
+featured: true
 draft: false
 updatedDate: "2026-12-22"
 ---

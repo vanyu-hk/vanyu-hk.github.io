@@ -34,6 +34,7 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const topSections = headings.filter((h) => h.depth === 2);
 const readingTime = estimateReadingTime(post.body);
 const column = getColumn(post);
+const related = (await getPublishedPosts()).filter(p => p.id !== post.id && getColumn(p).slug === column.slug).slice(0,4);
 const showUpdated =
   post.data.updatedDate &&
   formatDateISO(post.data.updatedDate) !== formatDateISO(post.data.pubDate);
@@ -44,9 +45,9 @@ const showUpdated =
   description={post.data.description}
   image={post.data.cover}
   showProgress={true}
+  activeColumn={column.slug}
 >
-  <div class="article-layout">
-    <article>
+    <article class="portal-article">
       <header class="article-header">
         <a href={`/columns/${column.slug}/`} class="back-link">← 返回{column.title}专栏</a>
 
@@ -143,23 +144,25 @@ const showUpdated =
       }
     </article>
 
-    {
-      tocItems.length > 0 && (
-        <aside class="toc-sidebar" aria-label="文章目录">
-          <p class="toc-heading">目录导航</p>
+    <Fragment slot="rail">
+      {tocItems.length > 0 && (
+        <section class="portal-panel toc-sidebar" aria-label="文章目录">
+          <h2 class="rail-heading">本篇目录</h2>
           <ul class="toc-list">
             {tocItems.map((heading) => (
               <li class={heading.depth === 3 ? 'toc-item-3' : undefined}>
-                <a href={`#${heading.slug}`} class="toc-link" data-toc-target={heading.slug}>
-                  {heading.text}
-                </a>
+                <a href={`#${heading.slug}`} class="toc-link" data-toc-target={heading.slug}>{heading.text}</a>
               </li>
             ))}
           </ul>
-        </aside>
-      )
-    }
-  </div>
+        </section>
+      )}
+      {related.length > 0 && <section class="portal-panel">
+        <h2 class="rail-heading">相关阅读</h2><ul class="rail-updates">
+          {related.map(p => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a></li>)}
+        </ul><a class="section-link" href={`/columns/${column.slug}/`}>更多{column.title} →</a>
+      </section>}
+    </Fragment>
 
   <script is:inline>
     (() => {

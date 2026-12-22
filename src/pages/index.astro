@@ -1,136 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ColumnFamilies from '../components/ColumnFamilies.astro';
-import {
-  estimateReadingTime,
-  getColumnGroups,
-  formatDateISO,
-  getPublishedPosts,
-  getTagCounts,
-} from '../utils/posts';
-
+import FeedCard from '../components/FeedCard.astro';
+import {getPublishedPosts, getColumnGroups} from '../utils/posts';
 const posts = await getPublishedPosts();
-const featuredPost = posts.find((p) => p.data.featured) ?? posts[0];
+const featured = posts.find(p => p.data.featured) ?? posts[0];
+const latest = posts.filter(p => p.id !== featured?.id).slice(0,10);
 const groups = getColumnGroups(posts);
-const topTags = getTagCounts(posts).slice(0, 6);
 ---
-
 <BaseLayout>
-  <section class="hero" aria-labelledby="hero-heading">
-    <div>
-      <p class="hero-eyebrow">VANYU · FIELD NOTES</p>
-      <h1 id="hero-heading" class="hero-title">
-        写给未来的自己，<br />也分享给路过的同行者。
-      </h1>
-      <p class="hero-desc">
-        这里记录 AI 动态、网络与技术实践，也收藏生活、旅行、游戏与财富思考。用文字和代码整理知识，让时间可以被重新阅读。
-      </p>
-      <div class="hero-stats" aria-label="博客概览">
-        <span><strong>{posts.length}</strong> 篇文章</span>
-        <span><strong>{groups.length}</strong> 个专栏</span>
-        <span class="hero-stat-note">持续更新</span>
-      </div>
-      <div class="hero-actions">
-        <a id="cta-read-posts" href="/columns/" class="btn btn-primary">
-          浏览专栏
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 12h14"></path>
-            <path d="m12 5 7 7-7 7"></path>
-          </svg>
-        </a>
-        <a id="cta-about" href="/about/" class="btn btn-ghost">关于本站</a>
-      </div>
+  <section class="portal-welcome">
+    <div class="welcome-copy">
+      <p class="hero-eyebrow">VANYU / FIELD NOTES</p>
+      <h1>记下所学，也分享好奇。</h1>
+      <p>技术实践、生活兴趣、金融知识和长期思考。</p>
+      <div class="welcome-stats"><span><strong>{posts.length}</strong> 篇文章</span><span><strong>{groups.length}</strong> 个活跃专栏</span></div>
     </div>
-
-    <figure class="hero-figure">
-      <img
-        src="/images/hero-desk.jpg"
-        alt="阳光洒在木质书桌上的笔记本、钢笔与手冲咖啡"
-        loading="eager"
-      />
-      <figcaption class="hero-caption">
-        <span>VANYU / NOTEBOOK</span>
-        <span>记录日常 · 保持好奇</span>
-      </figcaption>
-    </figure>
+    <img src="/images/hero-desk.jpg" alt="" width="180" height="145" />
   </section>
-
-
-  <section class="section home-columns" aria-labelledby="columns-heading">
-    <div class="section-header">
-      <div>
-        <p class="section-kicker">01 / COLLECTIONS</p>
-        <h2 id="columns-heading" class="section-title">探索专栏</h2>
-      </div>
-      <a href="/columns/" class="section-link">所有专栏 →</a>
-    </div>
-    <ColumnFamilies posts={posts} />
+  {featured && <section class="portal-feed-section" aria-labelledby="featured-heading">
+    <div class="portal-section-head"><div><p class="section-kicker">EDITOR'S PICK</p><h2 id="featured-heading">置顶精选</h2></div></div>
+    <FeedCard post={featured} pinned />
+  </section>}
+  <section class="portal-feed-section" aria-labelledby="latest-heading">
+    <div class="portal-section-head"><div><p class="section-kicker">LATEST NOTES</p><h2 id="latest-heading">最新文章</h2></div><a class="section-link" href="/posts/">全部文章 →</a></div>
+    <div class="portal-feed">{latest.map(post => <FeedCard post={post} />)}</div>
+    <a class="portal-more" href="/posts/">浏览全部 {posts.length} 篇文章 →</a>
   </section>
-
-  {
-    featuredPost && (
-      <section class="section" aria-labelledby="featured-heading">
-        <div class="section-header">
-          <div><p class="section-kicker">02 / EDITOR’S PICK</p><h2 id="featured-heading" class="section-title">精选阅读</h2></div>
-          <a href={`/posts/${featuredPost.id}/`} class="section-link">
-            阅读全文 →
-          </a>
-        </div>
-
-        <a href={`/posts/${featuredPost.id}/`} class="featured-card">
-          <div class="featured-cover">
-            <img
-              src={featuredPost.data.cover || '/images/writing-notes.jpg'}
-              alt={featuredPost.data.coverAlt || featuredPost.data.title}
-              loading="lazy"
-            />
-          </div>
-          <div class="featured-body">
-            <div class="post-meta">
-              <time datetime={featuredPost.data.pubDate.toISOString()}>
-                {formatDateISO(featuredPost.data.pubDate)}
-              </time>
-              <span class="meta-dot" aria-hidden="true" />
-              <span>{estimateReadingTime(featuredPost.body)}</span>
-            </div>
-            <h3 class="featured-title">{featuredPost.data.title}</h3>
-            <p class="featured-excerpt">{featuredPost.data.description}</p>
-            <div class="tag-list">
-              {featuredPost.data.tags.map((tag) => (
-                <span class="tag"># {tag}</span>
-              ))}
-            </div>
-          </div>
-        </a>
-      </section>
-    )
-  }
-
-  {
-    topTags.length > 0 && (
-      <section class="section" aria-labelledby="topics-heading">
-        <div class="section-header">
-          <div><p class="section-kicker">03 / TOPICS</p><h2 id="topics-heading" class="section-title">常写主题</h2></div>
-          <a href="/tags/" class="section-link">全部标签 →</a>
-        </div>
-        <div class="tag-list">
-          {topTags.map(({ tag, count }) => (
-            <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag">
-              <span># {tag}</span>
-              <span class="tag-count">{count}</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <section class="home-columns portal-feed-section" aria-labelledby="columns-heading">
+    <div class="portal-section-head"><div><p class="section-kicker">COLLECTIONS</p><h2 id="columns-heading">探索专栏</h2></div><a class="section-link" href="/columns/">所有专栏 →</a></div>
+    <div class="portal-column-links">{groups.map(({column, posts: entries}) => <a href={`/columns/${column.slug}/`} data-column={column.slug}><span>{column.title}</span><span>{entries.length} 篇 →</span></a>)}</div>
+  </section>
 </BaseLayout>

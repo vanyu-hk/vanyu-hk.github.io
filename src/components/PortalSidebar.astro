@@ -1,0 +1,41 @@
+---
+import { getColumnFamilies, type BlogPost } from '../utils/posts';
+interface Props { posts: BlogPost[]; currentPath: string; activeColumn?: string; }
+const { posts, currentPath, activeColumn } = Astro.props;
+const families = getColumnFamilies(posts);
+const archive = currentPath === '/posts/';
+---
+<aside class="portal-left" aria-label="专栏导航">
+  <details class="portal-menu" open data-responsive-sidebar>
+    <summary class="portal-menu-toggle"><span aria-hidden="true">☰</span> 专栏导航 <span class="menu-count">{posts.length} 篇</span></summary>
+    <div class="portal-menu-content">
+      <div class="portal-profile">
+        <span class="portal-avatar" aria-hidden="true">V.</span>
+        <div><strong>Vanyu</strong><small>FIELD NOTES / 知识札记</small></div>
+      </div>
+      <p class="rail-label">探索知识库</p>
+      <nav aria-label="文章专栏">
+        <a href={archive ? '#all' : '/posts/'} data-filter-column={archive ? 'all' : undefined}
+          class:list={['sidebar-link', {active: archive}]} aria-current={archive ? 'true' : undefined}>
+          <span>全部文章</span><span class="sidebar-count">{posts.length}</span>
+        </a>
+        {families.map(({family, groups}) => (
+          <details open class="portal-family" data-family={family.slug}>
+            <summary><span>{family.title}</span><span class="family-total">{groups.reduce((n,group) => n + group.posts.length,0)}</span></summary>
+            {groups.map(({column, posts: entries}) => {
+              const isActive = activeColumn === column.slug || currentPath === `/columns/${column.slug}/`;
+              return <a href={archive ? `#column-${column.slug}` : `/columns/${column.slug}/`}
+                data-filter-column={archive ? column.slug : undefined}
+                data-column={column.slug} class:list={['sidebar-link', {active: isActive}]}
+                aria-current={isActive ? 'true' : undefined}>
+                <span>{column.title}</span><span class="sidebar-count">{entries.length}</span>
+              </a>;
+            })}
+          </details>
+        ))}
+        <a class="sidebar-all" href="/columns/">专栏总览 →</a>
+      </nav>
+      <div class="portal-rail-links"><a href="/tags/">全部标签</a><a href="/rss.xml">RSS</a></div>
+    </div>
+  </details>
+</aside>

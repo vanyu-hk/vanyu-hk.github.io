@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionPageHeader from '../components/SectionPageHeader.astro';
+import {getPublishedPosts,getColumn,formatDateISO} from '../utils/posts';
+const posts = await getPublishedPosts();
+// Search only public, already-published Markdown entries. No draft data is serialized.
+---
+<BaseLayout title="搜索" description="搜索公开文章的标题、摘要、标签和正文。">
+  <SectionPageHeader eyebrow="SEARCH THE LIBRARY" title="搜索全站"
+    description="搜索公开知识笔记，支持中文、英文和多个关键词。" />
+  <form id="full-search" action="/search/" method="get" role="search" class="search-page-form">
+    <input id="full-search-input" type="search" name="q" aria-label="输入搜索关键词" placeholder="例如：IPv6、OpenWrt、路由" autocomplete="off" />
+    <button type="submit" class="btn btn-primary">搜索</button>
+  </form>
+  <p id="search-status" class="search-status" role="status" aria-live="polite">共 {posts.length} 篇公开文章</p>
+  <noscript><p>即时全文搜索需启用 JavaScript。也可直接浏览下方全部公开文章。</p></noscript>
+  <div id="search-results" class="portal-feed">
+    {posts.map(p => <article class="feed-card search-result" data-search={[p.data.title,p.data.description,p.data.tags.join(' '),getColumn(p).title,p.body || ''].join(' ')}>
+      <div class="feed-copy">
+        <div class="feed-meta"><a class="feed-category" href={`/columns/${getColumn(p).slug}/`}>{getColumn(p).title}</a><time datetime={p.data.pubDate.toISOString()}>{formatDateISO(p.data.pubDate)}</time></div>
+        <h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.description}</p>
+      </div>
+    </article>)}
+  </div>
+  <div id="search-empty" class="empty-state" hidden>没有匹配的文章。试试简短关键词。<br/><a href="/search/" class="section-link">清空搜索 →</a></div>
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('full-search');
+      const input = document.getElementById('full-search-input');
+      const status = document.getElementById('search-status');
+      const empty = document.getElementById('search-empty');
+      const rows = Array.from(document.querySelectorAll('.search-result'));
+      const normalize = value => value.normalize('NFKC').toLowerCase();
+      const entries = rows.map(row => ({row, text: normalize(row.dataset.search || '')}));
+      function update(writeURL) {
+        const query = input.value.trim();
+        const terms = normalize(query).split(/\s+/).filter(Boolean);
+        let count = 0;
+        entries.forEach(({row,text}) => {row.hidden = !terms.every(term => text.includes(term)); if (!row.hidden) count++;});
+        status.textContent = query ? `找到 ${count} 篇匹配文章` : `共 ${count} 篇公开文章`;
+        empty.hidden = count > 0;
+        if (writeURL) {
+          const url = new URL(location.href);
+          if (query) url.searchParams.set('q',query); else url.searchParams.delete('q');
+          history.replaceState(null,'',url);
+        }
+      }
+      input.value = new URLSearchParams(location.search).get('q') || '';
+      form.addEventListener('submit',event => {event.preventDefault(); update(true);});
+      input.addEventListener('input',() => update(true));
+      update(false);
+    })();
+  </script>
+</BaseLayout>
