@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
 import {
   estimateReadingTime,
   formatDateISO,
@@ -14,12 +15,8 @@ const groups = getColumnGroups(posts);
 ---
 
 <BaseLayout title="文章" description="按时间归档的全部博客文章，支持关键词即时检索与标签筛选。">
-  <header class="page-head">
-    <h1 class="page-title">全部文章</h1>
-    <p class="page-subtitle">
-      共收录 {posts.length} 篇文章，按专栏分组。支持搜索或标签筛选，也可进入独立专栏。
-    </p>
-  </header>
+  <SectionPageHeader eyebrow="THE ARCHIVE" title="全部文章"
+    description={`共收录 ${posts.length} 篇文章，按专栏分组。支持搜索或标签筛选，也可进入独立专栏。`} />
 
   <div class="archive-layout">
     <aside class="reading-sidebar archive-sidebar" aria-label="按专栏浏览">

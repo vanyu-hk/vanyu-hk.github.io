@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
 import { getPublishedPosts, getTagCounts } from '../../utils/posts';
 
 const posts = await getPublishedPosts();
@@ -7,10 +8,8 @@ const tags = getTagCounts(posts);
 ---
 
 <BaseLayout title="标签" description="按主题标签浏览全部博客文章。">
-  <header class="page-head">
-    <h1 class="page-title">全部标签</h1>
-    <p class="page-subtitle">共 {tags.length} 个主题标签，点击任意标签即可查看相关文章。</p>
-  </header>
+  <SectionPageHeader eyebrow="THE TAGS" title="全部标签"
+    description={`共 ${tags.length} 个主题标签，点击任意标签即可查看相关文章。`} />
 
   <section class="tags-grid" aria-label="标签列表">
     {

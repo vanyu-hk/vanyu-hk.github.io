@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
 import { COLUMNS, getColumn, getPublishedPosts, formatDateISO, estimateReadingTime, type BlogPost, type Column } from '../../utils/posts';
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -12,12 +13,8 @@ interface Props { column: Column; posts: BlogPost[]; }
 const {column, posts} = Astro.props;
 ---
 <BaseLayout title={column.title} description={column.description}>
-  <header class="page-head column-landing" data-column={column.slug}>
-    <a href="/columns/" class="back-link">← 所有专栏</a>
-    <p class="hero-eyebrow">{column.en}</p>
-    <h1 class="page-title">{column.title}</h1>
-    <p class="page-subtitle">{column.description}</p><span class="column-landing-count">{posts.length} 篇文章</span>
-  </header>
+  <SectionPageHeader eyebrow={column.en} title={column.title} description={column.description}
+    backHref="/columns/" backLabel="所有专栏" column={column.slug} count={posts.length} />
   <div class="section-header column-list-header"><h2 class="section-title">文章归档</h2><span class="column-count">按日期排序</span></div>
   <div class="post-list column-article-list">
     {posts.map(post => (

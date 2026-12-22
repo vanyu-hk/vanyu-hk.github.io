@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  backHref?: string;
+  backLabel?: string;
+  column?: string;
+  count?: number;
+}
+const {eyebrow, title, description, backHref, backLabel, column, count} = Astro.props;
+---
+<header class="page-head column-landing section-page-header" data-column={column}>
+  {backHref && <a class="back-link" href={backHref}>← {backLabel}</a>}
+  <p class="hero-eyebrow">{eyebrow}</p>
+  <h1 class="page-title">{title}</h1>
+  <p class="page-subtitle">{description}</p>
+  {typeof count === 'number' && <span class="column-landing-count">{count} 篇文章</span>}
+</header>

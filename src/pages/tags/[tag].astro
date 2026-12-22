@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
 import {
   estimateReadingTime,
   formatDateISO,
@@ -29,11 +30,8 @@ const { tag, posts } = Astro.props;
 ---
 
 <BaseLayout title={`标签：${tag}`} description={`包含标签「${tag}」的全部文章。`}>
-  <header class="page-head">
-    <a href="/tags/" class="back-link">← 全部标签</a>
-    <h1 class="page-title"># {tag}</h1>
-    <p class="page-subtitle">该标签下共有 {posts.length} 篇文章。</p>
-  </header>
+  <SectionPageHeader eyebrow="TOPIC" title={`# ${tag}`} description={`该标签下共有 ${posts.length} 篇文章。`}
+    backHref="/tags/" backLabel="全部标签" />
 
   <div class="post-list">
     {
