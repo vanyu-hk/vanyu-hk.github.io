@@ -12,20 +12,24 @@ interface Props { column: Column; posts: BlogPost[]; }
 const {column, posts} = Astro.props;
 ---
 <BaseLayout title={column.title} description={column.description}>
-  <header class="page-head">
+  <header class="page-head column-landing" data-column={column.slug}>
     <a href="/columns/" class="back-link">← 所有专栏</a>
     <p class="hero-eyebrow">{column.en}</p>
     <h1 class="page-title">{column.title}</h1>
-    <p class="page-subtitle">{column.description} 共 {posts.length} 篇。</p>
+    <p class="page-subtitle">{column.description}</p><span class="column-landing-count">{posts.length} 篇文章</span>
   </header>
-  <div class="post-list">
+  <div class="section-header column-list-header"><h2 class="section-title">文章归档</h2><span class="column-count">按日期排序</span></div>
+  <div class="post-list column-article-list">
     {posts.map(post => (
       <a class="post-row" href={`/posts/${post.id}/`}>
         <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>{formatDateISO(post.data.pubDate)}</time>
-        <div class="post-row-main">
-          <h2 class="post-row-title">{post.data.title}</h2>
-          <p class="post-row-desc">{post.data.description}</p>
-          <div class="tag-list">{post.data.tags.map(tag => <span class="tag"># {tag}</span>)}</div>
+        <div class="post-row-main column-post-main">
+          <div>
+            <h2 class="post-row-title">{post.data.title}</h2>
+            <p class="post-row-desc">{post.data.description}</p>
+            <div class="tag-list">{post.data.tags.map(tag => <span class="tag"># {tag}</span>)}</div>
+          </div>
+          {column.slug === 'ai' && post.data.cover && <img class="column-post-cover" src={post.data.cover} alt="" loading="lazy" width="54" height="72" />}
         </div>
         <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
       </a>

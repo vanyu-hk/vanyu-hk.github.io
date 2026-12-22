@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../site.config';
+import ColumnCard from '../components/ColumnCard.astro';
 import {
   estimateReadingTime,
   getColumnGroups,
@@ -18,14 +18,18 @@ const topTags = getTagCounts(posts).slice(0, 6);
 <BaseLayout>
   <section class="hero" aria-labelledby="hero-heading">
     <div>
-      <p class="hero-eyebrow">Personal Blog · Digital Garden</p>
+      <p class="hero-eyebrow">VANYU · FIELD NOTES</p>
       <h1 id="hero-heading" class="hero-title">
         写给未来的自己，<br />也分享给路过的同行者。
       </h1>
       <p class="hero-desc">
-        {SITE.authorBio} 这里收录关于软件工程、工具流、产品设计与生活观察的长短文章，所有内容以
-        Markdown 撰写并通过 Git 持续演进。
+        这里记录 AI 动态、网络与技术实践，也收藏生活里的灵感与长期思考。用文字和代码整理知识，让时间可以被重新阅读。
       </p>
+      <div class="hero-stats" aria-label="博客概览">
+        <span><strong>{posts.length}</strong> 篇文章</span>
+        <span><strong>{groups.length}</strong> 个专栏</span>
+        <span class="hero-stat-note">持续更新</span>
+      </div>
       <div class="hero-actions">
         <a id="cta-read-posts" href="/columns/" class="btn btn-primary">
           浏览专栏
@@ -54,17 +58,31 @@ const topTags = getTagCounts(posts).slice(0, 6);
         loading="eager"
       />
       <figcaption class="hero-caption">
-        <span>Vanyu · {SITE.location}</span>
-        <span>{posts.length} 篇文章</span>
+        <span>VANYU / NOTEBOOK</span>
+        <span>记录日常 · 保持好奇</span>
       </figcaption>
     </figure>
+  </section>
+
+
+  <section class="section home-columns" aria-labelledby="columns-heading">
+    <div class="section-header">
+      <div>
+        <p class="section-kicker">01 / COLLECTIONS</p>
+        <h2 id="columns-heading" class="section-title">探索专栏</h2>
+      </div>
+      <a href="/columns/" class="section-link">所有专栏 →</a>
+    </div>
+    <div class="column-grid">
+      {groups.map(({ column, posts: entries }) => <ColumnCard column={column} posts={entries} />)}
+    </div>
   </section>
 
   {
     featuredPost && (
       <section class="section" aria-labelledby="featured-heading">
         <div class="section-header">
-          <h2 id="featured-heading" class="section-title">精选推荐</h2>
+          <div><p class="section-kicker">02 / EDITOR’S PICK</p><h2 id="featured-heading" class="section-title">精选阅读</h2></div>
           <a href={`/posts/${featuredPost.id}/`} class="section-link">
             阅读全文 →
           </a>
@@ -99,38 +117,11 @@ const topTags = getTagCounts(posts).slice(0, 6);
     )
   }
 
-  <section class="section" aria-labelledby="columns-heading">
-    <div class="section-header">
-      <h2 id="columns-heading" class="section-title">文章专栏</h2>
-      <a href="/columns/" class="section-link">查看所有专栏 →</a>
-    </div>
-    <div class="column-grid">
-      {groups.map(({ column, posts: entries }) => (
-        <div class="column-card">
-          <a class="column-card-head" href={`/columns/${column.slug}/`}>
-            <div>
-              <span class="column-eyebrow">{column.en}</span>
-              <h3>{column.title}</h3>
-            </div>
-            <span class="column-count">{entries.length} 篇 →</span>
-          </a>
-          <p class="column-description">{column.description}</p>
-          <ul class="column-recent">
-            {entries.slice(0, 3).map((post) => (
-              <li><a href={`/posts/${post.id}/`}>{post.data.title}</a></li>
-            ))}
-          </ul>
-          <a class="section-link column-all" href={`/columns/${column.slug}/`}>进入专栏 →</a>
-        </div>
-      ))}
-    </div>
-  </section>
-
   {
     topTags.length > 0 && (
       <section class="section" aria-labelledby="topics-heading">
         <div class="section-header">
-          <h2 id="topics-heading" class="section-title">常写主题</h2>
+          <div><p class="section-kicker">03 / TOPICS</p><h2 id="topics-heading" class="section-title">常写主题</h2></div>
           <a href="/tags/" class="section-link">全部标签 →</a>
         </div>
         <div class="tag-list">

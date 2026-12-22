@@ -46,6 +46,7 @@ const column = getColumn(post);
         <a href={`/columns/${column.slug}/`} class="back-link">← 返回{column.title}专栏</a>
 
         <div class="post-meta">
+          <a class="article-category" href={`/columns/${column.slug}/`} data-column={column.slug}>{column.title}</a>
           <time datetime={post.data.pubDate.toISOString()}>
             {formatDateCN(post.data.pubDate)}
           </time>
@@ -68,7 +69,7 @@ const column = getColumn(post);
       </header>
 
       {
-        post.data.cover && (
+        post.data.cover && column.slug !== 'ai' && (
           <figure class="article-cover">
             <img
               src={post.data.cover}
@@ -79,7 +80,13 @@ const column = getColumn(post);
         )
       }
 
-      <div class="prose">
+      {tocItems.length > 0 && (
+        <details class="mobile-toc">
+          <summary>本篇目录</summary>
+          <ol>{tocItems.map(heading => <li class:list={[{'mobile-toc-sub': heading.depth === 3}]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>
+        </details>
+      )}
+      <div class:list={['prose', {'prose-ai': column.slug === 'ai'}]}>
         <Content />
       </div>
 

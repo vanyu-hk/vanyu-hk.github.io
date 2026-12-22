@@ -52,12 +52,12 @@ const groups = getColumnGroups(posts);
     </div>
 
     <div class="filter-pills" role="group" aria-label="按标签筛选">
-      <button type="button" class="filter-pill active" data-filter-tag="all">
+      <button type="button" class="filter-pill active" data-filter-tag="all" aria-pressed="true">
         全部 ({posts.length})
       </button>
       {
         tags.map(({ tag, count }) => (
-          <button type="button" class="filter-pill" data-filter-tag={tag}>
+          <button type="button" class="filter-pill" data-filter-tag={tag} aria-pressed="false">
             # {tag} ({count})
           </button>
         ))
@@ -147,7 +147,7 @@ const groups = getColumnGroups(posts);
       pills.forEach((pill) => {
         pill.addEventListener('click', () => {
           currentTag = pill.getAttribute('data-filter-tag') || 'all';
-          pills.forEach((p) => p.classList.toggle('active', p === pill));
+          pills.forEach((p) => { p.classList.toggle('active', p === pill); p.setAttribute('aria-pressed', String(p === pill)); });
           applyFilter();
         });
       });
