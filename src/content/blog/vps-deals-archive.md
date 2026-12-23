@@ -3,13 +3,13 @@ title: "优化线路 VPS 价格与优惠历史档案（持续更新）"
 description: "按美国、日本、台湾及运营商线路归档 VPS 报价、优惠码、续费与补货记录，区分官方信息、实测和未证实线索。"
 pubDate: "2026-12-23"
 publishedAt: "2026-12-23T11:54:18+08:00"
-updatedDate: "2026-12-23"
+updatedDate: "2026-12-24"
 tags: ["VPS", "价格追踪", "优惠码", "9929", "4837", "CMIN2"]
 category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-23 23:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-24 00:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -29,8 +29,8 @@ draft: false
 | --- | --- | --- | --- | --- |
 | [DediOne CMIN2.1C1G10G-Annual](https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii) | US$29.99/年（约 $2.50/月，须年付） | 1C/1G/10G；200Mbps / 500GB | 联通 CUII/9929、移动 CMIN2；方向未分别证实 | 12-23 11:43 官网零库存；常规价，无新节日码 |
 | [DediOne CN.2C2G40G-Special-25.99](https://dedione.com/store/special-vps-plans) | US$25.99/年（约 $2.17/月） | 2C/2G/40G；200Mbps / 不限 | 联通4837、移动CMI；双向程度未确认 | 12-23 11:08 观察库存213；既有特价非圣诞新款 |
-| [云悠 4837ISP-TCVM Mini](https://yunyoo.cc/cart?fid=5&gid=24) | ¥24.99/月 | 1C/1G/10G起；300Mbps / 500GB双向 | 商家标三网回程4837；去程未保证 | 12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03、18:37及21:18/21:55短暂补货；23:00轮次官网仍缺货 |
-| [云悠 4837ISP TCVM Basic](https://yunyoo.cc/cart?fid=5&gid=24) | ¥33.99/月 | 2C/1G/10G起；300Mbps / 900GB双向 | 回程4837；去程未保证 | 12-23 第三方记录17:17、21:18、21:55补货，各约5分钟售罄；23:00轮次官网仍缺货；折扣码未核实 |
+| [云悠 4837ISP-TCVM Mini](https://yunyoo.cc/cart?fid=5&gid=24) | ¥24.99/月 | 1C/1G/10G起；300Mbps / 500GB双向 | 商家标三网回程4837；去程未保证 | 12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03、18:37及21:18/21:55短暂补货；23:00轮次官网仍缺货；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费 |
+| [云悠 4837ISP TCVM Basic](https://yunyoo.cc/cart?fid=5&gid=24) | ¥33.99/月 | 2C/1G/10G起；300Mbps / 900GB双向 | 回程4837；去程未保证 | 12-23 第三方记录17:17、21:18、21:55补货，各约5分钟售罄；23:00轮次官网仍缺货；折扣码未核实；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费 |
 | [云悠 C.Lite Mini](https://yunyoo.cc/cart?fid=1&gid=36) | ¥17.99/月 | 1C/1G/10G起；500Mbps / 1TB双向 | 回程4837；去程未确认 | 12-23 10:28第三方记录短暂补货；14:08官网缺货；历史活动码见下 |
 | [云悠 C.Std.T Basic](https://yunyoo.cc/cart?fid=1&gid=13) | ¥19.99/月 | 2C/1G/30G起；100Mbps / 600GB双向 | 标称9929与CMIN2；方向待核 | 12-23 11:08 缺货 |
 | [云悠 C.Std.T Plus](https://yunyoo.cc/cart?fid=1&gid=13) | ¥24.99/月 | 2C/2G/30G起；100Mbps / 700GB双向 | 标称9929与CMIN2；方向待核 | 12-23 12:44第三方记录短暂补货，14:08官网缺货；无已核实新优惠码 |
@@ -104,9 +104,12 @@ draft: false
 | 12-23 22:00轮次 | ZoroCloud JP-TRI-Mini | [第三方追踪](https://vpsrestock.com/zorocloud/) 记录20:32补货后约59分钟售罄；本轮[官网](https://my.zorocloud.com/store/jp-tri) 确认0可用，价格未变 |
 | 12-23 21:18、21:55 | 云悠 LA 4837 Mini / Basic | [第三方时间线](https://vpsding.com/restock/) 显示 Mini 两次分别约10、5分钟售罄，Basic 各约5分钟售罄；23:00轮次[官网](https://yunyoo.cc/cart?fid=5&gid=24) 仍缺货，未确认当时可购 |
 
+| 12-23 23:29 | 云悠 C.Lite Mini | [第三方补货时间线](https://vpsding.com/restock/) 记录再次补货约5分钟售罄；12-24 00:09轮次[官网](https://yunyoo.cc/cart?fid=1&gid=36)显示缺货，未确认该批当时可购 |
+| 12-23 23:51、12-24 00:09 | 云悠 LA 4837 Mini / Basic | [第三方补货时间线](https://vpsding.com/restock/) 记录23:51补货；00:09直接请求[官网](https://yunyoo.cc/cart?fid=5&gid=24)显示两款库存充足，月付 ¥24.99/¥33.99，回程优化、去程未保证；没有核实新优惠码 |
+
 ## 建站型 VPS（独立统计）
 
-建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。以下为 2026-12-23 12:33（北京时间）首次建立的价格基线；其中 3 个低价套餐已缺货，另 3 个为价格参照，尚未确认具体机房可购及续费条件。共 6 个独立 SKU，不计入上方 16 个优化线路套餐统计。未发现已核实可买且明显优于基线的低价新优惠。
+建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。2026-12-23 12:33（北京时间）建立6款基线；12-24 新增3款公开圣诞活动报价，共9个独立 SKU，不计入上方16个优化线路套餐统计。其中 GreenCloud 三款仍缺货，Servitro 折扣与工单升级规则有商家公开确认、库存数量和实际结算待核实；CloudCone 两款为官方报价，具体部署区库存待核实。
 
 | 商家 / 套餐 | 地区 / 线路 | 配置；带宽 / 月流量 | 实付挂牌价 | 库存、优惠与限制 |
 | --- | --- | --- | --- | --- |
@@ -117,6 +120,10 @@ draft: false
 | [DediRock Promo Performance VPS NY Power](https://www.billing.dedirock.com/index.php/store/promo-performance) | 纽约州，普通国际 | 2C/4G DDR5/60G NVMe；1Gbps / 6TB；1 IPv4 | US$44.88/年起 | 官网挂牌，库存及续费未确认；黑五历史低价不可视作现行折扣 |
 | [RackNerd 4 GB KVM VPS](https://www.racknerd.com/specials/) | 多机房选择，普通国际 | 3C/4G/60G SSD；1Gbps / 7TB；1 IPv4 | US$59.99/年 | 现行官网特价；各机房库存及续费需核实，黑五旧价不能当作现价 |
 
+| [Servitro Virtual-1](https://my.servitro.com/store/virtual-servers) | 德国法兰克福，普通国际 | 1C/4G/25G SSD；10Gbps / 1TB；1 IPv4；商家承诺工单免费提升至2C/4G/50G | US$20/年（原价US$44/年，需码） | 官网列码 S8KQX51KF6，未标零库存；12-21商家公开确认码、工单翻倍及续费；需工单升级，未下单；7日按未使用期退款（符合条款），99.5% SLA，无备份，售后评价有分歧；商家12-21确认循环US$20/年，实际结算未验证 |
+| [CloudCone XMAS26-SSD-VPS-3](https://hello.cloudcone.com/christmas-2026-ssd-vps-sale/) | 美国，两地可选；第三方观察圣路易斯/洛杉矶，官方部署区库存待核 | 7C/4G/60G Pure SSD RAID-10；1Gbps / 10TB；1 IPv4 | US$49.49/年起（LA第三方报$50.49，待核） | 圣诞专场官方挂牌，无需码；限2台/账号，活动机不可升级或换档；部署区实际库存与价格待核，7日退款宣传针对SC2，不保证本款；官网标循环同价，保持原套餐；结算未确认 |
+| [CloudCone XMAS26-STOR-VPS-3](https://hello.cloudcone.com/christmas-2026-storage-vps-sale/) | 美国洛杉矶，普通国际 | 6C/4G/220G SSD缓存HDD RAID-10；1Gbps / 10TB；1 IPv4 | US$40.88/年 | 圣诞专场官方挂牌，无需码；限3台/账号，不可升级或换档；库存待核；SSD缓存大盘非纯SSD，不优先用于高随机IO数据库；官网标循环同价，保持原套餐；结算未确认 |
+
 建站类首次基线：GreenCloud 官方 [Holiday Sale 2026](https://greencloudvps.com/billing/store/holiday-sale-2026) 暂无公开商品，不能据此判断开售时间。
 
 ### 建站类变更记录（北京时间）
@@ -125,6 +132,10 @@ draft: false
 | --- | --- | --- |
 | 12-23 12:33 | GreenCloud LA / 东京 IIJ / 东京 SoftBank | 官网均为 US$25/年、0 台；35GB 磁盘略小于 40GB 参考目标 |
 | 12-23 12:33 | DediOne KC / DediRock NY / RackNerd | 建立三个官网价格参照；尚无值得追抢的新低价 |
+
+| 12-24 00:09 | GreenCloud LA / 东京 IIJ / 东京 SoftBank | 官网直接核对仍0台；圣诞专场未列出三款的新库存 |
+| 12-24 00:09轮次 | Servitro Virtual-1 | [官网](https://my.servitro.com/store/virtual-servers) 原价US$44/年，公开码 S8KQX51KF6 折至US$20/年；[商家12-21论坛回复](https://lowendtalk.com/discussion/224384/12-year-epyc-vps-in-frankfurt-100-christmas-giveaway-10-winners-servitro/p20) 确认续费及工单翻倍；原配1C/4G/25G，需工单变为2C/4G/50G；库存数量及实际结算未核实。依据[服务条款](https://servitro.com/terms)，7日内可申请未用部分退款（有例外），99.5% SLA，不提供备份；[论坛售后反馈](https://lowendtalk.com/discussion/222738/frankfurt-vps-at-12-year-50-giveaway-another-servitro-let-deal/p10) 有分歧 |
+| 12-24 00:09轮次 | CloudCone 圣诞 Pure SSD / Storage | [纯SSD专场](https://hello.cloudcone.com/christmas-2026-ssd-vps-sale/) 4GB档US$49.49/年起；[大盘专场](https://hello.cloudcone.com/christmas-2026-storage-vps-sale/) 4GB档US$40.88/年；标循环同价，无需码，实际部署区和库存待核。普通线路，价格高于低价参考；纯SSD更适合数据库，缓存HDD适合文件备份 |
 
 ## 如何阅读和维护本档案
 

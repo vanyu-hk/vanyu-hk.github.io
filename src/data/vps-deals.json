@@ -59,9 +59,9 @@
     "billingMonths": 1,
     "priceLabel": "¥24.99/月",
     "renewal": "未确认续费金额；以结算页为准",
-    "lastChecked": "2026-12-23",
-    "observedStock": "缺货",
-    "notes": "12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03、18:37及21:18/21:55短暂补货；23:00轮次官网仍缺货",
+    "lastChecked": "2026-12-24",
+    "observedStock": "曾可购",
+    "notes": "12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03、18:37及21:18/21:55短暂补货；23:00轮次官网仍缺货；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费",
     "source": "https://yunyoo.cc/cart?fid=5&gid=24"
   },
   {
@@ -80,9 +80,9 @@
     "billingMonths": 1,
     "priceLabel": "¥33.99/月",
     "renewal": "未确认续费金额；以结算页为准",
-    "lastChecked": "2026-12-23",
-    "observedStock": "缺货",
-    "notes": "12-23 第三方记录17:17、21:18、21:55补货，各约5分钟售罄；23:00轮次官网仍缺货；折扣码未核实",
+    "lastChecked": "2026-12-24",
+    "observedStock": "曾可购",
+    "notes": "12-23 第三方记录17:17、21:18、21:55补货，各约5分钟售罄；23:00轮次官网仍缺货；折扣码未核实；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费",
     "source": "https://yunyoo.cc/cart?fid=5&gid=24"
   },
   {
@@ -101,9 +101,9 @@
     "billingMonths": 1,
     "priceLabel": "¥17.99/月",
     "renewal": "未确认续费金额；以结算页为准",
-    "lastChecked": "2026-12-23",
+    "lastChecked": "2026-12-24",
     "observedStock": "缺货",
-    "notes": "12-23 10:28第三方记录短暂补货；14:08官网缺货；历史活动码见完整文字档案",
+    "notes": "12-23 10:28第三方记录短暂补货；14:08官网缺货；历史活动码见完整文字档案；12-23 23:29 第三方记录再次补货、约5分钟售罄；12-24 00:09轮次官网缺货",
     "source": "https://yunyoo.cc/cart?fid=1&gid=36"
   },
   {
@@ -473,5 +473,68 @@
     "observedStock": "待确认",
     "notes": "现行官网特价；各机房库存及续费需核实，黑五旧价不能当作现价",
     "source": "https://www.racknerd.com/specials/"
+  },
+  {
+    "id": "servitro-virtual-1-xmas",
+    "name": "Servitro Virtual-1",
+    "region": "OTHER",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "普通国际，无优化承诺",
+    "route": "德国法兰克福，普通国际",
+    "configuration": "1C/4G/25G SSD；10Gbps / 1TB；1 IPv4；商家承诺工单免费提升至2C/4G/50G",
+    "currency": "USD",
+    "price": 20,
+    "billingMonths": 12,
+    "priceLabel": "US$20/年（原价US$44/年，需码）",
+    "renewal": "商家12-21确认循环US$20/年，实际结算未验证",
+    "lastChecked": "2026-12-24",
+    "observedStock": "待确认",
+    "notes": "官网列码 S8KQX51KF6，未标零库存；12-21商家公开确认码、工单翻倍及续费；需工单升级，未下单；7日按未使用期退款（符合条款），99.5% SLA，无备份，售后评价有分歧",
+    "source": "https://my.servitro.com/store/virtual-servers"
+  },
+  {
+    "id": "cloudcone-xmas26-ssd-3",
+    "name": "CloudCone XMAS26-SSD-VPS-3",
+    "region": "US",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "普通国际，无优化承诺",
+    "route": "美国，两地可选；第三方观察圣路易斯/洛杉矶，官方部署区库存待核",
+    "configuration": "7C/4G/60G Pure SSD RAID-10；1Gbps / 10TB；1 IPv4",
+    "currency": "USD",
+    "price": 49.49,
+    "billingMonths": 12,
+    "priceLabel": "US$49.49/年起（LA第三方报$50.49，待核）",
+    "renewal": "官网标循环同价，保持原套餐；结算未确认",
+    "lastChecked": "2026-12-24",
+    "observedStock": "待确认",
+    "notes": "圣诞专场官方挂牌，无需码；限2台/账号，活动机不可升级或换档；部署区实际库存与价格待核，7日退款宣传针对SC2，不保证本款",
+    "source": "https://hello.cloudcone.com/christmas-2026-ssd-vps-sale/"
+  },
+  {
+    "id": "cloudcone-xmas26-stor-3",
+    "name": "CloudCone XMAS26-STOR-VPS-3",
+    "region": "US",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "普通国际，无优化承诺",
+    "route": "美国洛杉矶，普通国际",
+    "configuration": "6C/4G/220G SSD缓存HDD RAID-10；1Gbps / 10TB；1 IPv4",
+    "currency": "USD",
+    "price": 40.88,
+    "billingMonths": 12,
+    "priceLabel": "US$40.88/年",
+    "renewal": "官网标循环同价，保持原套餐；结算未确认",
+    "lastChecked": "2026-12-24",
+    "observedStock": "待确认",
+    "notes": "圣诞专场官方挂牌，无需码；限3台/账号，不可升级或换档；库存待核；SSD缓存大盘非纯SSD，不优先用于高随机IO数据库",
+    "source": "https://hello.cloudcone.com/christmas-2026-storage-vps-sale/"
   }
 ]
