@@ -299,8 +299,8 @@
     "priceLabel": "¥29.90/月",
     "renewal": "未确认续费金额；以结算页为准",
     "lastChecked": "2026-12-23",
-    "observedStock": "曾可购",
-    "notes": "12-23 20:00轮次官网0可用；20:32第三方记录补货，21:06轮次官网1可用；码未验证适用；Mini仅退账户余额",
+    "observedStock": "缺货",
+    "notes": "12-23 20:00轮次官网0可用；20:32第三方记录补货，21:06轮次官网1可用，22:00轮次再次官网0可用；码未验证适用；Mini仅退账户余额",
     "source": "https://my.zorocloud.com/store/jp-tri",
     "routeSource": "https://mjjit.com/review/1042770/"
   },

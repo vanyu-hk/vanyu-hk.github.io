@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-23 21:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-23 22:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -46,7 +46,7 @@ draft: false
 
 | 商家 / 套餐 | 实付挂牌价 | 配置；带宽 / 月流量 | 去程与回程 | 最近核查 / 备注 |
 | --- | --- | --- | --- | --- |
-| [ZoroCloud JP-TRI-Mini](https://my.zorocloud.com/store/jp-tri) | ¥29.90/月 | 1C/1G/10G；50Mbps / 500GB | 标称三网优化回程；[第三方同系列实测](https://mjjit.com/review/1042770/) 联通10099→4837、移动CMI，去程未确认 | 12-23 20:00轮次官网0可用；20:32第三方记录补货，21:06轮次官网1可用；码未验证适用；Mini仅退账户余额 |
+| [ZoroCloud JP-TRI-Mini](https://my.zorocloud.com/store/jp-tri) | ¥29.90/月 | 1C/1G/10G；50Mbps / 500GB | 标称三网优化回程；[第三方同系列实测](https://mjjit.com/review/1042770/) 联通10099→4837、移动CMI，去程未确认 | 12-23 20:00轮次官网0可用；20:32第三方记录补货，21:06轮次官网1可用，22:00轮次再次官网0可用；码未验证适用；Mini仅退账户余额 |
 | [Akile JPIIJ-Lite](https://akile.io/zh-cn/vps/japan) | ¥24.99/月 | 1C/1G/10G；1Gbps / 1TB | IIJ/SoftBank 上游；不等于联通、移动双向优化 | 12-21 检查曾有货20+，当前库存待确认 |
 | [TCSCloud TPE-P Lite](https://billing.tcscloud.net/index.php?rp=/store/taipei-premium) | US$5.83/月 | 1C/1G/10G；1Gbps / 750GB双向 | 官方称大陆基础优化、无SLA；历史回程观察联通4837、移动CMI；去程未证实 | 12-22 曾确认可购；12-23 仍列产品，库存随结算变化 |
 
@@ -101,6 +101,7 @@ draft: false
 | 12-23 18:37 | 云悠 LA 4837 Mini | [第三方时间线](https://vpsding.com/restock/) 记录补货、约5分钟后售罄；21:00轮次官网仍缺货，未确认当时可购买 |
 | 12-23 20:00轮次 | ZoroCloud JP-TRI-Mini | [官网](https://my.zorocloud.com/store/jp-tri) 成功列出原价 ¥29.90/月、50Mbps/500GB，但库存已显示0可用；第三方在售记录滞后，不作为当前库存依据 |
 | 12-23 20:32、21:06 | ZoroCloud JP-TRI-Mini | [第三方追踪](https://vpsrestock.com/zorocloud/) 记录20:32补货，21:06轮次[官网](https://my.zorocloud.com/store/jp-tri) 显示1可用，¥29.90/月原价不变；未确认新客码或循环折扣适用，Mini仅退账户余额 |
+| 12-23 22:00轮次 | ZoroCloud JP-TRI-Mini | [第三方追踪](https://vpsrestock.com/zorocloud/) 记录20:32补货后约59分钟售罄；本轮[官网](https://my.zorocloud.com/store/jp-tri) 确认0可用，价格未变 |
 
 ## 建站型 VPS（独立统计）
 
