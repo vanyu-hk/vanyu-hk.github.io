@@ -1,0 +1,84 @@
+---
+title: "优化线路 VPS 价格与优惠历史档案（持续更新）"
+description: "按美国、日本、台湾及运营商线路归档 VPS 报价、优惠码、续费与补货记录，区分官方信息、实测和未证实线索。"
+pubDate: "2026-12-23"
+updatedDate: "2026-12-23"
+tags: ["VPS", "价格追踪", "优惠码", "9929", "4837", "CMIN2"]
+category: "network"
+draft: false
+---
+
+> 最近整理：2026-12-23 11:53（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+
+## 概览
+
+首期归档 12 个独立套餐，其中美国 9、日本 2、台湾 1。另列 3 条尚未核实适用性的折扣线索。12 个套餐中，2 个具有单独的官方活动或特价名称（NoSLA 冬特惠、DediOne Special），其余 10 个为常规报价或观察对象；**尚未发现已确认适用于目标低价优化套餐的 2026 圣诞新优惠码**。这里的统计只覆盖本档案，不是全网库存总量。
+
+选择时要看真正支付的金额、带宽、流量计费方式、去程与回程，而非只看广告上的“月均价”或“三网优化”。
+
+## 套餐价格基线与最新记录
+
+配置记为 CPU 核数 / 内存 / 磁盘；双向表示上传和下载都计入配额。线路信息除注明实测外为供应商描述或历史观察，不能视为晚高峰速度保证。
+
+### 美国（洛杉矶为主）
+
+| 商家 / 套餐 | 实付挂牌价 | 配置；带宽 / 月流量 | 去程与回程 | 最近核查 / 备注 |
+| --- | --- | --- | --- | --- |
+| [DediOne CMIN2.1C1G10G-Annual](https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii) | US$29.99/年（约 $2.50/月，须年付） | 1C/1G/10G；200Mbps / 500GB | 联通 CUII/9929、移动 CMIN2；方向未分别证实 | 12-23 11:43 官网零库存；常规价，无新节日码 |
+| [DediOne CN.2C2G40G-Special-25.99](https://dedione.com/store/special-vps-plans) | US$25.99/年（约 $2.17/月） | 2C/2G/40G；200Mbps / 不限 | 联通4837、移动CMI；双向程度未确认 | 12-23 11:08 观察库存213；既有特价非圣诞新款 |
+| [云悠 4837ISP-TCVM Mini](https://yunyoo.cc/cart?fid=5&gid=24) | ¥24.99/月 | 1C/1G/10G起；300Mbps / 500GB双向 | 商家标三网回程4837；去程未保证 | 12-23 03:08 曾显示库存较少，08:10售罄；11:53公开缓存冲突，待实时确认 |
+| [云悠 4837ISP TCVM Basic](https://yunyoo.cc/cart?fid=5&gid=24) | ¥33.99/月 | 2C/1G/10G起；300Mbps / 900GB双向 | 回程4837；去程未保证 | 12-23 缺货；折扣码未核实 |
+| [云悠 C.Lite Mini](https://yunyoo.cc/cart?fid=1&gid=36) | ¥17.99/月 | 1C/1G/10G起；500Mbps / 1TB双向 | 回程4837；去程未确认 | 12-23 11:08 缺货；历史活动码见下 |
+| [云悠 C.Std.T Basic](https://yunyoo.cc/cart?fid=1&gid=13) | ¥19.99/月 | 2C/1G/磁盘待核；100Mbps / 600GB双向 | 标称9929与CMIN2；方向待核 | 12-23 11:08 缺货 |
+| [HostDare CSSD1](https://bill.hostdare.com/store/premium-china-optimized-nvme-kvm) | US$60.99/年 | 1C/1G/25G；50Mbps / 500GB | CN2 GIA、9929、CMIN2，官网标单程 | 12-23 11:43 零库存；不套用普通国际产品优惠 |
+| [NoSLA 26冬-小杯](https://ccp.nosla.cloud/order/main/packages/lax-winter26/?group_id=64) | ¥179/年（约 ¥14.92/月） | 1C/768MB/7G；150Mbps共享 / 300GB双向 | 官网：联通常规去回9929，移动常规去回CMIN2；高入向流量可能切换去程 | 冬季活动价，非新圣诞码；12-23 官网列套餐，库存数量待确认 |
+| [CstoneCloud CUII-9929-A](https://www.cstonecloud.com/store/cuii9929) | ¥35/月（常规价） | 1C/1G/20G；100Mbps / 1TB | 官网标五网回程9929；去程未单独证明 | 12-23 官网挂牌；库存、节日码和续费待确认 |
+
+### 日本与台湾
+
+| 商家 / 套餐 | 实付挂牌价 | 配置；带宽 / 月流量 | 去程与回程 | 最近核查 / 备注 |
+| --- | --- | --- | --- | --- |
+| [ZoroCloud JP-TRI-Mini](https://my.zorocloud.com/store/jp-tri) | ¥29.90/月 | 1C/1G/10G；50Mbps / 500GB | 标称三网优化回程；[第三方同系列实测](https://mjjit.com/review/1042770/) 联通10099→4837、移动CMI，去程未确认 | 12-23 上午补货，11:08仍可购；码未验证适用 |
+| [Akile JPIIJ-Lite](https://akile.io/zh-cn/vps/japan) | ¥24.99/月 | 1C/1G/10G；1Gbps / 1TB | IIJ/SoftBank 上游；不等于联通、移动双向优化 | 12-21 检查曾有货20+，当前库存待确认 |
+| [TCSCloud TPE-P Lite](https://billing.tcscloud.net/index.php?rp=/store/taipei-premium) | US$5.83/月 | 1C/1G/10G；1Gbps / 750GB双向 | 官方称大陆基础优化、无SLA；历史回程观察联通4837、移动CMI；去程未证实 | 12-22 曾确认可购；12-23 仍列产品，库存随结算变化 |
+
+## 已发现的公开促销规则
+
+这些活动和常规价格独立记录，不表示今天每个套餐都可以使用。未实际下单验证。
+
+| 商家 / 范围 | 公开优惠 | 条件与续费 | 证据与状态 |
+| --- | --- | --- | --- |
+| NoSLA 洛杉矶 26冬特惠 | 小杯 ¥179/年直降，无需输入码 | 未核实续费金额；300GB 双向，流量耗尽后约0.5Mbps | [官方产品说明](https://ccp.nosla.cloud/order/main/packages/lax-winter26/?group_id=64)；历史活动价，库存未确认 |
+| DediOne CN Special | US$25.99/年特价 | 原价对照与续费未确认，不编造折扣比例 | [官方特价区](https://dedione.com/store/special-vps-plans)，既有特价，非圣诞新品 |
+| HostDare 日本 JSSD/NKVM | `WWP2OEG8IM`，9折 | 官网称循环优惠；年付及多年套餐，实际订单及续费条款以结算页为准 | [官网优惠说明](https://hostdare.com/promo.html)，12-23可见；不是新圣诞活动 |
+| 云悠 C.Lite | `67`，月付8折，若 Mini 适用则 ¥14.39/月（理论计算） | 官方当时声明循环折扣、限用一次及限量；现在余额及适用性未知，当前 Mini 缺货 | [官方新品公告](https://yunyoo.cc/newsview?id=60)，历史码，不计为当前确认优惠 |
+
+### 待核实的优惠线索（不可当作可用码）
+
+| 线索 | 潜在优惠 | 尚缺证据 |
+| --- | --- | --- |
+| CstoneCloud 2026 圣诞 | `Christmas-mon` 月付8折、`Christmas-year` 年付6折，传截至 2027-01-31；若 CUII-9929-A 月付适用则 ¥28 | [第三方报道](https://www.vps234.com/cstonecloud-vps-shengdanjie-youhui/)；[官网公告](https://www.cstonecloud.com/announcements)未见活动规则，未确认该SKU库存、续费和码适用；不能由月价推出年付实际价 |
+| ZoroCloud | `ZORO` 月付9折；`ZOROYear` 年付7.5折 | [优惠目录](https://vpsding.com/coupons/)；未确认对 JP-TRI-Mini 和年付账期有效；非已证实2026圣诞码 |
+| HostDare 洛杉矶 CN2/9929/CMIN2 | `XW4JNQQJ8L` 年付8折（第三方记录） | [优惠目录](https://vpsding.com/coupons/)；当前 CSSD1 缺货、未确认官方现行适用性 |
+
+## 历史变更日志（北京时间）
+
+| 时间 | 套餐/活动 | 观察结果 |
+| --- | --- | --- |
+| 12-18 至 12-22 | 云悠 LA 4837 Mini / Basic | 多次补货与售罄，常规月付分别 ¥24.99 / ¥33.99；库存变化快 |
+| 12-19 | DediOne CN Special | US$25.99 年付曾可购，未标圣诞优惠 |
+| 12-21 05:00 前 | Akile JPIIJ-Lite | ¥24.99/月，曾见库存20+ |
+| 12-22 17:13 | TCSCloud TPE-P Lite | US$5.83/月，曾确认可购 |
+| 12-22 | CstoneCloud 圣诞 | 多篇报道出现8折/6折码，待核官方规则及库存 |
+| 12-23 03:00 | DediOne CMIN2 Annual | US$29.99 年付，官网显示零库存 |
+| 12-23 03:08、08:10 | 云悠 LA 4837 Mini | 先显示库存较少，后售罄；后续缓存冲突不计新补货 |
+| 12-23 10:08、11:08 | ZoroCloud JP-TRI-Mini | 确认新补货，¥29.90/月，后一轮仍可购 |
+| 12-23 11:43 | DMIT / 搬瓦工 / HostDare / 绿云等 | 未发现符合低价优化线路条件的新圣诞活动；继续观察。以[DMIT公告](https://www.dmit.io/announcements.php)、[搬瓦工线路页](https://bandwagonhost.com/cn2gia-vps.php)和各厂商官方上下文为准 |
+
+## 如何阅读和维护本档案
+
+- **实付与月均分开**：US$29.99/年不是每月付 US$2.50；长账期要一次支付，退款和续费可能有限制。
+- **去回程分开**：本地到机房为去程，机房到本地为回程；只有回程优化不等于双程优化。相同 AS 也不代表同样的带宽或晚高峰质量。
+- **折扣状态分开**：官网规则、实际适用确认、第三方线索、历史失效不合并计算。未确认折扣按挂牌价预算。
+- **保留历史**：新报价、补货、售罄、优惠生效或结束时新增日志并更新对应套餐行；同一次库存批次不重复统计。只有出现真实变化才更新本文。
+- **测试与条款**：购买前核对退款、流量及可接受使用条款；尽量用官方 Looking Glass，在自己实际网络晚高峰测延时、丢包与持续吞吐。NoSLA 等商家对购买后的测速有使用限制，应遵守条款。
