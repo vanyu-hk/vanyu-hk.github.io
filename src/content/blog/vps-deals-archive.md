@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-23 11:53（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-23 12:33（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 ## 概览
 
@@ -75,6 +75,28 @@ draft: false
 | 12-23 03:08、08:10 | 云悠 LA 4837 Mini | 先显示库存较少，后售罄；后续缓存冲突不计新补货 |
 | 12-23 10:08、11:08 | ZoroCloud JP-TRI-Mini | 确认新补货，¥29.90/月，后一轮仍可购 |
 | 12-23 11:43 | DMIT / 搬瓦工 / HostDare / 绿云等 | 未发现符合低价优化线路条件的新圣诞活动；继续观察。以[DMIT公告](https://www.dmit.io/announcements.php)、[搬瓦工线路页](https://bandwagonhost.com/cn2gia-vps.php)和各厂商官方上下文为准 |
+
+## 建站型 VPS（独立统计）
+
+建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。以下为 2026-12-23 12:33（北京时间）首次建立的价格基线；其中 3 个低价套餐已缺货，另 3 个为价格参照，尚未确认具体机房可购及续费条件。共 6 个独立 SKU，不计入上方 12 个优化线路套餐统计。未发现已核实可买且明显优于基线的低价新优惠。
+
+| 商家 / 套餐 | 地区 / 线路 | 配置；带宽 / 月流量 | 实付挂牌价 | 库存、优惠与限制 |
+| --- | --- | --- | --- | --- |
+| [GreenCloud BudgetKVMLA-2](https://greencloudvps.com/billing/store/budget-kvm-sale) | 洛杉矶，普通国际 | 2C/4G/35G NVMe；10Gbps / 4TB；1 IPv4 | US$25/年 | 官网 0 台；不退款；续费及新客码未确认 |
+| [GreenCloud BudgetKVMJPVF-2](https://greencloudvps.com/billing/store/budget-kvm-sale) | 东京 IIJ，去回程优化未证实 | 2C/4G/35G SSD；10Gbps / 750GB；1 IPv4 | US$25/年 | 官网 0 台；不退款；续费及新客码未确认 |
+| [GreenCloud BudgetKVMJP-2](https://greencloudvps.com/billing/store/budget-kvm-sale) | 东京 SoftBank，去回程优化未证实 | 2C/4G/35G SSD；10Gbps / 750GB；1 IPv4 | US$25/年 | 官网 0 台；不退款；续费及新客码未确认 |
+| [DediOne 20250927-KC-Special-40.99](https://dedione.com/store/special-vps-plans) | 美国密苏里，未见优化承诺 | 2C/4G/80G NVMe；1Gbps / 8TB；1 IPv4 | US$40.99/年 | 官网挂牌，库存及续费未确认；既有特价 |
+| [DediRock Promo Performance VPS NY Power](https://www.billing.dedirock.com/index.php/store/promo-performance) | 纽约州，普通国际 | 2C/4G DDR5/60G NVMe；1Gbps / 6TB；1 IPv4 | US$44.88/年起 | 官网挂牌，库存及续费未确认；黑五历史低价不可视作现行折扣 |
+| [RackNerd 4 GB KVM VPS](https://www.racknerd.com/specials/) | 多机房选择，普通国际 | 3C/4G/60G SSD；1Gbps / 7TB；1 IPv4 | US$59.99/年 | 现行官网特价；各机房库存及续费需核实，黑五旧价不能当作现价 |
+
+建站类首次基线：GreenCloud 官方 [Holiday Sale 2026](https://greencloudvps.com/billing/store/holiday-sale-2026) 暂无公开商品，不能据此判断开售时间。
+
+### 建站类变更记录（北京时间）
+
+| 时间 | 套餐 / 活动 | 观察结果 |
+| --- | --- | --- |
+| 12-23 12:33 | GreenCloud LA / 东京 IIJ / 东京 SoftBank | 官网均为 US$25/年、0 台；35GB 磁盘略小于 40GB 参考目标 |
+| 12-23 12:33 | DediOne KC / DediRock NY / RackNerd | 建立三个官网价格参照；尚无值得追抢的新低价 |
 
 ## 如何阅读和维护本档案
 
