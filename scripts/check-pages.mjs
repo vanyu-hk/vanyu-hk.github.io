@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -37,6 +38,11 @@ for (const file of files) {
   assert.match(text, /action="\/search\/"[^>]*method="get"/, `Missing global search: ${file}`);
   assert.match(text, /class="[^"]*portal-right[^"]*"/, `Missing right rail: ${file}`);
 
+  // Analytics is private to the owner, never active on search or converter pages.
+  const analytics = text.match(/<script[^>]*id="blog-analytics"[^>]*>([\s\S]*?)<\/script>/g) || [];
+  const excluded = /^dist\/(search|tools\/subscription-converter)\//.test(file);
+  assert.equal(analytics.length, excluded ? 0 : 1, `Analytics placement mismatch: ${file}`);
+
   // Archive, tag, and column headings must share a single header component.
   if (/^dist\/(columns|tags)\//.test(file) || file === 'dist/posts/index.html') {
     assert.match(text, /<header\b[^>]*class="[^"]*section-page-header[^"]*"/, `Header mismatch: ${file}`);
@@ -53,6 +59,25 @@ assert.equal(broken.size, 0, `Broken internal links or images: ${[...broken].joi
 const search = read(join(base, 'search/index.html'));
 const articles = files.filter(file => /^dist\/posts\/.+\/index\.html$/.test(file));
 assert.equal((search.match(/class="feed-card search-result"/g) || []).length, articles.length, 'Search index should contain exactly the published article routes');
+const analyticsCode = home.match(/<script[^>]*id="blog-analytics"[^>]*>([\s\S]*?)<\/script>/)[1];
+function beaconLoads({hostname = 'vanyu-hk.github.io', search = '', referrer = '', doNotTrack, globalPrivacyControl} = {}) {
+  const appended = [];
+  runInNewContext(analyticsCode, {
+    URL, location: {hostname, search, origin: `https://${hostname}`},
+    navigator: {doNotTrack, globalPrivacyControl},
+    document: {referrer, createElement(){ return {setAttribute(k,v){this[k]=v;}}; },
+      body: {appendChild(el){appended.push(el);}}},
+  });
+  return appended;
+}
+const beacons = beaconLoads();
+assert.equal(beacons.length, 1, 'Public site should load one beacon');
+assert.equal(beacons[0].src, 'https://static.cloudflareinsights.com/beacon.min.js');
+assert.match(JSON.parse(beacons[0]['data-cf-beacon']).token, /^[a-f0-9]{32}$/);
+for (const scenario of [{hostname:'localhost'}, {search:'?q=test'},
+  {referrer:'https://vanyu-hk.github.io/search/?q=test'}, {doNotTrack:'1'}, {globalPrivacyControl:true}]) {
+  assert.equal(beaconLoads(scenario).length, 0, 'Analytics privacy guard failed');
+}
 assert.match(home, /最新文章/, 'Missing home feed');
 assert.match(home, /置顶精选/, 'Missing pinned article');
 // All articles (including same-day publications) must be chronological, not grouped by column.

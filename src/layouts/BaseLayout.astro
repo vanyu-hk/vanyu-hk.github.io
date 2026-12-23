@@ -206,5 +206,26 @@ const ogImageURL = new URL(image, Astro.site || SITE.siteUrl);
         }
       })();
     </script>
+    {import.meta.env.PROD && !/^\/(search|tools\/subscription-converter)(\/|$)/.test(currentPath) && (
+      <script is:inline id="blog-analytics">
+        (() => {
+          // Public reporting identifier, not a Cloudflare account/API credential.
+          if (location.hostname !== 'vanyu-hk.github.io' || location.search ||
+              navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+          // Do not report a same-site referrer containing search or other query parameters.
+          if (document.referrer) {
+            try {
+              const referrer = new URL(document.referrer);
+              if (referrer.origin === location.origin && referrer.search) return;
+            } catch { return; }
+          }
+          const beacon = document.createElement('script');
+          beacon.type = 'module';
+          beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          beacon.setAttribute('data-cf-beacon', JSON.stringify({token: '3b863ee6a7a34375885c3056f6cc3161'}));
+          document.body.appendChild(beacon);
+        })();
+      </script>
+    )}
   </body>
 </html>
