@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-23 22:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-23 23:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -29,8 +29,8 @@ draft: false
 | --- | --- | --- | --- | --- |
 | [DediOne CMIN2.1C1G10G-Annual](https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii) | US$29.99/年（约 $2.50/月，须年付） | 1C/1G/10G；200Mbps / 500GB | 联通 CUII/9929、移动 CMIN2；方向未分别证实 | 12-23 11:43 官网零库存；常规价，无新节日码 |
 | [DediOne CN.2C2G40G-Special-25.99](https://dedione.com/store/special-vps-plans) | US$25.99/年（约 $2.17/月） | 2C/2G/40G；200Mbps / 不限 | 联通4837、移动CMI；双向程度未确认 | 12-23 11:08 观察库存213；既有特价非圣诞新款 |
-| [云悠 4837ISP-TCVM Mini](https://yunyoo.cc/cart?fid=5&gid=24) | ¥24.99/月 | 1C/1G/10G起；300Mbps / 500GB双向 | 商家标三网回程4837；去程未保证 | 12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03短暂补货，18:37约5分钟售罄；21:00轮次官网仍缺货 |
-| [云悠 4837ISP TCVM Basic](https://yunyoo.cc/cart?fid=5&gid=24) | ¥33.99/月 | 2C/1G/10G起；300Mbps / 900GB双向 | 回程4837；去程未保证 | 12-23 17:17 第三方记录补货、约5分钟后售罄；18:00轮次官网仍缺货；折扣码未核实 |
+| [云悠 4837ISP-TCVM Mini](https://yunyoo.cc/cart?fid=5&gid=24) | ¥24.99/月 | 1C/1G/10G起；300Mbps / 500GB双向 | 商家标三网回程4837；去程未保证 | 12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03、18:37及21:18/21:55短暂补货；23:00轮次官网仍缺货 |
+| [云悠 4837ISP TCVM Basic](https://yunyoo.cc/cart?fid=5&gid=24) | ¥33.99/月 | 2C/1G/10G起；300Mbps / 900GB双向 | 回程4837；去程未保证 | 12-23 第三方记录17:17、21:18、21:55补货，各约5分钟售罄；23:00轮次官网仍缺货；折扣码未核实 |
 | [云悠 C.Lite Mini](https://yunyoo.cc/cart?fid=1&gid=36) | ¥17.99/月 | 1C/1G/10G起；500Mbps / 1TB双向 | 回程4837；去程未确认 | 12-23 10:28第三方记录短暂补货；14:08官网缺货；历史活动码见下 |
 | [云悠 C.Std.T Basic](https://yunyoo.cc/cart?fid=1&gid=13) | ¥19.99/月 | 2C/1G/30G起；100Mbps / 600GB双向 | 标称9929与CMIN2；方向待核 | 12-23 11:08 缺货 |
 | [云悠 C.Std.T Plus](https://yunyoo.cc/cart?fid=1&gid=13) | ¥24.99/月 | 2C/2G/30G起；100Mbps / 700GB双向 | 标称9929与CMIN2；方向待核 | 12-23 12:44第三方记录短暂补货，14:08官网缺货；无已核实新优惠码 |
@@ -102,6 +102,7 @@ draft: false
 | 12-23 20:00轮次 | ZoroCloud JP-TRI-Mini | [官网](https://my.zorocloud.com/store/jp-tri) 成功列出原价 ¥29.90/月、50Mbps/500GB，但库存已显示0可用；第三方在售记录滞后，不作为当前库存依据 |
 | 12-23 20:32、21:06 | ZoroCloud JP-TRI-Mini | [第三方追踪](https://vpsrestock.com/zorocloud/) 记录20:32补货，21:06轮次[官网](https://my.zorocloud.com/store/jp-tri) 显示1可用，¥29.90/月原价不变；未确认新客码或循环折扣适用，Mini仅退账户余额 |
 | 12-23 22:00轮次 | ZoroCloud JP-TRI-Mini | [第三方追踪](https://vpsrestock.com/zorocloud/) 记录20:32补货后约59分钟售罄；本轮[官网](https://my.zorocloud.com/store/jp-tri) 确认0可用，价格未变 |
+| 12-23 21:18、21:55 | 云悠 LA 4837 Mini / Basic | [第三方时间线](https://vpsding.com/restock/) 显示 Mini 两次分别约10、5分钟售罄，Basic 各约5分钟售罄；23:00轮次[官网](https://yunyoo.cc/cart?fid=5&gid=24) 仍缺货，未确认当时可购 |
 
 ## 建站型 VPS（独立统计）
 
