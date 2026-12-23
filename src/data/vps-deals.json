@@ -107,6 +107,27 @@
     "source": "https://yunyoo.cc/cart?fid=1&gid=36"
   },
   {
+    "id": "yunyoo-clite-basic",
+    "name": "云悠 C.Lite Basic",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837"
+    ],
+    "evidence": "厂商标称回程",
+    "route": "回程4837；去程未确认",
+    "configuration": "2C/1G/20G起；500Mbps / 2TB双向",
+    "currency": "CNY",
+    "price": 32.99,
+    "billingMonths": 1,
+    "priceLabel": "¥32.99/月起",
+    "renewal": "未确认续费金额；以结算页为准",
+    "lastChecked": "2026-12-24",
+    "observedStock": "曾可购",
+    "notes": "12-24 00:16 第三方记录补货；01:08 官网显示库存较少；历史首发码67理论¥26.39/月循环，当前有效性未知",
+    "source": "https://yunyoo.cc/cart?fid=1&gid=36"
+  },
+  {
     "id": "yunyoo-cstd-basic",
     "name": "云悠 C.Std.T Basic",
     "region": "US",
