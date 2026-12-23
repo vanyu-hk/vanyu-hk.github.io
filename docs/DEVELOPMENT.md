@@ -145,3 +145,13 @@ draft: false
 3. **上线后确认**：
    - 推送后确认 GitHub Actions `Deploy Astro Blog to GitHub Pages` 构建与部署均成功；
    - 核查线上公网 URL 与关键改动生效后，再宣告上线（若是阶段发布，此时再打版本 Tag）。
+
+---
+
+## 七、VPS 基线档案的同步规范（V1.3）
+
+- 文字历史档案保持在 `src/content/blog/vps-deals-archive.md`，保留优惠码、历史变化日志与出处；独立结构化基线 `src/data/vps-deals.json` 只记录同一套餐最新可核查的历史观察，不是实时库存 API。
+- 每次真实变化应在同一个提交更新文字档案相应套餐行及 JSON 记录；新增独立 SKU 使用稳定唯一小写短横线 ID，不更换旧 ID。未核实线索不要新增到已确认报价；观察时间转为北京时间 YYYY-MM-DD，只有官网/证据确实核查过才能刷新 lastChecked。
+- 核查记录必须包含原币种 currency、原账期 billingMonths（1/3/6/12/24/36）、实付 price、priceLabel（含“起”等限定）、配置 configuration、地区 region、用途 purpose、线路标签 routeFamilies、去/回程具体 route、证据 evidence、续费 renewal、日期 lastChecked、当时库存 observedStock（曾可购/缺货/待确认）、公开官网 source 及 notes；如使用第三方线路实测，提供 routeSource 并明确是同系列还是同一精确套餐。价格、流量方向、线路证据和未知续费不得推断。旧数据超过14天自动标灰，仍保留历史。
+- 先执行 `node scripts/check-vps-data.mjs` 和 `node scripts/check-vps-calculator.mjs`，提交前完整构建和页面检查。新工具均只在客户端本地计算/筛选，不加载统计或外部字体、不传输输入。Looking Glass 只链接官方入口与验证说明，不代发网络探测，也不要收集私人 IP。
+- 需要实测 UI 时，使用独立 Python Playwright 环境连接已安装 Chromium，执行 `python3 scripts/check-vps-browser.py`（可选 `CHROMIUM_BIN` 指定已审查浏览器，`VPS_TEST_ARTIFACTS` 指定私有截图目录）。脚本绑定回环地址、使用示例数据并检查布局，先运行本地构建；不将浏览器依赖加进网站 package.json。

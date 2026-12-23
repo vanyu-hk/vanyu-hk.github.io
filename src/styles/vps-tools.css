@@ -1,0 +1,39 @@
+.vps-tool { display:grid; gap:16px; min-width:0; color:var(--text); }
+.vps-tool [hidden] {display:none!important}
+.vps-panel { background:var(--bg-elevated); border:1px solid var(--border); border-radius:14px; padding:18px; min-width:0; }
+.vps-panel h2,.vps-panel h3 {margin:0 0 9px; font-size:1.12rem; overflow-wrap:anywhere}
+.vps-panel p {margin:.5em 0;color:var(--text-secondary);line-height:1.6}
+.vps-note {border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 15px;border-radius:8px;font-size:.9rem;line-height:1.65}
+.vps-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vps-fields label {display:grid;gap:5px;min-width:0;font-size:.88rem;color:var(--text-secondary)}
+.vps-tool input:not([type=checkbox]),.vps-tool select {width:100%;min-width:0;max-width:100%;border:1px solid var(--border-strong);border-radius:7px;background:var(--bg);color:var(--text);padding:9px;font:inherit}
+.vps-tool button {border:1px solid var(--border-strong);border-radius:7px;padding:9px 13px;background:var(--bg-subtle);color:var(--text);font:inherit;cursor:pointer;min-width:0}
+.vps-tool button:hover {border-color:var(--accent)}
+.vps-tool button:disabled {opacity:.55;cursor:not-allowed}
+.vps-tool :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.vps-line {display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}
+.vps-list,.vps-compare {display:grid;gap:10px;min-width:0}
+.vps-compare {grid-template-columns:repeat(3,minmax(0,1fr))}
+.vps-compare .vps-panel {padding:12px}
+.vps-compare .vps-panel h3 {font-size:1rem}
+.vps-pill {display:inline-block;padding:3px 8px;border-radius:999px;background:var(--bg-subtle);font-size:.78rem;line-height:1.5;margin:2px 3px 2px 0;color:var(--text-secondary)}
+.vps-price {font-size:1.5rem;font-weight:650;color:var(--accent);overflow-wrap:anywhere}
+.vps-small {font-size:.82rem;color:var(--text-muted)}
+.vps-meta {margin:10px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.vps-meta div {border-top:1px solid var(--border);padding-top:8px;min-width:0}
+.vps-meta dt {font-size:.78rem;color:var(--text-muted);margin:0 0 2px}
+.vps-meta dd {margin:0;line-height:1.5;overflow-wrap:anywhere;font-size:.9rem;color:var(--text-secondary)}
+.vps-old {background:var(--bg-subtle);border-color:var(--border-strong)}
+.vps-old .vps-price {color:var(--text-secondary)}
+.vps-actions {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.vps-actions a {color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.vps-tool a:hover {text-decoration:underline}
+.vps-output {display:grid;gap:8px;padding:12px;background:var(--bg-subtle);border-radius:8px;font-size:.9rem;overflow-wrap:anywhere;margin:12px 0 0}
+.vps-output strong {color:var(--text)}
+.vps-tool fieldset {margin:0;border:0;padding:0;min-width:0}
+.vps-tool legend {font-weight:650;margin-bottom:10px}
+.vps-choices {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1050px){.vps-compare {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.vps-panel{padding:14px}.vps-fields,.vps-compare,.vps-choices{grid-template-columns:minmax(0,1fr)}.vps-price{font-size:1.25rem}}
+
+#compare-panel {scroll-margin-top:120px}

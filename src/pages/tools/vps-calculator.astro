@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
+import '../../styles/vps-tools.css';
+---
+<BaseLayout title="VPS 费用与流量计算器" description="按实际账期计算持有成本，估算流量消耗和带宽上限；纯浏览器本地计算。" privateTool={true}>
+  <SectionPageHeader eyebrow="VPS / COST & TRAFFIC" title="VPS 费用与流量计算器" description="把首付、续费、平均月费与计费流量分开计算。输入不会上传，不自动获取汇率。" backHref="/tools/" backLabel="实用工具"/>
+  <div class="vps-tool">
+    <div class="vps-note">下方是可修改的示例，不是商家当前报价。汇率手动填写，续费未知时留空；不假定续费同价，不含手续费/税费。流量按十进制 GB 估算。</div>
+    <section class="vps-panel">
+      <h2>01 · 持有成本对比</h2><p>输入每个账期实际支付的金额（已扣优惠）；首付周期与续费周期相同。留空续费不会虚构未来总价。</p>
+      <div class="vps-fields"><label>持有时长<select id="calc-horizon"><option value="12">12 个月</option><option value="24">24 个月</option></select></label></div>
+      <div class="vps-choices">
+        {['a','b'].map((key,i)=><fieldset class="vps-panel"><legend>方案 {key.toUpperCase()}</legend>
+          <div class="vps-fields">
+            <label>首付<input id={key+'-first'} type="number" min="0" step="0.01" value={i?24.99:29.99}/></label>
+            <label>每期续费（可留空）<input id={key+'-renewal'} type="number" min="0" step="0.01" placeholder="未核实"/></label>
+            <label>付款账期<select id={key+'-cycle'}><option value="1" selected={i===1}>月付</option><option value="3">季付</option><option value="6">半年付</option><option value="12" selected={i===0}>年付</option></select></label>
+            <label>币种<select id={key+'-currency'}><option value="USD" selected={i===0}>USD</option><option value="CNY" selected={i===1}>CNY</option><option value="CAD">CAD</option><option value="EUR">EUR</option><option value="JPY">JPY</option><option value="TWD">TWD</option></select></label>
+            <label>1 原币折合人民币<input id={key+'-rate'} type="number" min="0.000001" step="0.000001" value={i?1:7} aria-describedby="rate-example"/></label>
+            <label>月流量 GB（不限/未知留空）<input id={key+'-quota'} type="number" min="0.01" step="any" value="500"/></label>
+          </div>
+          <div id={key+'-result'} class="vps-output" role="status">启用 JavaScript 后计算。</div>
+        </fieldset>)}
+      </div>
+      <p id="rate-example" class="vps-small">示例汇率 7 元/美元仅用于演算，不是实时汇率。CNY 汇率固定 1。每 GB 成本按整个配额用满计算。</p>
+      <p id="cost-difference" class="vps-note" role="status"></p>
+    </section>
+    <section class="vps-panel">
+      <h2>02 · 视频 / 文件传输流量估算</h2>
+      <p>下载指 VPS → 客户端（服务器出流量），上传指客户端 → VPS（服务器入流量）。输入平均实际速度，而非商家端口峰值。</p>
+      <div class="vps-fields">
+        <label>下载均速 Mbps<input id="traffic-down" type="number" min="0" step="any" value="20"/></label>
+        <label>上传均速 Mbps<input id="traffic-up" type="number" min="0" step="any" value="1"/></label>
+        <label>每天使用小时<input id="traffic-hours" type="number" min="0" max="24" step="any" value="2"/></label>
+        <label>本月使用天数<input id="traffic-days" type="number" min="0" max="31" step="1" value="30"/></label>
+        <label>月配额 GB（不限/未知留空）<input id="traffic-quota" type="number" min="0.01" step="any" value="500"/></label>
+        <label>流量计费规则<select id="traffic-mode"><option value="both">入 + 出（双向相加）</option><option value="out">只计服务器出流量</option><option value="in">只计服务器入流量</option><option value="max">入/出取较大值</option></select></label>
+      </div>
+      <div id="traffic-result" class="vps-output" role="status">启用 JavaScript 后计算。</div>
+      <p class="vps-small">公式：GB = Mbps × 秒数 ÷ 8000。实际有协议开销、视频码率波动与其它设备使用；商家 GB/GiB 及超额限速规则以产品条款为准。</p>
+    </section>
+    <div class="vps-note">回到 <a href="/tools/vps-deals/">VPS 价格档案</a> 或 <a href="/tools/looking-glass/">线路测试索引</a>。不下载测速文件，不执行任何网络探测。</div>
+  </div>
+</BaseLayout>
+<script>
+import {estimateCost,estimateTraffic} from '../../utils/vps-calculator.mjs';
+const get=(id:string)=>document.getElementById(id) as HTMLInputElement|HTMLSelectElement;
+const optional=(id:string)=>get(id).value.trim()===''?null:Number(get(id).value);
+const required=(id:string)=>get(id).value.trim()===''?NaN:Number(get(id).value);
+const fmt=(n:number|null)=>n===null?'未知':n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function lines(id:string,items:string[]){const element=document.getElementById(id)!;element.replaceChildren(...items.map(s=>{const d=document.createElement('div');d.textContent=s;return d;}))}
+function costs(){
+  const results: (number|null)[]=[];
+  for(const key of ['a','b']){
+    const currency=get(key+'-currency').value;
+    const rate=get(key+'-rate') as HTMLInputElement;
+    if(currency==='CNY')rate.value='1';rate.disabled=currency==='CNY';
+    try{
+      const r=estimateCost({first:required(key+'-first'),renewal:optional(key+'-renewal'),cycle:required(key+'-cycle'),months:required('calc-horizon'),rate:required(key+'-rate'),quotaGB:optional(key+'-quota')});
+      results.push(r.totalCNY);
+      lines(key+'-result',[
+        '首付：'+currency+' '+fmt(r.first)+' ≈ ¥'+fmt(r.firstCNY),
+        '持有期间 '+r.periods+' 次付款；总支出 '+(r.total===null?'续费待确认':currency+' '+fmt(r.total)+' ≈ ¥'+fmt(r.totalCNY)),
+        '平均月费：'+(r.monthlyCNY===null?'续费待确认':'¥'+fmt(r.monthlyCNY)),
+        '配额用满成本：'+(r.perGB===null?'配额或费用未确认':'¥'+fmt(r.perGB)+'/GB')]);
+    }catch{results.push(null);lines(key+'-result',['请检查金额、账期、汇率与流量输入。']);}
+  }
+  document.getElementById('cost-difference')!.textContent=results.some(v=>v===null)?'两种方案都填入确定的续费金额后，可比较总支出（首期覆盖整个持有期时无需续费）。':results[0]===results[1]?'两个方案的估算总支出相同。':('方案 '+(results[0]!<results[1]!?'A':'B')+' 估算支出较少，差额 ¥'+fmt(Math.abs(results[0]!-results[1]!))+'。');
+}
+function traffic(){
+  try{
+    const r=estimateTraffic(required('traffic-down'),required('traffic-up'),required('traffic-hours'),required('traffic-days'),get('traffic-mode').value,optional('traffic-quota'));
+    lines('traffic-result',[
+      '预估下载 '+fmt(r.downloadGB)+' GB · 上传 '+fmt(r.uploadGB)+' GB',
+      '按所选规则计费 '+fmt(r.countedGB)+' GB',
+      r.remainingGB===null?'配额未设置':r.remainingGB>=0?'剩余 '+fmt(r.remainingGB)+' GB':'超出 '+fmt(-r.remainingGB)+' GB',
+      '按此平均码率，可用传输时长 '+(r.availableHours===null?'无法估算':fmt(r.availableHours)+' 小时')]);
+  }catch{lines('traffic-result',['请填写有效数值，每天不超过 24 小时，每月不超过 31 天。']);}
+}
+for(const key of ['a','b']) get(key+'-currency').addEventListener('change',()=>{const rate=get(key+'-rate') as HTMLInputElement; rate.value=get(key+'-currency').value==='CNY'?'1':'';costs();});
+document.querySelectorAll('.vps-tool input,.vps-tool select').forEach(e=>{e.addEventListener('input',()=>{costs();traffic()});e.addEventListener('change',()=>{costs();traffic()})});
+costs();traffic();
+</script>

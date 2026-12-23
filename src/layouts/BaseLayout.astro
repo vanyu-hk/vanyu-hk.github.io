@@ -15,6 +15,7 @@ interface Props {
   noindex?: boolean;
   showProgress?: boolean;
   activeColumn?: string;
+  privateTool?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   noindex = false,
   showProgress = false,
   activeColumn,
+  privateTool = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
@@ -69,18 +71,19 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
     )}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link
+    {privateTool && <meta name="referrer" content="no-referrer" />}
+    {!privateTool && <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
       media="print"
       onload="this.media='all'"
-    />
-    <noscript>
+    />}
+    {!privateTool && <noscript>
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
       />
-    </noscript>
+    </noscript>}
 
     <script is:inline>
       (() => {
@@ -253,7 +256,7 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
         }
       })();
     </script>
-    {import.meta.env.PROD && !/^\/(search|tools\/subscription-converter|404(?:\.html)?)(\/|$)/.test(currentPath) && (
+    {import.meta.env.PROD && !privateTool && !/^\/(search|tools\/subscription-converter|404(?:\.html)?)(\/|$)/.test(currentPath) && (
       <script is:inline id="blog-analytics">
         (() => {
           // Public reporting identifier, not a Cloudflare account/API credential.
@@ -273,7 +276,7 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
             try {
               const referrer = new URL(document.referrer);
               if (referrer.origin === location.origin &&
-                  (/^\/(search|tools\/subscription-converter)(\/|$)/.test(referrer.pathname) ||
+                  (/^\/(search|tools\/(?:subscription-converter|vps-deals|vps-calculator|looking-glass))(\/|$)/.test(referrer.pathname) ||
                    hasSensitiveQuery(referrer.search))) return;
             } catch { return; }
           }

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validateDeals, isStale } from '../src/utils/vps-data.mjs';
+const rows=JSON.parse(readFileSync('src/data/vps-deals.json','utf8'));
+validateDeals(rows);
+const one=rows[0];const rejects = changes=>assert.throws(()=>validateDeals([{...one,...changes}]));
+rejects({price:-1}); rejects({lastChecked:'2026-02-30'}); rejects({source:''}); rejects({source:'https://example.com/?affid=123'}); rejects({currency:'XYZ'});
+assert.throws(()=>validateDeals([one,one]),/duplicate/);
+assert.equal(isStale('2026-12-01',new Date('2026-12-15T08:00:00+08:00')),false);
+assert.equal(isStale('2026-12-01',new Date('2026-12-16T08:00:00+08:00')),true);
+console.log('PASS: '+rows.length+' VPS records, duplicate/date/price/source and staleness regression checks.');

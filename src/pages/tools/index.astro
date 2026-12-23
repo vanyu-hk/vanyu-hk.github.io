@@ -5,6 +5,12 @@ import SectionPageHeader from '../../components/SectionPageHeader.astro';
 <BaseLayout title="实用工具" description="自用工具箱：隐私优先、可自主控制的实用工具。">
   <SectionPageHeader eyebrow="THE TOOLBOX" title="实用工具" description="不只是阅读，把常用操作做成可以直接使用的工具。" />
   <section class="portal-feed">
+    {[
+      {title:'VPS 价格与线路档案',href:'/tools/vps-deals/',description:'结构化历史套餐，按地区、线路、币种、实付预算筛选，最多比较 3 款；过期记录自动标灰。'},
+      {title:'VPS 费用与流量计算器',href:'/tools/vps-calculator/',description:'比较首付、续费、实际持有成本与月均折算，估算按实际速度消耗的流量，所有计算只在浏览器完成。'},
+      {title:'官方 Looking Glass / 测速索引',href:'/tools/looking-glass/',description:'查看厂商官方测试地址与使用说明，区分去程、回程、延迟、丢包和吞吐量；不代为探测。'}
+    ].map(tool=><article class="feed-card" data-column="network"><div class="feed-copy"><div class="feed-meta"><span class="feed-category">网络与 VPS</span><span>站内工具 · 无数据上传</span></div><h3><a href={tool.href}>{tool.title}</a></h3><p>{tool.description}</p><div class="tool-links"><a class="section-link" href={tool.href}>打开工具 →</a></div></div></article>)}
+    <h2 class="section-title">独立部署工具</h2>
     <article class="feed-card" data-column="technology">
       <div class="feed-copy">
         <div class="feed-meta"><span class="feed-category">网络工具</span><span>在线私有托管 · 离线转换</span></div>
