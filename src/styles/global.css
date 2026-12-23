@@ -1505,10 +1505,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .archive-sidebar { margin-bottom: 0; }
 }
 
-/* Keep all four top-level tabs visible on narrow viewports. */
+/* Keep all three top-level tabs visible on narrow viewports. */
 @media (max-width: 640px) {
   .nav-group { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px; }
-  .nav-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; width: 100%; }
+  .nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; width: 100%; }
   .nav-link { display: flex; justify-content: center; white-space: nowrap; padding: 6px 1px; font-size: .82rem; }
   .nav-links li { min-width: 0; }
 }
@@ -2122,3 +2122,25 @@ a.rail-index:hover { color: var(--accent); }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
+
+/* Compact article tags: no wall of tags above the article stream. */
+.archive-tags {border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);min-width:0}
+.archive-tags summary {display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:42px;padding:10px 14px;font-size:.88rem;font-weight:600;color:var(--text-secondary)}
+.archive-tags summary::-webkit-details-marker,.portal-tags summary::-webkit-details-marker {display:none}
+.archive-tags summary::after,.portal-tags summary::after {content:'+';color:var(--accent);font-size:1.05rem;line-height:1;flex:none}
+.archive-tags[open] summary::after,.portal-tags[open] summary::after {content:'−'}
+.archive-tag-summary {margin-left:auto;overflow-wrap:anywhere;text-align:right;font-size:.78rem;font-weight:400;color:var(--text-muted)}
+.archive-tags[open] summary {border-bottom:1px solid var(--border)}
+.archive-tags-body {padding:12px 14px;display:grid;gap:10px}
+.archive-tags-body .filter-pills {gap:5px}
+.archive-tags-body .filter-pill {padding:5px 10px;font-size:.78rem;min-height:32px;overflow-wrap:anywhere;max-width:100%}
+.archive-tags-body .filter-pill[hidden] {display:none!important}
+.archive-tags-all {justify-self:end;font-size:.8rem}
+.archive-row-tags {gap:4px}
+.archive-row-tags .tag {padding:2px 6px;font-size:.72rem;line-height:1.35;overflow-wrap:anywhere}
+.archive-row-tags .archive-more-tags {color:var(--text-muted);background:transparent}
+.portal-tags summary {cursor:pointer;list-style:none;align-items:center}
+.portal-tags:not([open]) summary {border:0;padding:0;margin:0}
+.portal-tags summary .rail-index {margin-left:auto}
+.portal-tags-all {display:block;text-align:right;margin-top:10px;font-size:.78rem}
+.archive-tags summary:focus-visible,.portal-tags summary:focus-visible {outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}

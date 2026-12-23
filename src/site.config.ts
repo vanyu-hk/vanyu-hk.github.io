@@ -12,7 +12,6 @@ export const SITE = {
   nav: [
     { label: '首页', href: '/' },
     { label: '文章', href: '/posts/' },
-    { label: '标签', href: '/tags/' },
     { label: '关于', href: '/about/' },
   ],
 } as const;
