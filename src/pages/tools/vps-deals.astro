@@ -76,7 +76,7 @@ function renderCompare(){
     btn.textContent=yes?'移出比较':'加入比较';btn.setAttribute('aria-pressed',String(yes));btn.disabled=!yes&&selected.size>=3;const jump=card.querySelector<HTMLElement>('.compare-jump')!;jump.hidden=!selected.size;jump.textContent='查看比较 ('+selected.size+'/3) ↑';
     if(yes){
       const copy=card.cloneNode(true) as HTMLElement;copy.hidden=false;copy.classList.remove('deal-card');copy.removeAttribute('data-id');copy.querySelector('.compare-jump')?.remove();
-      const b=copy.querySelector<HTMLButtonElement>('.deal-add')!;b.textContent='移出比较';b.onclick=()=>{selected.delete(card.dataset.id!);renderCompare();};
+      const b=copy.querySelector<HTMLButtonElement>('.deal-add')!;b.textContent='移出比较';b.removeAttribute('aria-pressed');b.onclick=()=>{selected.delete(card.dataset.id!);renderCompare();};
       get('deal-compare').append(copy);
     }
   }

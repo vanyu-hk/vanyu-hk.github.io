@@ -10,7 +10,7 @@ description: "Use for new or materially changed blog features, architecture, or 
 1. Read AGENTS.md, docs/DEVELOPMENT.md and the relevant section of docs/ROADMAP.md; inspect the current implementation and existing tests.
 2. Define the goal, users, success criteria, constraints and non-goals in a compact plan. Prefer static Astro, existing navigation, native CSS and minimal dependencies. Consider privacy, mobile layout, performance and maintenance.
 3. When there is a real design decision, compare two practical approaches and explain the preferred one. Resolve only material ambiguity with the owner; use reasonable reversible defaults for routine choices. If the owner already approved a direction, do not ask again.
-4. Record the chosen approach, changes, verification and rollback considerations in CHANGELOG.md before implementation. For larger approved stages, keep the design notes in docs/.
+4. Align on the chosen approach, scope, acceptance criteria and rollback plan before coding (keep roadmap-level stage plans in `docs/ROADMAP.md`; note `.gitignore` ignores other files under `docs/`). Only write actual changes and observed verification results to `CHANGELOG.md` after implementation and checks succeed.
 5. Implement the approved plan with small changes; use systematic-debugging for failures and verification-before-completion for final evidence. No new backend, paid service, deployment or expanded permissions without applicable user authorization.
 
 Example: for a new tutorial series, reuse existing category and article routes, specify ordering and mobile UI, build/check pages, and test the actual reading navigation.

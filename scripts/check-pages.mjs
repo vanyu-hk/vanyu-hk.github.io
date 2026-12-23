@@ -167,4 +167,4 @@ assert.match(dealsHtml, /href="\/posts\/vps-deals-archive\/"/);
 await import('./check-vps-data.mjs');
 await import('./check-vps-calculator.mjs');
 
-console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, OG metadata, search index (${searchIndex.length} posts), sitemap/robots/404, V1.2 series/archive/lightbox/fonts, and ${linksChecked} internal links and images checked.`);
+console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, OG metadata, search index (${searchIndex.length} posts), sitemap/robots/404, V1.2 series/archive/lightbox/fonts, V1.3 VPS tools/data/calculator, and ${linksChecked} internal links and images checked.`);

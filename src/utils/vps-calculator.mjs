@@ -1,11 +1,14 @@
 // Decimal networking units (GB = 10^9 bytes, Mbps = 10^6 bits/s).
 export function estimateTraffic(downloadMbps,uploadMbps,hoursPerDay,days,mode,quotaGB) {
   if (![downloadMbps,uploadMbps,hoursPerDay,days].every(n=>Number.isFinite(n)&&n>=0)||hoursPerDay>24||days>31||!['both','out','in','max'].includes(mode)||!(quotaGB===null||(Number.isFinite(quotaGB)&&quotaGB>0))) throw Error('无效的流量计算参数');
-  const f=hoursPerDay*days*3600/8000;
+  const perHourRate=3600/8000;
+  const f=hoursPerDay*days*perHourRate;
   const down=downloadMbps*f,up=uploadMbps*f;
-  const counted=mode==='both'?down+up:mode==='out'?down:mode==='in'?up:Math.max(down,up);
-  const availableHours=quotaGB===null||counted===0?null:quotaGB/((counted/(hoursPerDay*days)));
-  if (![down,up,counted].every(Number.isFinite)) throw Error("数值超出计算范围");
+  const countedMbps=mode==='both'?downloadMbps+uploadMbps:mode==='out'?downloadMbps:mode==='in'?uploadMbps:Math.max(downloadMbps,uploadMbps);
+  const counted=countedMbps*f;
+  const perHourGB=countedMbps*perHourRate;
+  const availableHours=quotaGB===null||perHourGB===0?null:quotaGB/perHourGB;
+  if (![down,up,counted].every(Number.isFinite)||(availableHours!==null&&!Number.isFinite(availableHours))) throw Error("数值超出计算范围");
   return {downloadGB:down,uploadGB:up,countedGB:counted,remainingGB:quotaGB===null?null:quotaGB-counted,availableHours};
 }
 export function estimateCost({first,renewal,cycle,months,rate,quotaGB}) {

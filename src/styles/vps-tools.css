@@ -30,8 +30,9 @@
 .vps-tool a:hover {text-decoration:underline}
 .vps-output {display:grid;gap:8px;padding:12px;background:var(--bg-subtle);border-radius:8px;font-size:.9rem;overflow-wrap:anywhere;margin:12px 0 0}
 .vps-output strong {color:var(--text)}
-.vps-tool fieldset {margin:0;border:0;padding:0;min-width:0}
-.vps-tool legend {font-weight:650;margin-bottom:10px}
+.vps-tool fieldset:not(.vps-panel) {margin:0;border:0;padding:0;min-width:0}
+.vps-tool fieldset.vps-panel {margin:0;min-width:0}
+.vps-tool legend {font-weight:650;padding:0 6px;color:var(--text)}
 .vps-choices {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:1050px){.vps-compare {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.vps-panel{padding:14px}.vps-fields,.vps-compare,.vps-choices{grid-template-columns:minmax(0,1fr)}.vps-price{font-size:1.25rem}}

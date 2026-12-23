@@ -71,7 +71,7 @@ try:
     if route in ['/tools/vps-calculator/','/tools/vps-deals/'] and width in [390,1440]:
      page.screenshot(path=str(artifacts/f'{route.split(chr(47))[2]}-{width}.png'),full_page=False)
   assert not errors,errors
-  page.goto(base+'/tools/vps-calculator/');page.locator('#theme-toggle').click();assert page.locator('html').get_attribute('data-theme')=='dark';page.screenshot(path=str(artifacts/'calculator-dark.png'))
+  page.goto(base+'/tools/vps-calculator/');page.locator('#theme-toggle').click();assert page.locator('html').get_attribute('data-theme')=='dark';page.wait_for_function("getComputedStyle(document.body).backgroundColor === 'rgb(20, 19, 17)'");page.screenshot(path=str(artifacts/'calculator-dark.png'))
 
   # A far-future civil date must turn every archived record into a historical baseline.
   page.clock.install(time=datetime(2035,1,1,tzinfo=timezone.utc))

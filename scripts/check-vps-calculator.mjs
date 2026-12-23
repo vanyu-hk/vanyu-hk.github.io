@@ -10,6 +10,8 @@ assert.equal(estimateTraffic(20,1,2,30,'out',500).countedGB,540);
 assert.equal(estimateTraffic(20,1,2,30,'in',500).countedGB,27);
 assert.equal(estimateTraffic(20,1,2,30,'max',500).countedGB,540);
 assert.equal(estimateTraffic(0,0,0,30,'both',null).availableHours,null);
+assert.equal(estimateTraffic(20,0,0,30,'out',90).availableHours,10);
+assert.throws(()=>estimateTraffic(1e-300,0,1,1,'out',1e300));
 assert.throws(()=>estimateCost({first:-1,renewal:1,cycle:1,months:12,rate:1,quotaGB:null}));
 assert.throws(()=>estimateTraffic(20,1,25,30,'both',500));
 console.log('PASS: cost, renewal unknown, currency rate, cycle, traffic direction, limits and invalid input.');
