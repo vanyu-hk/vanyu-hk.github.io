@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-24 01:08（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-24 02:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -31,10 +31,10 @@ draft: false
 | [DediOne CN.2C2G40G-Special-25.99](https://dedione.com/store/special-vps-plans) | US$25.99/年（约 $2.17/月） | 2C/2G/40G；200Mbps / 不限 | 联通4837、移动CMI；双向程度未确认 | 12-23 11:08 观察库存213；既有特价非圣诞新款 |
 | [云悠 4837ISP-TCVM Mini](https://yunyoo.cc/cart?fid=5&gid=24) | ¥24.99/月 | 1C/1G/10G起；300Mbps / 500GB双向 | 商家标三网回程4837；去程未保证 | 12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03、18:37及21:18/21:55短暂补货；23:00轮次官网仍缺货；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费 |
 | [云悠 4837ISP TCVM Basic](https://yunyoo.cc/cart?fid=5&gid=24) | ¥33.99/月 | 2C/1G/10G起；300Mbps / 900GB双向 | 回程4837；去程未保证 | 12-23 第三方记录17:17、21:18、21:55补货，各约5分钟售罄；23:00轮次官网仍缺货；折扣码未核实；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费 |
-| [云悠 C.Lite Mini](https://yunyoo.cc/cart?fid=1&gid=36) | ¥17.99/月 | 1C/1G/10G起；500Mbps / 1TB双向 | 回程4837；去程未确认 | 12-23 10:28第三方记录短暂补货；14:08官网缺货；历史活动码见下 |
+| [云悠 C.Lite Mini](https://yunyoo.cc/cart?fid=1&gid=36) | ¥17.99/月 | 1C/1G/10G起；500Mbps / 1TB双向 | 回程4837；去程未确认 | 12-23 10:28第三方记录短暂补货；14:08官网缺货；12-24 01:24第三方记录再次补货，02:09官网库存充足；历史码67有效性未知 |
 | [云悠 C.Lite Basic](https://yunyoo.cc/cart?fid=1&gid=36) | ¥32.99/月（起） | 2C/1G/20G起；500Mbps / 2TB双向 | [官方公告](https://yunyoo.cc/newsview?id=60) 确认4837回程；去程未确认 | 12-24 01:08 官网库存较少；历史码67若有效理论¥26.39/月循环，当前不可确认；续费待核 |
-| [云悠 C.Std.T Basic](https://yunyoo.cc/cart?fid=1&gid=13) | ¥19.99/月 | 2C/1G/30G起；100Mbps / 600GB双向 | 标称9929与CMIN2；方向待核 | 12-23 11:08 缺货 |
-| [云悠 C.Std.T Plus](https://yunyoo.cc/cart?fid=1&gid=13) | ¥24.99/月 | 2C/2G/30G起；100Mbps / 700GB双向 | 标称9929与CMIN2；方向待核 | 12-23 12:44第三方记录短暂补货，14:08官网缺货；无已核实新优惠码 |
+| [云悠 C.Std.T Basic](https://yunyoo.cc/cart?fid=1&gid=13) | ¥19.99/月 | 2C/1G/30G起；100Mbps / 600GB双向 | 官方标9929与CMIN2回国优化；去程未证实 | 12-23 11:08 缺货；12-24 01:09仍缺货；01:24记录补货，02:09官网库存充足；无已确认新码 |
+| [云悠 C.Std.T Plus](https://yunyoo.cc/cart?fid=1&gid=13) | ¥24.99/月 | 2C/2G/30G起；100Mbps / 700GB双向 | 官方标9929与CMIN2回国优化；去程未证实 | 12-23 12:44第三方记录短暂补货，14:08官网缺货；12-24 01:09仍缺货；01:24记录补货，02:09官网库存充足；无已核实新优惠码 |
 | [HostDare CSSD1](https://bill.hostdare.com/store/premium-china-optimized-nvme-kvm) | US$60.99/年 | 1C/1G/25G；50Mbps / 500GB | CN2 GIA、9929、CMIN2，官网标单程 | 12-23 11:43 零库存；不套用普通国际产品优惠 |
 | [NoSLA 26冬-小杯](https://ccp.nosla.cloud/order/main/packages/lax-winter26/?group_id=64) | ¥179/年（约 ¥14.92/月） | 1C/768MB/7G；150Mbps共享 / 300GB双向 | 官网：联通常规去回9929，移动常规去回CMIN2；高入向流量可能切换去程 | 冬季活动价，非新圣诞码；12-23 官网列套餐，库存数量待确认 |
 | [CstoneCloud CUII-9929-A](https://www.cstonecloud.com/store/cuii9929) | ¥35/月（常规价） | 1C/1G/20G；100Mbps / 1TB | 官网标五网回程9929；去程未单独证明 | 12-23 官网挂牌；库存、节日码和续费待确认 |
@@ -60,7 +60,7 @@ draft: false
 | NoSLA 洛杉矶 26冬特惠 | 小杯 ¥179/年直降，无需输入码 | 未核实续费金额；300GB 双向，流量耗尽后约0.5Mbps | [官方产品说明](https://ccp.nosla.cloud/order/main/packages/lax-winter26/?group_id=64)；历史活动价，库存未确认 |
 | DediOne CN Special | US$25.99/年特价 | 原价对照与续费未确认，不编造折扣比例 | [官方特价区](https://dedione.com/store/special-vps-plans)，既有特价，非圣诞新品 |
 | HostDare 日本 JSSD/NKVM | `WWP2OEG8IM`，9折 | 官网称循环优惠；年付及多年套餐，实际订单及续费条款以结算页为准 | [官网优惠说明](https://hostdare.com/promo.html)，12-23可见；不是新圣诞活动 |
-| 云悠 C.Lite | `67`，月付8折，若 Mini / Basic 适用则分别 ¥14.39 / ¥26.39/月（理论计算） | 官方当时声明循环折扣、限用一次及限量；现在余额及适用性未知，当前 Mini 缺货 | [官方新品公告](https://yunyoo.cc/newsview?id=60)，历史码，不计为当前确认优惠 |
+| 云悠 C.Lite | `67`，月付8折，若 Mini / Basic 适用则分别 ¥14.39 / ¥26.39/月（理论计算） | 官方当时声明循环折扣、限用一次及限量；当前剩余名额及适用性未知；12-24 02:09 Mini 已补货 | [官方新品公告](https://yunyoo.cc/newsview?id=60)，历史码，不计为当前确认优惠 |
 | PanStar LAX Premium DC2 | `uspdc21215` 循环9折；Nano 挂牌 US$6.99/月，理论约 US$6.29/月 | 领取后3天内有效、账期不限；领取与实际结算、续费金额待确认 | [官方活动页](https://panstar.ai/activities)，12-23 17:10 公开列出且链接指向 DC2；未见旧 `USPre75DC2` 或 `USPre80DC2`，不承诺旧码有效；未标为圣诞专属 |
 
 | 光锥云 美国CUVIP | `us85%` 循环85折；2H1G ¥20→理论¥17/月，4H4G ¥30→理论¥25.50/月 | 官网列明循环折扣；结算、是否叠加及截止待核，300Mbps 是峰值，共享情况与实测未确认 | [官方产品页](https://www.lightcone.hk/cart?fid=3&gid=26)，12-23 18:00轮次可见；常规优惠非圣诞专属 |
@@ -108,6 +108,7 @@ draft: false
 | 12-23 23:29 | 云悠 C.Lite Mini | [第三方补货时间线](https://vpsding.com/restock/) 记录再次补货约5分钟售罄；12-24 00:09轮次[官网](https://yunyoo.cc/cart?fid=1&gid=36)显示缺货，未确认该批当时可购 |
 | 12-23 23:51、12-24 00:09 | 云悠 LA 4837 Mini / Basic | [第三方补货时间线](https://vpsding.com/restock/) 记录23:51补货；00:09直接请求[官网](https://yunyoo.cc/cart?fid=5&gid=24)显示两款库存充足，月付 ¥24.99/¥33.99，回程优化、去程未保证；没有核实新优惠码 |
 | 12-24 00:16、01:08 | 云悠 C.Lite Basic | [第三方补货时间线](https://vpsding.com/restock/) 记录00:16补货；01:08 [官网](https://yunyoo.cc/cart?fid=1&gid=36)显示库存较少；¥32.99/月起、2C/1G/20G起、500Mbps/2TB双向；4837回程优化，去程未验证，历史码67当前有效性未知 |
+| 12-24 01:24、02:09 | 云悠 C.Std.T Basic/Plus 与 C.Lite Mini | [第三方时间线](https://vpsding.com/restock/) 01:24补货；02:09 [C.Std.T 官网](https://yunyoo.cc/cart?fid=1&gid=13)及[C.Lite 官网](https://yunyoo.cc/cart?fid=1&gid=36)确认三款库存充足，挂牌分别 ¥19.99/¥24.99/¥17.99月付起；C.Std.T 标称9929/CMIN2回程，C.Lite标称4837回程，去程及晚高峰未核实。67仅为历史C.Lite码，有效性未知 |
 
 ## 建站型 VPS（独立统计）
 

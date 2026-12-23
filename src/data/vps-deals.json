@@ -102,8 +102,8 @@
     "priceLabel": "¥17.99/月",
     "renewal": "未确认续费金额；以结算页为准",
     "lastChecked": "2026-12-24",
-    "observedStock": "缺货",
-    "notes": "12-23 10:28第三方记录短暂补货；14:08官网缺货；历史活动码见完整文字档案；12-23 23:29 第三方记录再次补货、约5分钟售罄；12-24 00:09轮次官网缺货",
+    "observedStock": "曾可购",
+    "notes": "12-23 10:28第三方记录短暂补货；14:08官网缺货；历史活动码见完整文字档案；12-23 23:29 第三方记录再次补货、约5分钟售罄；12-24 00:09轮次官网缺货；12-24 01:24第三方记录补货，02:09官网库存充足；当前新码及续费未核实",
     "source": "https://yunyoo.cc/cart?fid=1&gid=36"
   },
   {
@@ -136,17 +136,17 @@
       "9929",
       "CMIN2"
     ],
-    "evidence": "厂商标称，方向待核",
-    "route": "标称9929与CMIN2；方向待核",
+    "evidence": "厂商标称回程",
+    "route": "官方标9929与CMIN2回国优化；去程未证实",
     "configuration": "2C/1G/30G起；100Mbps / 600GB双向",
     "currency": "CNY",
     "price": 19.99,
     "billingMonths": 1,
     "priceLabel": "¥19.99/月",
     "renewal": "未确认续费金额；以结算页为准",
-    "lastChecked": "2026-12-23",
-    "observedStock": "缺货",
-    "notes": "12-23 11:08 缺货",
+    "lastChecked": "2026-12-24",
+    "observedStock": "曾可购",
+    "notes": "12-23 11:08 缺货；12-24 01:24第三方记录补货，02:09官网库存充足；当前新码及续费未核实",
     "source": "https://yunyoo.cc/cart?fid=1&gid=13"
   },
   {
@@ -158,17 +158,17 @@
       "9929",
       "CMIN2"
     ],
-    "evidence": "厂商标称，方向待核",
-    "route": "标称9929与CMIN2；方向待核",
+    "evidence": "厂商标称回程",
+    "route": "官方标9929与CMIN2回国优化；去程未证实",
     "configuration": "2C/2G/30G起；100Mbps / 700GB双向",
     "currency": "CNY",
     "price": 24.99,
     "billingMonths": 1,
     "priceLabel": "¥24.99/月",
     "renewal": "未确认续费金额；以结算页为准",
-    "lastChecked": "2026-12-23",
-    "observedStock": "缺货",
-    "notes": "12-23 12:44第三方记录短暂补货，14:08官网缺货；无已核实新优惠码",
+    "lastChecked": "2026-12-24",
+    "observedStock": "曾可购",
+    "notes": "12-23 12:44第三方记录短暂补货，14:08官网缺货；无已核实新优惠码；12-24 01:24第三方记录补货，02:09官网库存充足；当前新码及续费未核实",
     "source": "https://yunyoo.cc/cart?fid=1&gid=13"
   },
   {
