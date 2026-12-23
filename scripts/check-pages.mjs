@@ -160,6 +160,8 @@ for (const tool of ['vps-deals','vps-calculator','looking-glass']) {
 const dealsHtml=read(join(base,'tools/vps-deals/index.html'));
 assert.match(dealsHtml,/id="deal-compare"/);assert.match(dealsHtml,/id="deal-region"/);assert.match(dealsHtml,/id="deal-stock"/);
 const data=JSON.parse(read('src/data/vps-deals.json'));
+assert.match(dealsHtml,/id="deal-routes"/);assert.match(dealsHtml,/id="deal-route-mode"/);
+assert.equal((dealsHtml.match(/<input\b[^>]*name="deal-route"/g)||[]).length,new Set(data.flatMap(row=>row.routeFamilies)).size,'route checkbox count');
 assert.equal((dealsHtml.match(/data-id="[^"]+"/g)||[]).length,data.length,'catalog card count');
 for(const status of ['曾可购','缺货','待确认']) assert.equal((dealsHtml.match(new RegExp(`data-stock="${status}"`,'g'))||[]).length,data.filter(row=>row.observedStock===status).length,`stock card count: ${status}`);
 assert.match(read(join(base,'posts/vps-deals-archive/index.html')), /href="\/tools\/vps-deals\/"/);

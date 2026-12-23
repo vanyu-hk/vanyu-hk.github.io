@@ -19,10 +19,17 @@ const cycles=[...new Set(rows.map(d=>d.billingMonths))].sort((a,b)=>a-b);
         <label>地区<select id="deal-region"><option value="">全部地区</option>{Object.entries(regions).filter(([k])=>rows.some(d=>d.region===k)).map(([k,v])=><option value={k}>{v}</option>)}</select></label>
         <label>用途<select id="deal-purpose"><option value="">全部用途</option><option>优化线路</option><option>建站</option></select></label>
         <label>库存状态（最近核查）<select id="deal-stock"><option value="">全部库存状态</option><option value="曾可购">有货（最近核查时）</option><option value="缺货">缺货</option><option value="待确认">待确认</option></select></label>
-        <label>线路标签<select id="deal-route"><option value="">全部线路</option>{routes.map(x=><option>{x}</option>)}</select></label>
         <label>付款账期<select id="deal-cycle"><option value="">全部账期</option>{cycles.map(n=><option value={n}>{cycleName(n)}付</option>)}</select></label>
         <label>原币种<select id="deal-currency"><option value="">全部币种</option>{currencies.map(c=><option value={c}>{c}</option>)}</select></label>
         <label>最高实付（选定币种后）<input id="deal-budget" type="number" min="0" step="0.01" placeholder="不限制" disabled /></label>
+        <fieldset id="deal-routes" class="deal-route-group" aria-describedby="deal-route-help">
+          <legend>线路标签（可多选）</legend>
+          <div class="deal-route-options">{routes.map(x=><label class="deal-route-chip"><input type="checkbox" name="deal-route" value={x}/><span>{x}</span></label>)}</div>
+          <div class="deal-route-meta">
+            <label>匹配方式<select id="deal-route-mode"><option value="any">任一所选线路</option><option value="all">全部所选线路</option></select></label>
+            <p id="deal-route-help" class="vps-small">未选择标签时显示全部线路；标签不代表去程和回程均已优化。</p>
+          </div>
+        </fieldset>
       </div>
       <div class="vps-line vps-actions"><span id="deal-count" role="status">{rows.length} 款历史套餐</span><button id="deal-reset" type="button">重置筛选</button></div>
       <noscript><p>浏览器未启用 JavaScript，仍可阅读下方所有历史套餐；筛选与比较不可用。</p></noscript>
@@ -45,8 +52,10 @@ const cycles=[...new Set(rows.map(d=>d.billingMonths))].sort((a,b)=>a-b);
 import { isStale } from '../../utils/vps-data.mjs';
 const get = (id:string) => document.getElementById(id)!;
 const cards = Array.from(document.querySelectorAll<HTMLElement>('.deal-card'));
-const ids=['region','purpose','stock','route','cycle','currency','budget'];
+const ids=['region','purpose','stock','cycle','currency','budget'];
 const fields=Object.fromEntries(ids.map(id=>[id,get('deal-'+id) as HTMLInputElement|HTMLSelectElement]));
+const routeChecks=Array.from(document.querySelectorAll<HTMLInputElement>('#deal-routes input[name="deal-route"]'));
+const routeMode=get('deal-route-mode') as HTMLSelectElement;
 const selected=new Set<string>();
 const updateAge=()=>{
   cards.forEach(card=>{
@@ -58,10 +67,13 @@ const updateAge=()=>{
 function filter(){
   fields.budget.disabled=!fields.currency.value;
   if(fields.budget.disabled) fields.budget.value='';
+  const chosenRoutes=routeChecks.filter(input=>input.checked).map(input=>input.value);
   let count=0;
   cards.forEach(card=>{
     const d=card.dataset;
-    const visible=(!fields.region.value||d.region===fields.region.value)&&(!fields.purpose.value||d.purpose===fields.purpose.value)&&(!fields.stock.value||d.stock===fields.stock.value)&&(!fields.route.value||d.route!.split('|').includes(fields.route.value))&&(!fields.cycle.value||d.cycle===fields.cycle.value)&&(!fields.currency.value||d.currency===fields.currency.value)&&(!fields.budget.value||Number(d.price)<=Number(fields.budget.value));
+    const cardRoutes=d.route?.split('|')??[];
+    const routeMatches=chosenRoutes.length===0||(routeMode.value==='all'?chosenRoutes.every(route=>cardRoutes.includes(route)):chosenRoutes.some(route=>cardRoutes.includes(route)));
+    const visible=(!fields.region.value||d.region===fields.region.value)&&(!fields.purpose.value||d.purpose===fields.purpose.value)&&(!fields.stock.value||d.stock===fields.stock.value)&&routeMatches&&(!fields.cycle.value||d.cycle===fields.cycle.value)&&(!fields.currency.value||d.currency===fields.currency.value)&&(!fields.budget.value||Number(d.price)<=Number(fields.budget.value));
     card.hidden=!visible;if(visible)count++;
   });
   get('deal-count').textContent=count+' / '+cards.length+' 款历史套餐';get('deal-empty').hidden=count!==0;
@@ -83,7 +95,9 @@ function renderCompare(){
   get('compare-message').textContent=selected.size>=3?'已选满 3 款；移出一款后可继续选择。':'从下方选择最多三款套餐，可跨筛选条件比较。';
 }
 for(const field of Object.values(fields)){field.addEventListener('change',filter);field.addEventListener('input',filter);}
-get('deal-reset').addEventListener('click',()=>{for(const f of Object.values(fields)) f.value='';filter();});
+for(const input of routeChecks) input.addEventListener('change',filter);
+routeMode.addEventListener('change',filter);
+get('deal-reset').addEventListener('click',()=>{for(const f of Object.values(fields)) f.value='';for(const input of routeChecks) input.checked=false;routeMode.value='any';filter();});
 get('compare-clear').addEventListener('click',()=>{selected.clear();renderCompare();});
 for(const card of cards)card.querySelector('.deal-add')!.addEventListener('click',()=>{const id=card.dataset.id!;if(selected.has(id))selected.delete(id);else if(selected.size<3)selected.add(id);renderCompare();});
 updateAge();filter();renderCompare();
