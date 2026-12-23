@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import retiredPostIds from '../data/retired-posts.json';
 
 export type BlogPost = CollectionEntry<'blog'>;
 
@@ -35,10 +36,15 @@ export function formatPublicationDate(post: BlogPost): string {
 }
 
 export async function getPublishedPosts(): Promise<BlogPost[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ id, data }) => !data.draft && !retiredPostIds.includes(id));
   return posts.sort(
     (a, b) => getPublicationDate(b).valueOf() - getPublicationDate(a).valueOf() || a.id.localeCompare(b.id),
   );
+}
+
+// Only previously published demo pages have a public retirement notice. Unpublished drafts remain private to the build.
+export async function getRetiredPosts(): Promise<BlogPost[]> {
+  return getCollection('blog', ({ id, data }) => !data.draft && retiredPostIds.includes(id));
 }
 
 export function estimateReadingTime(body: string | undefined): string {

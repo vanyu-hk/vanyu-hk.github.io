@@ -1,162 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../site.config';
-import { getPublishedPosts, getColumnGroups } from '../utils/posts';
-
-const posts = await getPublishedPosts();
-const groups = getColumnGroups(posts);
 ---
-
-<BaseLayout title="关于" description="Vanyu 的个人笔记，记录技术探索、学习与生活里的灵感。">
-  <section class="about-hero" aria-labelledby="about-heading">
-    <div class="about-intro">
-      <p class="hero-eyebrow">ABOUT VANYU</p>
-      <h1 id="about-heading">你好，我是 Vanyu<span>。</span></h1>
-      <p class="about-lead">欢迎来到我的数字笔记本。</p>
-      <p>对新技术保持好奇，也珍惜生活中那些值得记录的小事。这个博客用来整理所学、分享实践，把偶然的发现沉淀成随时可以回看的知识。</p>
-      <p>从 AI 动态到网络与工具经验，再到学习和生活，希望这里的每篇笔记，都能为下一次探索留下一点线索。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/columns/">探索专栏 <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="/rss.xml">RSS 订阅</a>
-      </div>
+<BaseLayout title="关于我" description="关于 Vanyu、博客的内容和订阅方式。">
+  <section class="about-intro" aria-labelledby="about-heading">
+    <div class="about-identity">
+      <span class="about-monogram" aria-hidden="true">V</span>
+      <div><h1 id="about-heading">关于我</h1><p class="about-name">Vanyu</p></div>
     </div>
-    <figure class="about-photo">
-      <img src="/images/writing-notes.jpg" alt="阳光下的棉纸卡片、书签与钢笔" width="800" height="600" loading="eager" />
-      <figcaption>VANYU · FIELD NOTES <span>记录 · 探索 · 分享</span></figcaption>
-    </figure>
+    <p>我是 Vanyu。平时喜欢研究 AI、软件工具和网络，也关注金融、游戏和旅行。</p>
+    <p>这里主要放工具使用记录、技术教程和资料整理。比如 VPS 线路怎么选、服务器出了问题怎么查，以及最近有哪些值得试试的 AI 工具。其他感兴趣的内容也会陆续写进来。</p>
   </section>
-
-  <section class="section about-collections" aria-labelledby="about-collections-heading">
-    <div class="section-header">
-      <div>
-        <p class="section-kicker">THE COLLECTIONS</p>
-        <h2 id="about-collections-heading" class="section-title">在这里，你可以读到</h2>
-      </div>
-      <a class="section-link" href="/columns/">全部专栏 →</a>
-    </div>
-    <div class="about-topic-grid">
-      {groups.map(({column, posts: entries}) => (
-        <a class="about-topic" href={`/columns/${column.slug}/`} data-column={column.slug}>
-          <div>
-            <span class="column-eyebrow">{column.en}</span>
-            <h3>{column.title}</h3>
-            <p>{column.description}</p>
-          </div>
-          <span class="about-topic-count">{entries.length} 篇 <span aria-hidden="true">↗</span></span>
-        </a>
-      ))}
-    </div>
+  <section class="about-section" aria-labelledby="about-content-heading">
+    <h2 id="about-content-heading">关于文章</h2>
+    <p>有些是实际操作过的记录，有些是根据官方文档整理的教程。部分内容会借助 AI 辅助整理，实测结果和资料引用会尽量区分，不把没做过的事情写成亲身经历。</p>
+    <ul class="about-reading">
+      <li><a href="/columns/ai/">AI 科技早报</a><span>新模型、开发工具和项目动态</span></li>
+      <li><a href="/columns/network/">网络与 VPS</a><span>线路、服务器和故障排查</span></li>
+      <li><a href="/columns/technology/">软件与工具</a><span>软件教程和开发记录</span></li>
+      <li><a href="/tools/">实用工具</a><span>VPS 比较、费用计算等</span></li>
+    </ul>
   </section>
-
-  <section class="about-closing" aria-label="订阅更新">
-    <div>
-      <p class="section-kicker">STAY CURIOUS</p>
-      <h2>保持好奇，持续记录。</h2>
-      <p>如果这里的内容对你有帮助，欢迎常来看看，或订阅更新。</p>
-    </div>
+  <section class="about-section" aria-labelledby="about-links-heading">
+    <h2 id="about-links-heading">相关链接</h2>
     <div class="about-links">
-      <a class="btn btn-ghost" href="/rss.xml">订阅 RSS</a>
       <a class="btn btn-ghost" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn btn-ghost" href="/rss.xml">RSS 订阅</a>
+      <a class="btn btn-ghost" href="/posts/">全部文章</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .about-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-    align-items: center;
-    gap: clamp(28px, 6vw, 72px);
-    padding: 42px 0 40px;
-    border-bottom: 1px solid var(--border);
-  }
-  .about-intro h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    letter-spacing: -.04em;
-    line-height: 1.25;
-    margin: 0 0 12px;
-  }
-  .about-intro h1 span { color: var(--accent); }
-  .about-intro .about-lead {
-    font-family: var(--font-serif);
-    font-size: 1.23rem;
-    color: var(--text);
-    margin: 0 0 18px;
-  }
-  .about-intro > p:not(.hero-eyebrow):not(.about-lead) {
-    color: var(--text-secondary);
-    line-height: 1.9;
-    margin: 0 0 14px;
-    max-width: 48ch;
-  }
-  .about-intro .hero-actions { margin-top: 24px; }
-  .about-photo {
-    margin: 0;
-    padding: 7px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    box-shadow: var(--shadow-md);
-    background: var(--bg-elevated);
-  }
-  .about-photo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 8px;
-  }
-  .about-photo figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 7px;
-    font: .73rem var(--font-mono);
-    color: var(--text-muted);
-    padding: 13px 7px 6px;
-  }
-  .about-photo figcaption span { font-family: var(--font-sans); }
-  .about-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-  .about-topic {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 18px;
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--column-ink);
-    border-radius: 12px;
-    padding: 20px;
-    background: var(--bg-elevated);
-    transition: box-shadow var(--transition), transform var(--transition);
-  }
-  .about-topic:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-  .about-topic h3 { font: 600 1.28rem/1.35 var(--font-serif); margin: 4px 0 8px; }
-  .about-topic p { font-size: .9rem; color: var(--text-secondary); line-height: 1.7; margin: 0; }
-  .about-topic-count { white-space: nowrap; color: var(--column-ink); font-size: .8rem; font-weight: 600; margin-top: 2px; }
-  .about-closing {
-    margin-top: 44px;
-    padding: 25px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 22px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--bg-subtle);
-  }
-  .about-closing h2 { font: 600 1.45rem/1.4 var(--font-serif); margin: 5px 0 6px; }
-  .about-closing p:not(.section-kicker) { font-size: .93rem; color: var(--text-secondary); margin: 0; }
+  .about-intro { padding: 28px 0 30px; border-bottom: 1px solid var(--border); }
+  .about-identity { display: flex; align-items: center; gap: 17px; margin-bottom: 24px; }
+  .about-monogram { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 15px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--accent); font: 600 2.5rem var(--font-serif); }
+  .about-identity h1 { font: 600 clamp(1.65rem, 4vw, 2.2rem)/1.25 var(--font-serif); margin: 0 0 5px; }
+  .about-name { color: var(--text-muted); font-size: .9rem; margin: 0; }
+  .about-intro > p, .about-section > p { color: var(--text-secondary); line-height: 1.9; max-width: 64ch; margin: 0 0 12px; }
+  .about-intro > p:last-child { margin-bottom: 0; }
+  .about-section { padding: 26px 0; border-bottom: 1px solid var(--border); }
+  .about-section:last-child { border-bottom: 0; }
+  .about-section h2 { font: 600 1.32rem/1.4 var(--font-serif); margin: 0 0 12px; }
+  .about-reading { list-style: none; margin: 16px 0 0; padding: 0; }
+  .about-reading li { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2.1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .about-reading li:last-child { border-bottom: 0; }
+  .about-reading a { color: var(--accent); font-weight: 600; }
+  .about-reading span { color: var(--text-secondary); font-size: .9rem; }
   .about-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  @media (max-width: 800px) {
-    .about-hero { grid-template-columns: 1fr; padding: 24px 0 28px; gap: 28px; }
-    .about-photo img { aspect-ratio: 2 / 1; }
-  }
   @media (max-width: 640px) {
-    .about-hero { padding-top: 20px; gap: 22px; }
-    .about-intro h1 { font-size: clamp(2rem, 8vw, 2.5rem); }
-    .about-intro .about-lead { font-size: 1.12rem; }
-    .about-topic-grid { grid-template-columns: 1fr; gap: 12px; }
-    .about-topic { padding: 16px; }
-    .about-closing { align-items: flex-start; flex-direction: column; padding: 20px; margin-top: 32px; }
+    .about-intro { padding-top: 16px; }
+    .about-monogram { width: 56px; height: 56px; font-size: 2rem; }
+    .about-reading li { grid-template-columns: 1fr; gap: 3px; }
   }
 </style>
