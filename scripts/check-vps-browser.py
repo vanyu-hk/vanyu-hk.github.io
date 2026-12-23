@@ -40,10 +40,34 @@ try:
    page.locator('#deal-reset').click()
    assert page.locator('#deal-stock').input_value()==''
    assert page.locator('.deal-card:visible').count()==count
+  # Route tags: match any by default, or require every selected exact tag.
+  tags=['9929','CMIN2']
+  for tag in tags:page.get_by_role('checkbox',name=tag,exact=True).check()
+  assert page.locator('#deal-route-mode').input_value()=='any'
+  any_rows=[r for r in rows if any(t in r['routeFamilies'] for t in tags)]
+  all_rows=[r for r in rows if all(t in r['routeFamilies'] for t in tags)]
+  visible_ids=lambda:page.locator('.deal-card:visible').evaluate_all('(cards)=>cards.map(c=>c.dataset.id)')
+  assert visible_ids()==[r['id'] for r in any_rows]
+  page.locator('#deal-route-mode').select_option('all')
+  assert visible_ids()==[r['id'] for r in all_rows]
+  page.locator('#deal-stock').select_option('曾可购');page.locator('#deal-region').select_option('US')
+  assert visible_ids()==[r['id'] for r in all_rows if r['observedStock']=='曾可购' and r['region']=='US']
+  page.locator('#deal-reset').click()
+  assert page.locator('#deal-route-mode').input_value()=='any' and page.locator('#deal-routes input:checked').count()==0
+  assert len(visible_ids())==count
+  # Exact membership: CMI must not match CMIN2.
+  page.get_by_role('checkbox',name='CMI',exact=True).check()
+  assert visible_ids()==[r['id'] for r in rows if 'CMI' in r['routeFamilies']]
+  page.get_by_role('checkbox',name='普通国际',exact=True).check()
+  page.locator('#deal-route-mode').select_option('all')
+  assert visible_ids()==[r['id'] for r in rows if all(t in r['routeFamilies'] for t in ['CMI','普通国际'])]
+  assert page.locator('#deal-empty').is_visible()==(len(visible_ids())==0)
+  page.locator('#deal-reset').click()
   page.locator('#deal-currency').select_option('CNY');page.locator('#deal-budget').fill('25');assert page.locator('.deal-card:visible').count()==sum(r['currency']=='CNY' and r['price']<=25 for r in rows),page.locator('.deal-card:visible').count()
   page.locator('#deal-reset').click()
   for i in range(3):page.locator('.deal-card .deal-add').nth(i).click()
   page.locator('#deal-stock').select_option('待确认');assert page.locator('#compare-count').inner_text()=='3 / 3';page.locator('#deal-reset').click()
+  page.get_by_role('checkbox',name='9929',exact=True).check();assert page.locator('#compare-count').inner_text()=='3 / 3';page.locator('#deal-reset').click()
   assert page.locator('#compare-count').inner_text()=='3 / 3';assert page.locator('.deal-card .deal-add').nth(3).is_disabled();page.locator('.deal-card .compare-jump').first.click();assert page.evaluate('location.hash')=='#compare-panel'
   page.locator('#deal-compare button').first.click();assert page.locator('#compare-count').inner_text()=='2 / 3'
   page.locator('#compare-clear').click();assert page.locator('#deal-compare article').count()==0
@@ -65,6 +89,13 @@ try:
    for route in ['/tools/','/tools/vps-deals/','/tools/vps-calculator/','/tools/looking-glass/','/posts/vps-deals-archive/']:
     page.goto(base+route)
     if route=='/tools/vps-deals/':
+     page.get_by_role('checkbox',name='9929',exact=True).check()
+     page.get_by_role('checkbox',name='CMIN2',exact=True).check()
+     page.locator('#deal-route-mode').select_option('all')
+     assert page.locator('.deal-card:visible').count()==len(all_rows)
+     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+     if width in [390,1440]:page.locator('#deal-routes').screenshot(path=str(artifacts/f'route-filter-{width}.png'))
+     page.locator('#deal-reset').click()
      for i in range(3):page.locator('.deal-card .deal-add').nth(i).click()
      page.locator('.deal-card .compare-jump').first.click();page.locator('#compare-panel').scroll_into_view_if_needed()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,route,page.evaluate('document.documentElement.scrollWidth'))
@@ -80,6 +111,6 @@ try:
   assert '已超期' in page.locator('.age-badge').first.inner_text()
   browser.close()
 
- print('PASS: filters (including last-observed stock/reset/combined filtering), budget, three-item compare (limit/remove/clear), calculator renewal and traffic modes, region/route search, no external requests on three private tools, 390/768/1440 widths, dark theme, zero page errors.')
+ print('PASS: filters (including stock and route ANY/ALL, exact CMI, reset/combined filtering), budget, three-item compare (limit/remove/clear), calculator renewal and traffic modes, region/route search, no external requests on three private tools, 390/768/1440 widths, dark theme, zero page errors.')
 finally:
  server.terminate();server.wait(timeout=10)
