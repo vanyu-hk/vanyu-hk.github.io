@@ -82,7 +82,7 @@
     "renewal": "未确认续费金额；以结算页为准",
     "lastChecked": "2026-12-23",
     "observedStock": "缺货",
-    "notes": "12-23 缺货；折扣码未核实",
+    "notes": "12-23 17:17 第三方记录补货、约5分钟后售罄；18:00轮次官网仍缺货；折扣码未核实",
     "source": "https://yunyoo.cc/cart?fid=5&gid=24"
   },
   {
@@ -238,6 +238,48 @@
     "observedStock": "曾可购",
     "notes": "12-23 17:10 官网显示 Available；uspdc21215 循环9折，领取后3天内有效、账期不限，理论约 US$6.29/月，未领取或实际结算；非已证实圣诞专属",
     "source": "https://panstar.ai/servers?regionId=6&nodeId=26&productId=36&planId=678&cycle=1"
+  },
+  {
+    "id": "lightcone-cuvip-2h1g",
+    "name": "光锥云 美国CUVIP 2H1G",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837"
+    ],
+    "evidence": "厂商标称回程",
+    "route": "官网标称三网4837回程；去程未保证",
+    "configuration": "2C/1G/30G；300Mbps峰值 / 1TB；1 IPv4",
+    "currency": "CNY",
+    "price": 20,
+    "billingMonths": 1,
+    "priceLabel": "¥20/月（挂牌价）",
+    "renewal": "官网称 us85% 循环85折；实际续费金额未核实",
+    "lastChecked": "2026-12-23",
+    "observedStock": "曾可购",
+    "notes": "12-23 18:00轮次官网文本显示3台；us85% 循环85折，理论 ¥17/月，结算未验证；非圣诞专属",
+    "source": "https://www.lightcone.hk/cart?fid=3&gid=26"
+  },
+  {
+    "id": "lightcone-cuvip-4h4g",
+    "name": "光锥云 美国CUVIP 4H4G",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837"
+    ],
+    "evidence": "厂商标称回程",
+    "route": "官网标称三网4837回程；去程未保证",
+    "configuration": "4C/4G/50G；300Mbps峰值 / 1TB；1 IPv4",
+    "currency": "CNY",
+    "price": 30,
+    "billingMonths": 1,
+    "priceLabel": "¥30/月（挂牌价）",
+    "renewal": "官网称 us85% 循环85折；实际续费金额未核实",
+    "lastChecked": "2026-12-23",
+    "observedStock": "曾可购",
+    "notes": "12-23 18:00轮次官网文本显示25台；us85% 循环85折，理论 ¥25.50/月，结算未验证；非圣诞专属",
+    "source": "https://www.lightcone.hk/cart?fid=3&gid=26"
   },
   {
     "id": "zorocloud-jp-tri-mini",
