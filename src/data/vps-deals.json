@@ -303,6 +303,30 @@
     "source": "https://www.lightcone.hk/cart?fid=3&gid=26"
   },
   {
+    "id": "andnode-us-standard",
+    "name": "AndNode 美国云-标准型",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "9929",
+      "4837",
+      "CMIN2"
+    ],
+    "evidence": "第三方同系列回程实测",
+    "route": "官方列美国9929节点；历史同系列联通9929/4837、移动CMIN2回程；去程未证实",
+    "configuration": "2C/2G/30G起；30Mbps起 / 不限",
+    "currency": "CNY",
+    "price": 18,
+    "billingMonths": 1,
+    "priceLabel": "¥18/月起",
+    "renewal": "未确认续费金额；以结算页为准",
+    "lastChecked": "2026-12-24",
+    "observedStock": "曾可购",
+    "notes": "12-24 04:09 官网1台；历史同系列晚高峰联通单线程0.6–5.1Mbps，不建议稳定4K主力；优惠码未确认",
+    "source": "https://cloud.andnode.com/cart?fid=1&gid=2",
+    "routeSource": "https://mjjit.com/review/1135198/"
+  },
+  {
     "id": "zorocloud-jp-tri-mini",
     "name": "ZoroCloud JP-TRI-Mini",
     "region": "JP",
