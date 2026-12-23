@@ -27,6 +27,7 @@ pnpm-debug.log*
 docs/*
 !docs/ROADMAP.md
 !docs/DEVELOPMENT.md
+!docs/AGENT-SKILLS.md
 
 # Python bytecode cache
 __pycache__/
