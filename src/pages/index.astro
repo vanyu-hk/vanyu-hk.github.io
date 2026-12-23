@@ -10,9 +10,8 @@ const groups = getColumnGroups(posts);
 <BaseLayout>
   <section class="portal-welcome">
     <div class="welcome-copy">
-      <p class="hero-eyebrow">VANYU / FIELD NOTES</p>
-      <h1>记下所学，也分享好奇。</h1>
-      <p>技术实践、生活兴趣、金融知识和长期思考。</p>
+      <h1>Vanyu 的博客</h1>
+      <p>AI 动态、网络与 VPS、软件工具，也聊金融、游戏、旅行和生活。</p>
       <div class="welcome-stats"><span><strong>{posts.length}</strong> 篇文章</span><span><strong>{groups.length}</strong> 个活跃专栏</span><a class="welcome-tools" href="/tools/">实用工具 →</a></div>
     </div>
     <img src="/images/hero-desk.jpg" alt="" width="180" height="145" />
@@ -27,7 +26,7 @@ const groups = getColumnGroups(posts);
     <a class="portal-more" href="/posts/">浏览全部 {posts.length} 篇文章 →</a>
   </section>
   <section class="home-columns portal-feed-section" aria-labelledby="columns-heading">
-    <div class="portal-section-head"><div><p class="section-kicker">COLLECTIONS</p><h2 id="columns-heading">探索专栏</h2></div><a class="section-link" href="/columns/">所有专栏 →</a></div>
+    <div class="portal-section-head"><div><p class="section-kicker">COLLECTIONS</p><h2 id="columns-heading">文章专栏</h2></div><a class="section-link" href="/columns/">所有专栏 →</a></div>
     <div class="portal-column-links">{groups.map(({column, posts: entries}) => <a href={`/columns/${column.slug}/`} data-column={column.slug}><span>{column.title}</span><span>{entries.length} 篇 →</span></a>)}</div>
   </section>
 </BaseLayout>

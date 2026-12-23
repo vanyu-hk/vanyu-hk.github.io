@@ -1,4 +1,4 @@
-# Vanyu 的笔记（个人博客）
+# Vanyu 的博客
 
 基于 **Astro + 原生 CSS + Markdown** 构建的个人知识门户，配置了 **GitHub Actions** 自动部署至 GitHub Pages。
 

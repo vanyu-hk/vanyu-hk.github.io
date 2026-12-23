@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getRetiredPosts } from '../../utils/posts';
+export async function getStaticPaths() {
+  return (await getRetiredPosts()).map(post => ({params: {retired: post.id}}));
+}
+---
+<BaseLayout title="示例文章已归档" description="这篇建站示例已退出公开文章目录。" noindex={true}>
+  <section class="portal-panel" data-retired-article style="padding: 24px;">
+    <h1>示例文章已归档</h1>
+    <p>这篇文章是建站时的模板示例，已从文章目录移除。</p>
+    <a class="btn btn-primary" href="/posts/">查看全部文章 →</a>
+  </section>
+</BaseLayout>

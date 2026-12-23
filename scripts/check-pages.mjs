@@ -14,6 +14,8 @@ function scan(dir) {
 }
 scan(base);
 const expected = ['/', '/posts/', '/about/'];
+const retiredIds = JSON.parse(readFileSync('src/data/retired-posts.json','utf8'));
+const retiredFiles = new Set(retiredIds.map(id => `dist/posts/${id}/index.html`));
 const read = file => readFileSync(file, 'utf8');
 let linksChecked = 0;
 const broken = new Set();
@@ -50,7 +52,10 @@ for (const file of files) {
   }
 
   // Every article page must advertise og:type=article, publication time, and a raster og:image.
-  if (/^dist\/posts\/.+\/index\.html$/.test(file)) {
+  if (retiredFiles.has(file)) {
+    assert.match(text, /data-retired-article/, `Missing retirement notice: ${file}`);
+    assert.match(text, /name="robots"[^>]*content="noindex, follow"/, `Retired page must be noindex: ${file}`);
+  } else if (/^dist\/posts\/.+\/index\.html$/.test(file)) {
     assert.match(text, /<meta\b[^>]*property="og:type"[^>]*content="article"/, `Missing article og:type: ${file}`);
     assert.match(text, /<meta\b[^>]*property="article:published_time"[^>]*content="[^"]+"/, `Missing article:published_time: ${file}`);
     const ogImg = text.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1] || '';
@@ -65,11 +70,15 @@ const home = read(join(base, 'index.html'));
 assert.match(home, /<section\b[^>]*class="[^"]*home-columns[^"]*"/, 'Missing home column section');
 assert.match(home, /href="\/columns\/"/, 'Missing home column index link');
 assert.match(home, /href="\/columns\/network\/"/, 'Missing network column link');
+assert.match(home, /<h1>Vanyu 的博客<\/h1>/, 'Home should use the plain blog title');
+const about = read(join(base, 'about/index.html'));
+assert.match(about, /id="about-heading"[^>]*>关于我<\/h1>/, 'Missing about introduction');
+assert.doesNotMatch(home + about, /记下所学|保持好奇|hello@example\.com|Hong Kong \/ Remote/, 'Template introduction or profile leaked');
 assert.equal(broken.size, 0, `Broken internal links or images: ${[...broken].join(', ')}`);
 
 // Search page must load full-body index from /search-index.json instead of inlining full text in HTML.
 const search = read(join(base, 'search/index.html'));
-const articles = files.filter(file => /^dist\/posts\/.+\/index\.html$/.test(file));
+const articles = files.filter(file => /^dist\/posts\/.+\/index\.html$/.test(file) && !retiredFiles.has(file));
 assert.equal((search.match(/class="feed-card search-result"/g) || []).length, articles.length, 'Search page should list every published article');
 assert.doesNotMatch(search, /\bdata-search=/, 'Search HTML must not inline full article bodies into data-search');
 assert.match(search, /<meta\b[^>]*name="robots"[^>]*content="noindex,\s*follow"/, 'Search page should be noindex');
@@ -85,6 +94,13 @@ assert.match(read(join(base, '404.html')), /<meta\b[^>]*name="robots"[^>]*conten
 assert.ok(existsSync(join(base, 'robots.txt')), 'Missing dist/robots.txt');
 assert.match(read(join(base, 'robots.txt')), /Sitemap:\s*https:\/\/vanyu-hk\.github\.io\/sitemap-index\.xml/, 'robots.txt missing sitemap URL');
 const sitemapXml = read(join(base, 'sitemap-0.xml'));
+const rss = read(join(base, 'rss.xml'));
+for (const id of retiredIds) {
+  assert.ok(files.includes(`dist/posts/${id}/index.html`), `Missing legacy article URL: ${id}`);
+  assert.ok(!home.includes(`/posts/${id}/`) && !search.includes(`/posts/${id}/`), `Retired article leaked into navigation: ${id}`);
+  assert.ok(!searchIndex.some(item => item.id === id), `Retired article leaked into search: ${id}`);
+  assert.ok(!rss.includes(`/posts/${id}/`) && !sitemapXml.includes(`/posts/${id}/`), `Retired article leaked into RSS/sitemap: ${id}`);
+}
 assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/search\/<\/loc>/, 'Sitemap must exclude /search/');
 assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/tools\/subscription-converter\/<\/loc>/, 'Sitemap must exclude /tools/subscription-converter/');
 assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/404(?:\.html|\/)?<\/loc>/, 'Sitemap must exclude 404');

@@ -5,13 +5,14 @@ import {
   estimateReadingTime,
   formatDateISO, formatPublicationClock, getPublicationDate,
   getPublishedPosts,
+  getRetiredPosts,
   getTagCounts,
   type BlogPost,
 } from '../../utils/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  const tags = getTagCounts(posts);
+  const tags = getTagCounts([...posts, ...await getRetiredPosts()]);
   return tags.map(({ tag }) => ({
     params: { tag },
     props: {
@@ -29,11 +30,12 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout title={`标签：${tag}`} description={`包含标签「${tag}」的全部文章。`}>
+<BaseLayout title={`标签：${tag}`} description={`包含标签「${tag}」的全部文章。`} noindex={posts.length === 0}>
   <SectionPageHeader eyebrow="TOPIC" title={`# ${tag}`} description={`该标签下共有 ${posts.length} 篇文章。`}
     backHref="/tags/" backLabel="全部标签" />
 
   <div class="post-list">
+    {posts.length === 0 && <p class="empty-state">这个标签下暂无公开文章。 <a href="/tags/">浏览其他标签 →</a></p>}
     {
       posts.map((post) => (
         <a href={`/posts/${post.id}/`} class="post-row">

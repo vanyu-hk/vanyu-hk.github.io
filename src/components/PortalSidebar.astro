@@ -11,9 +11,9 @@ const archive = currentPath === '/posts/';
     <div class="portal-menu-content">
       <div class="portal-profile">
         <span class="portal-avatar" aria-hidden="true">V.</span>
-        <div><strong>Vanyu</strong><small>FIELD NOTES / 知识札记</small></div>
+        <div><strong>Vanyu</strong><small>个人博客</small></div>
       </div>
-      <p class="rail-label">探索知识库</p>
+      <p class="rail-label">文章专栏</p>
       <nav aria-label="文章专栏">
         <a href={archive ? '#all' : '/posts/'} data-filter-column={archive ? 'all' : undefined}
           class:list={['sidebar-link', {active: archive}]} aria-current={archive ? 'true' : undefined}>
