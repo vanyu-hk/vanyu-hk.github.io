@@ -27,9 +27,23 @@ try:
   page.locator('#deal-region').select_option('JP');assert f'{sum(r["region"]=="JP" for r in rows)} / {count}' in page.locator('#deal-count').inner_text(), page.locator('#deal-count').inner_text()
   page.locator('#deal-purpose').select_option('优化线路');assert f'{sum(r["region"]=="JP" and r["purpose"]=="优化线路" for r in rows)} / {count}' in page.locator('#deal-count').inner_text()
   page.locator('#deal-reset').click();assert f'{count} / {count}' in page.locator('#deal-count').inner_text()
+  for stock in ['曾可购','缺货','待确认']:
+   page.locator('#deal-stock').select_option(stock)
+   expected=[r for r in rows if r['observedStock']==stock]
+   assert page.locator('.deal-card:visible').count()==len(expected),stock
+   assert page.locator('.deal-card:visible').evaluate_all('(cards)=>cards.map(c=>c.dataset.id)')==[r['id'] for r in expected],stock
+   assert page.locator('#deal-empty').is_visible()==(len(expected)==0)
+   if stock=='缺货' and any(r['id']=='dedione-cmin2-annual' and r['observedStock']=='缺货' for r in rows):
+    assert page.locator('[data-id="dedione-cmin2-annual"]').is_visible()
+   page.locator('#deal-region').select_option('JP')
+   assert page.locator('.deal-card:visible').count()==sum(r['region']=='JP' for r in expected)
+   page.locator('#deal-reset').click()
+   assert page.locator('#deal-stock').input_value()==''
+   assert page.locator('.deal-card:visible').count()==count
   page.locator('#deal-currency').select_option('CNY');page.locator('#deal-budget').fill('25');assert page.locator('.deal-card:visible').count()==sum(r['currency']=='CNY' and r['price']<=25 for r in rows),page.locator('.deal-card:visible').count()
   page.locator('#deal-reset').click()
   for i in range(3):page.locator('.deal-card .deal-add').nth(i).click()
+  page.locator('#deal-stock').select_option('待确认');assert page.locator('#compare-count').inner_text()=='3 / 3';page.locator('#deal-reset').click()
   assert page.locator('#compare-count').inner_text()=='3 / 3';assert page.locator('.deal-card .deal-add').nth(3).is_disabled();page.locator('.deal-card .compare-jump').first.click();assert page.evaluate('location.hash')=='#compare-panel'
   page.locator('#deal-compare button').first.click();assert page.locator('#compare-count').inner_text()=='2 / 3'
   page.locator('#compare-clear').click();assert page.locator('#deal-compare article').count()==0
@@ -66,6 +80,6 @@ try:
   assert '已超期' in page.locator('.age-badge').first.inner_text()
   browser.close()
 
- print('PASS: filters, budget, three-item compare (limit/remove/clear), calculator renewal and traffic modes, region/route search, no external requests on three private tools, 390/768/1440 widths, dark theme, zero page errors.')
+ print('PASS: filters (including last-observed stock/reset/combined filtering), budget, three-item compare (limit/remove/clear), calculator renewal and traffic modes, region/route search, no external requests on three private tools, 390/768/1440 widths, dark theme, zero page errors.')
 finally:
  server.terminate();server.wait(timeout=10)

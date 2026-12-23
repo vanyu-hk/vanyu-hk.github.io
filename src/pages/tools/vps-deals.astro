@@ -9,15 +9,16 @@ const routes=[...new Set(rows.flatMap(d=>d.routeFamilies))].sort();
 const currencies=[...new Set(rows.map(d=>d.currency))];
 const cycles=[...new Set(rows.map(d=>d.billingMonths))].sort((a,b)=>a-b);
 ---
-<BaseLayout title="VPS 价格与线路档案" description="按地区、线路、账期及实际预算筛选历史套餐基线，比较三款 VPS。" privateTool={true}>
+<BaseLayout title="VPS 价格与线路档案" description="按地区、库存、线路、账期及实际预算筛选历史套餐基线，比较三款 VPS。" privateTool={true}>
   <SectionPageHeader eyebrow="VPS / PRICE BASELINES" title="VPS 价格与线路档案" description="聚合可核对的历史报价与线路证据；不承诺即时库存，不把月均折算误称月付。" backHref="/tools/" backLabel="实用工具"/>
   <div class="vps-tool">
-    <div class="vps-note">历史数据仅供比较。超过 14 天未核查的记录自动标灰；所有库存都是当时观察，并非实时库存。<a href="/posts/vps-deals-archive/">完整历史与优惠记录 →</a></div>
+    <div class="vps-note">历史数据仅供比较。超过 14 天未核查的记录自动标灰；库存筛选依据最近一次核查结果，并非实时库存；下单前请以官网为准。<a href="/posts/vps-deals-archive/">完整历史与优惠记录 →</a></div>
     <section class="vps-panel" aria-label="筛选条件">
       <h2>筛选套餐</h2>
       <div class="vps-fields">
         <label>地区<select id="deal-region"><option value="">全部地区</option>{Object.entries(regions).filter(([k])=>rows.some(d=>d.region===k)).map(([k,v])=><option value={k}>{v}</option>)}</select></label>
         <label>用途<select id="deal-purpose"><option value="">全部用途</option><option>优化线路</option><option>建站</option></select></label>
+        <label>库存状态（最近核查）<select id="deal-stock"><option value="">全部库存状态</option><option value="曾可购">有货（最近核查时）</option><option value="缺货">缺货</option><option value="待确认">待确认</option></select></label>
         <label>线路标签<select id="deal-route"><option value="">全部线路</option>{routes.map(x=><option>{x}</option>)}</select></label>
         <label>付款账期<select id="deal-cycle"><option value="">全部账期</option>{cycles.map(n=><option value={n}>{cycleName(n)}付</option>)}</select></label>
         <label>原币种<select id="deal-currency"><option value="">全部币种</option>{currencies.map(c=><option value={c}>{c}</option>)}</select></label>
@@ -28,15 +29,15 @@ const cycles=[...new Set(rows.map(d=>d.billingMonths))].sort((a,b)=>a-b);
     </section>
     <section id="compare-panel" class="vps-panel" aria-label="比较套餐"><div class="vps-line"><h2>比较清单 <span id="compare-count">0 / 3</span></h2><button id="compare-clear" type="button" disabled>清空</button></div><p id="compare-message" role="status">从下方选择最多三款套餐，可跨筛选条件比较。</p><div id="deal-compare" class="vps-compare"></div></section>
     <section id="deal-list" class="vps-list" aria-label="套餐结果">
-      {rows.map(d=><article class:list={['vps-panel','deal-card',{'vps-old':isStale(d.lastChecked)}]} data-id={d.id} data-region={d.region} data-purpose={d.purpose} data-route={d.routeFamilies.join('|')} data-cycle={d.billingMonths} data-currency={d.currency} data-price={d.price} data-checked={d.lastChecked}>
+      {rows.map(d=><article class:list={['vps-panel','deal-card',{'vps-old':isStale(d.lastChecked)}]} data-id={d.id} data-region={d.region} data-purpose={d.purpose} data-route={d.routeFamilies.join('|')} data-cycle={d.billingMonths} data-currency={d.currency} data-price={d.price} data-checked={d.lastChecked} data-stock={d.observedStock}>
         <div class="vps-line"><h3>{d.name}</h3><span class="vps-pill">{regions[d.region]} · {d.purpose}</span></div>
         <span class="vps-price">{money(d.price,d.currency)} / {cycleName(d.billingMonths)}</span><p class="vps-small">{d.priceLabel} · 月均折算 {money(d.price/d.billingMonths,d.currency)} · {d.currency}</p>
-        <p><span class="vps-pill">{d.observedStock}（历史）</span><span class="vps-pill age-badge">{isStale(d.lastChecked)?'历史基线 · 已超期':'核查日期 '+d.lastChecked}</span></p>
+        <p><span class="vps-pill">{d.observedStock==='曾可购'?'有货（最近核查时）':d.observedStock+'（最近核查时）'}</span><span class="vps-pill age-badge">{isStale(d.lastChecked)?'历史基线 · 已超期':'核查日期 '+d.lastChecked}</span></p>
         <dl class="vps-meta"><div><dt>配置 / 带宽与月流量</dt><dd>{d.configuration}</dd></div><div><dt>去程 / 回程证据</dt><dd>{d.route}</dd><dd>{d.evidence}{d.routeSource && <> · <a href={d.routeSource} rel="noreferrer noopener" target="_blank">证据来源</a></>}</dd></div><div><dt>续费与观测</dt><dd>{d.renewal}</dd><dd>{d.lastChecked} · {d.notes}</dd></div></dl>
         <div class="vps-actions"><a href={d.source} target="_blank" rel="noopener noreferrer">官方套餐页 ↗</a><button type="button" class="deal-add" aria-pressed="false">加入比较</button><a class="compare-jump" href="#compare-panel" hidden>查看比较</a></div>
       </article>)}
     </section>
-    <p class="vps-panel" id="deal-empty" hidden>没有符合条件的套餐，请放宽预算、地区或线路筛选。</p>
+    <p class="vps-panel" id="deal-empty" hidden>没有符合条件的套餐，请放宽库存、预算、地区或线路筛选。</p>
     <div class="vps-note">需要估算首年和续费支出？试试 <a href="/tools/vps-calculator/">VPS 费用与流量计算器</a>；购买之前也可使用 <a href="/tools/looking-glass/">官方测速入口</a>。</div>
   </div>
 </BaseLayout>
@@ -44,7 +45,7 @@ const cycles=[...new Set(rows.map(d=>d.billingMonths))].sort((a,b)=>a-b);
 import { isStale } from '../../utils/vps-data.mjs';
 const get = (id:string) => document.getElementById(id)!;
 const cards = Array.from(document.querySelectorAll<HTMLElement>('.deal-card'));
-const ids=['region','purpose','route','cycle','currency','budget'];
+const ids=['region','purpose','stock','route','cycle','currency','budget'];
 const fields=Object.fromEntries(ids.map(id=>[id,get('deal-'+id) as HTMLInputElement|HTMLSelectElement]));
 const selected=new Set<string>();
 const updateAge=()=>{
@@ -60,7 +61,7 @@ function filter(){
   let count=0;
   cards.forEach(card=>{
     const d=card.dataset;
-    const visible=(!fields.region.value||d.region===fields.region.value)&&(!fields.purpose.value||d.purpose===fields.purpose.value)&&(!fields.route.value||d.route!.split('|').includes(fields.route.value))&&(!fields.cycle.value||d.cycle===fields.cycle.value)&&(!fields.currency.value||d.currency===fields.currency.value)&&(!fields.budget.value||Number(d.price)<=Number(fields.budget.value));
+    const visible=(!fields.region.value||d.region===fields.region.value)&&(!fields.purpose.value||d.purpose===fields.purpose.value)&&(!fields.stock.value||d.stock===fields.stock.value)&&(!fields.route.value||d.route!.split('|').includes(fields.route.value))&&(!fields.cycle.value||d.cycle===fields.cycle.value)&&(!fields.currency.value||d.currency===fields.currency.value)&&(!fields.budget.value||Number(d.price)<=Number(fields.budget.value));
     card.hidden=!visible;if(visible)count++;
   });
   get('deal-count').textContent=count+' / '+cards.length+' 款历史套餐';get('deal-empty').hidden=count!==0;
