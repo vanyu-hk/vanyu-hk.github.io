@@ -114,7 +114,7 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
                 const isActive =
                   item.href === '/'
                     ? currentPath === '/'
-                    : currentPath === item.href || currentPath.startsWith(item.href);
+                    : currentPath === item.href || currentPath.startsWith(item.href) || (item.href === '/posts/' && currentPath.startsWith('/tags/'));
                 return (
                   <li>
                     <a

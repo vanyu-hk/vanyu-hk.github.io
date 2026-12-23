@@ -19,7 +19,8 @@ const tags = getTagCounts(posts).slice(0,8);
     {updates.map(p => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><time datetime={lastChange(p).toISOString()}>{formatDateISO(lastChange(p))}</time></li>)}
   </ul>
 </section>
-<section class="portal-panel">
-  <h2 class="rail-heading"><span>常用标签</span><a class="rail-index" href="/tags/">全部 →</a></h2>
+<details class="portal-panel portal-tags">
+  <summary class="rail-heading"><span>常用标签</span><span class="rail-index">{tags.length} 个</span></summary>
   <div class="tag-list">{tags.map(({tag,count}) => <a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}># {tag}<span class="tag-count">{count}</span></a>)}</div>
-</section>
+  <a class="section-link portal-tags-all" href="/tags/">全部标签 →</a>
+</details>

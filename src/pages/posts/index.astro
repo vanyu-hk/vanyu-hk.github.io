@@ -48,7 +48,10 @@ const monthGroups = getMonthGroups(posts);
       />
     </div>
 
-    <div class="filter-pills" role="group" aria-label="按标签筛选">
+    <details id="archive-tags" class="archive-tags">
+      <summary><span>标签筛选</span><span class="archive-tag-summary" id="archive-tag-summary">全部 · {tags.length} 个标签</span></summary>
+      <div class="archive-tags-body">
+        <div class="filter-pills" role="group" aria-label="按标签筛选">
       <button type="button" class="filter-pill active" data-filter-tag="all" aria-pressed="true">
         全部 ({posts.length})
       </button>
@@ -59,7 +62,10 @@ const monthGroups = getMonthGroups(posts);
           </button>
         ))
       }
-    </div>
+        </div>
+        <a class="section-link archive-tags-all" href="/tags/">全部标签归档 →</a>
+      </div>
+    </details>
 
     {monthGroups.length > 0 && (
       <div class="archive-months" role="group" aria-label="按年月筛选">
@@ -129,9 +135,10 @@ const monthGroups = getMonthGroups(posts);
             </div>
             <h3 class="post-row-title">{post.data.title}</h3>
             <p class="post-row-desc">{post.data.description}</p>
-            <div class="tag-list">
-              {post.data.tags.map((tag) => <span class="tag"># {tag}</span>)}
-            </div>
+            {post.data.tags.length > 0 && <div class="tag-list archive-row-tags">
+              {post.data.tags.slice(0,3).map((tag) => <span class="tag"># {tag}</span>)}
+              {post.data.tags.length > 3 && <span class="tag archive-more-tags" aria-label={`还有 ${post.data.tags.length - 3} 个标签，详情页可查看`}>+{post.data.tags.length - 3}</span>}
+            </div>}
           </div>
           <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
         </a>;
@@ -149,6 +156,8 @@ const monthGroups = getMonthGroups(posts);
     (() => {
       const searchInput = document.getElementById('post-search-input');
       const pills = Array.from(document.querySelectorAll('[data-filter-tag]'));
+      const tagDetails = document.getElementById('archive-tags');
+      const tagSummary = document.getElementById('archive-tag-summary');
       const monthPills = Array.from(document.querySelectorAll('[data-filter-month]'));
       const rows = Array.from(document.querySelectorAll('#archive-post-list .post-row'));
       const emptyEl = document.getElementById('archive-empty');
@@ -176,11 +185,33 @@ const monthGroups = getMonthGroups(posts);
           pill.classList.toggle('active', active);
           pill.setAttribute('aria-pressed', String(active));
         });
+        if (tagDetails) tagDetails.open = false;
         monthPills.forEach(pill => {
           const active = pill.getAttribute('data-filter-month') === 'all';
           pill.classList.toggle('active', active);
           pill.setAttribute('aria-pressed', String(active));
         });
+      }
+
+      function updateTagOptions() {
+        const columnRows = currentColumn === 'all' ? rows : rows.filter(row => row.getAttribute('data-post-column') === currentColumn);
+        const counts = new Map();
+        for (const row of columnRows) {
+          for (const tag of new Set((row.getAttribute('data-tags') || '').split(',').filter(Boolean))) {
+            counts.set(tag, (counts.get(tag) || 0) + 1);
+          }
+        }
+        if (currentTag !== 'all' && !counts.has(currentTag)) currentTag = 'all';
+        pills.forEach(pill => {
+          const tag = pill.getAttribute('data-filter-tag');
+          const count = tag === 'all' ? columnRows.length : (counts.get(tag) || 0);
+          pill.hidden = tag !== 'all' && count === 0;
+          pill.textContent = tag === 'all' ? '全部 (' + count + ')' : '# ' + tag + ' (' + count + ')';
+          const active = tag === currentTag;
+          pill.classList.toggle('active', active);
+          pill.setAttribute('aria-pressed', String(active));
+        });
+        if (tagSummary) tagSummary.textContent = currentTag === 'all' ? '全部 · ' + counts.size + ' 个标签' : '# ' + currentTag + ' (' + counts.get(currentTag) + ')';
       }
 
       function applyFilter() {
@@ -234,6 +265,7 @@ const monthGroups = getMonthGroups(posts);
             archiveMain.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         }
+        updateTagOptions();
         applyFilter();
       }
 
@@ -249,14 +281,15 @@ const monthGroups = getMonthGroups(posts);
       });
 
       selectColumn(location.hash.startsWith('#column-') ? location.hash.slice(8) : 'all');
-      window.addEventListener('hashchange', () => selectColumn(location.hash.startsWith('#column-') ? location.hash.slice(8) : 'all'));
+      window.addEventListener('hashchange', () => { resetTagMonthAndSearch(); selectColumn(location.hash.startsWith('#column-') ? location.hash.slice(8) : 'all'); });
       searchInput?.addEventListener('input', applyFilter);
 
       pills.forEach((pill) => {
         pill.addEventListener('click', () => {
           currentTag = pill.getAttribute('data-filter-tag') || 'all';
-          pills.forEach((p) => { p.classList.toggle('active', p === pill); p.setAttribute('aria-pressed', String(p === pill)); });
+          updateTagOptions();
           applyFilter();
+          if (tagDetails) { tagDetails.open = false; tagDetails.querySelector('summary')?.focus(); }
         });
       });
 

@@ -13,7 +13,7 @@ function scan(dir) {
   }
 }
 scan(base);
-const expected = ['/', '/posts/', '/tags/', '/about/'];
+const expected = ['/', '/posts/', '/about/'];
 const read = file => readFileSync(file, 'utf8');
 let linksChecked = 0;
 const broken = new Set();
@@ -29,11 +29,12 @@ function verifyLocal(url) {
 
 for (const file of files) {
   const text = read(file);
-  // All public routes must share the four primary navigation destinations.
+  // All public routes must share the three primary navigation destinations; tag archives remain directly linked.
   const nav = text.match(/<nav\b[^>]*aria-label="主导航"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(nav, `Missing primary navigation: ${file}`);
   const hrefs = [...nav[1].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(hrefs, expected, `Navigation mismatch: ${file}`);
+  assert.match(text, /href="\/tags\/"/, `Missing tag archive access: ${file}`);
   assert.match(text, /aria-label="专栏导航"/, `Missing shared column navigation: ${file}`);
   assert.match(text, /action="\/search\/"[^>]*method="get"/, `Missing global search: ${file}`);
   assert.match(text, /class="[^"]*portal-right[^"]*"/, `Missing right rail: ${file}`);
@@ -139,6 +140,11 @@ assert.doesNotMatch(home, /Noto\+Sans\+SC|Noto\+Serif\+SC/, 'Google Fonts should
 assert.match(home, /fonts\.googleapis\.com[^>]*media="print"/, 'Google Fonts stylesheet must load non-blocking via media="print"');
 assert.match(home, /id="back-to-top"/, 'Missing back-to-top button');
 assert.match(archive, /class="archive-months"/, 'Missing year/month filter bar on archive page');
+assert.match(archive, /<details\b[^>]*id="archive-tags"[^>]*>/, 'Missing collapsible tags');
+assert.doesNotMatch(archive, /<details\b[^>]*id="archive-tags"[^>]*\bopen(?:=|\s|>)/, 'Tag filter should start collapsed');
+assert.match(archive, /id="archive-tag-summary"/, 'Missing selected tag summary');
+assert.match(archive, /class="tag-list archive-row-tags"/, 'Missing compact archive row tags');
+assert.ok(existsSync(join(base,'tags','index.html')), 'Tag archive must remain accessible');
 assert.match(archive, /class="archive-timeline"/, 'Missing collapsible year/month directory on archive page');
 const seriesFirst = read(join(base, 'posts/public-ip-detection/index.html'));
 const seriesSecond = read(join(base, 'posts/hy2-vless-comparison/index.html'));
