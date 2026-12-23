@@ -24,7 +24,9 @@ pnpm-debug.log*
 .idea/
 
 # Private local project docs (never publish to public repo)
-docs/
+docs/*
+!docs/ROADMAP.md
+!docs/DEVELOPMENT.md
 
 # Python bytecode cache
 __pycache__/

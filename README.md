@@ -10,7 +10,7 @@
 - 全站三栏布局、分组专栏、最新文章流与独立全文搜索；归档页保留标签筛选
 - 自动生成 RSS 订阅（`/rss.xml`）与 Sitemap（`/sitemap-index.xml`）
 
-项目版本变更见 [CHANGELOG.md](CHANGELOG.md)。
+项目版本变更见 [CHANGELOG.md](CHANGELOG.md)，开发规范与项目习惯见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)（AI 协作入口见 [AGENTS.md](AGENTS.md)），阶段路线图见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
 ## 本地开发
 
