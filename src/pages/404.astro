@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionPageHeader from '../components/SectionPageHeader.astro';
+---
+
+<BaseLayout
+  title="页面未找到"
+  description="请求的页面不存在或已移动，可返回首页、查看专栏或搜索全站公开文章。"
+  noindex={true}
+>
+  <SectionPageHeader
+    eyebrow="404 · NOT FOUND"
+    title="这个页面暂时找不到"
+    description="链接可能已经调整，或地址输入有误。可以通过下方搜索或入口继续浏览公开文章。"
+  />
+
+  <section class="portal-panel" aria-label="404 引导操作" style="padding: 22px 24px;">
+    <form action="/search/" method="get" role="search" class="search-page-form" style="margin-bottom: 18px;">
+      <input
+        type="search"
+        name="q"
+        aria-label="搜索全站文章"
+        placeholder="搜索关键词，如 Orca、VPS"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-primary">搜索全站</button>
+    </form>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="/" class="btn btn-primary">返回首页</a>
+      <a href="/posts/" class="btn btn-ghost">全部文章</a>
+      <a href="/columns/" class="btn btn-ghost">浏览专栏</a>
+      <a href="/tags/" class="btn btn-ghost">全部标签</a>
+    </div>
+  </section>
+</BaseLayout>

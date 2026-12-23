@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionPageHeader from '../components/SectionPageHeader.astro';
 import {getPublishedPosts,getColumn,formatPublicationDate,getPublicationDate} from '../utils/posts';
 const posts = await getPublishedPosts();
-// Search only public, already-published Markdown entries. No draft data is serialized.
+// Render only lightweight public metadata in HTML; full-body text is loaded on demand from /search-index.json.
 ---
-<BaseLayout title="搜索" description="搜索公开文章的标题、摘要、标签和正文。">
+<BaseLayout title="搜索" description="搜索公开文章的标题、摘要、标签和正文。" noindex={true}>
   <SectionPageHeader eyebrow="SEARCH THE LIBRARY" title="搜索全站"
     description="搜索公开知识笔记，支持中文、英文和多个关键词。" />
   <form id="full-search" action="/search/" method="get" role="search" class="search-page-form">
@@ -15,7 +15,7 @@ const posts = await getPublishedPosts();
   <p id="search-status" class="search-status" role="status" aria-live="polite">共 {posts.length} 篇公开文章</p>
   <noscript><p>即时全文搜索需启用 JavaScript。也可直接浏览下方全部公开文章。</p></noscript>
   <div id="search-results" class="portal-feed">
-    {posts.map(p => <article class="feed-card search-result" data-search={[p.data.title,p.data.description,p.data.tags.join(' '),getColumn(p).title,p.body || ''].join(' ')}>
+    {posts.map(p => <article class="feed-card search-result" data-post-id={p.id} data-meta={[p.data.title,p.data.description,p.data.tags.join(' '),getColumn(p).title].join(' ')}>
       <div class="feed-copy">
         <div class="feed-meta"><a class="feed-category" href={`/columns/${getColumn(p).slug}/`}>{getColumn(p).title}</a><time datetime={getPublicationDate(p).toISOString()}>{formatPublicationDate(p)}</time></div>
         <h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.description}</p>
@@ -31,23 +31,72 @@ const posts = await getPublishedPosts();
       const empty = document.getElementById('search-empty');
       const rows = Array.from(document.querySelectorAll('.search-result'));
       const normalize = value => value.normalize('NFKC').toLowerCase();
-      const entries = rows.map(row => ({row, text: normalize(row.dataset.search || '')}));
+      const entries = rows.map(row => ({
+        row,
+        id: row.dataset.postId || '',
+        text: normalize(row.dataset.meta || ''),
+      }));
+      const byId = new Map(entries.map(entry => [entry.id, entry]));
+      let indexPromise = null;
+      let indexLoaded = false;
+
+      function ensureFullIndex() {
+        if (indexPromise) return indexPromise;
+        indexPromise = fetch('/search-index.json', { credentials: 'same-origin' })
+          .then(res => (res.ok ? res.json() : null))
+          .then(records => {
+            if (!Array.isArray(records)) return;
+            for (const record of records) {
+              const entry = byId.get(record.id);
+              if (entry && typeof record.text === 'string') {
+                entry.text = record.text;
+              }
+            }
+            indexLoaded = true;
+            update(false);
+          })
+          .catch(() => {
+            indexLoaded = true;
+          });
+        return indexPromise;
+      }
+
       function update(writeURL) {
         const query = input.value.trim();
         const terms = normalize(query).split(/\s+/).filter(Boolean);
         let count = 0;
-        entries.forEach(({row,text}) => {row.hidden = !terms.every(term => text.includes(term)); if (!row.hidden) count++;});
-        status.textContent = query ? `找到 ${count} 篇匹配文章` : `共 ${count} 篇公开文章`;
-        empty.hidden = count > 0;
+        entries.forEach(({row, text}) => {
+          row.hidden = !terms.every(term => text.includes(term));
+          if (!row.hidden) count++;
+        });
+        if (query && !indexLoaded) {
+          status.textContent = `找到 ${count} 篇匹配文章（正在加载全文索引…）`;
+        } else {
+          status.textContent = query ? `找到 ${count} 篇匹配文章` : `共 ${count} 篇公开文章`;
+        }
+        empty.hidden = count > 0 || (Boolean(query) && !indexLoaded);
         if (writeURL) {
           const url = new URL(location.href);
-          if (query) url.searchParams.set('q',query); else url.searchParams.delete('q');
-          history.replaceState(null,'',url);
+          if (query) url.searchParams.set('q', query);
+          else url.searchParams.delete('q');
+          history.replaceState(null, '', url);
         }
       }
+
       input.value = new URLSearchParams(location.search).get('q') || '';
-      form.addEventListener('submit',event => {event.preventDefault(); update(true);});
-      input.addEventListener('input',() => update(true));
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        ensureFullIndex();
+        update(true);
+      });
+      input.addEventListener('focus', () => { ensureFullIndex(); }, { once: true });
+      input.addEventListener('input', () => {
+        ensureFullIndex();
+        update(true);
+      });
+      if (input.value.trim()) {
+        ensureFullIndex();
+      }
       update(false);
     })();
   </script>

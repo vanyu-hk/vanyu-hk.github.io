@@ -46,6 +46,9 @@ const showUpdated =
   title={post.data.title}
   description={post.data.description}
   image={post.data.cover}
+  ogType="article"
+  publishedTime={getPublicationDate(post).toISOString()}
+  modifiedTime={post.data.updatedDate ? post.data.updatedDate.toISOString() : undefined}
   showProgress={true}
   activeColumn={column.slug}
 >

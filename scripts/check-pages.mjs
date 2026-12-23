@@ -38,15 +38,24 @@ for (const file of files) {
   assert.match(text, /action="\/search\/"[^>]*method="get"/, `Missing global search: ${file}`);
   assert.match(text, /class="[^"]*portal-right[^"]*"/, `Missing right rail: ${file}`);
 
-  // Analytics is private to the owner, never active on search or converter pages.
+  // Analytics is private to the owner, never active on search, converter, or 404 pages.
   const analytics = text.match(/<script[^>]*id="blog-analytics"[^>]*>([\s\S]*?)<\/script>/g) || [];
-  const excluded = /^dist\/(search|tools\/subscription-converter)\//.test(file);
+  const excluded = /^dist\/(search|tools\/subscription-converter)\//.test(file) || file === 'dist/404.html';
   assert.equal(analytics.length, excluded ? 0 : 1, `Analytics placement mismatch: ${file}`);
 
   // Archive, tag, and column headings must share a single header component.
   if (/^dist\/(columns|tags)\//.test(file) || file === 'dist/posts/index.html') {
     assert.match(text, /<header\b[^>]*class="[^"]*section-page-header[^"]*"/, `Header mismatch: ${file}`);
   }
+
+  // Every article page must advertise og:type=article, publication time, and a raster og:image.
+  if (/^dist\/posts\/.+\/index\.html$/.test(file)) {
+    assert.match(text, /<meta\b[^>]*property="og:type"[^>]*content="article"/, `Missing article og:type: ${file}`);
+    assert.match(text, /<meta\b[^>]*property="article:published_time"[^>]*content="[^"]+"/, `Missing article:published_time: ${file}`);
+    const ogImg = text.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1] || '';
+    assert.ok(ogImg && !/\.svg(?:[?#]|$)/i.test(ogImg), `Article og:image must be a raster image, got ${ogImg}: ${file}`);
+  }
+
   for (const match of text.matchAll(/<a\b[^>]*href="([^"]+)"/g)) verifyLocal(match[1].replaceAll('&amp;', '&'));
   for (const match of text.matchAll(/<img\b[^>]*src="([^"]+)"/g)) verifyLocal(match[1]);
 }
@@ -56,14 +65,35 @@ assert.match(home, /<section\b[^>]*class="[^"]*home-columns[^"]*"/, 'Missing hom
 assert.match(home, /href="\/columns\/"/, 'Missing home column index link');
 assert.match(home, /href="\/columns\/network\/"/, 'Missing network column link');
 assert.equal(broken.size, 0, `Broken internal links or images: ${[...broken].join(', ')}`);
+
+// Search page must load full-body index from /search-index.json instead of inlining full text in HTML.
 const search = read(join(base, 'search/index.html'));
 const articles = files.filter(file => /^dist\/posts\/.+\/index\.html$/.test(file));
-assert.equal((search.match(/class="feed-card search-result"/g) || []).length, articles.length, 'Search index should contain exactly the published article routes');
+assert.equal((search.match(/class="feed-card search-result"/g) || []).length, articles.length, 'Search page should list every published article');
+assert.doesNotMatch(search, /\bdata-search=/, 'Search HTML must not inline full article bodies into data-search');
+assert.match(search, /<meta\b[^>]*name="robots"[^>]*content="noindex,\s*follow"/, 'Search page should be noindex');
+const searchIndexPath = join(base, 'search-index.json');
+assert.ok(existsSync(searchIndexPath), 'Missing dist/search-index.json');
+const searchIndex = JSON.parse(read(searchIndexPath));
+assert.equal(searchIndex.length, articles.length, 'search-index.json count must match published articles');
+assert.ok(searchIndex.every(item => typeof item.id === 'string' && typeof item.text === 'string' && item.text.length > 0), 'Invalid search-index.json entry');
+
+// Robots.txt, 404.html, and sitemap filtering.
+assert.ok(existsSync(join(base, '404.html')), 'Missing dist/404.html');
+assert.match(read(join(base, '404.html')), /<meta\b[^>]*name="robots"[^>]*content="noindex,\s*follow"/, '404 page should be noindex');
+assert.ok(existsSync(join(base, 'robots.txt')), 'Missing dist/robots.txt');
+assert.match(read(join(base, 'robots.txt')), /Sitemap:\s*https:\/\/vanyu-hk\.github\.io\/sitemap-index\.xml/, 'robots.txt missing sitemap URL');
+const sitemapXml = read(join(base, 'sitemap-0.xml'));
+assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/search\/<\/loc>/, 'Sitemap must exclude /search/');
+assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/tools\/subscription-converter\/<\/loc>/, 'Sitemap must exclude /tools/subscription-converter/');
+assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/404(?:\.html|\/)?<\/loc>/, 'Sitemap must exclude 404');
+
+// Private analytics guard: block sensitive queries/referrers while allowing benign filter parameters.
 const analyticsCode = home.match(/<script[^>]*id="blog-analytics"[^>]*>([\s\S]*?)<\/script>/)[1];
 function beaconLoads({hostname = 'vanyu-hk.github.io', search = '', referrer = '', doNotTrack, globalPrivacyControl} = {}) {
   const appended = [];
   runInNewContext(analyticsCode, {
-    URL, location: {hostname, search, origin: `https://${hostname}`},
+    URL, URLSearchParams, location: {hostname, search, origin: `https://${hostname}`},
     navigator: {doNotTrack, globalPrivacyControl},
     document: {referrer, createElement(){ return {setAttribute(k,v){this[k]=v;}}; },
       body: {appendChild(el){appended.push(el);}}},
@@ -74,10 +104,18 @@ const beacons = beaconLoads();
 assert.equal(beacons.length, 1, 'Public site should load one beacon');
 assert.equal(beacons[0].src, 'https://static.cloudflareinsights.com/beacon.min.js');
 assert.match(JSON.parse(beacons[0]['data-cf-beacon']).token, /^[a-f0-9]{32}$/);
-for (const scenario of [{hostname:'localhost'}, {search:'?q=test'},
-  {referrer:'https://vanyu-hk.github.io/search/?q=test'}, {doNotTrack:'1'}, {globalPrivacyControl:true}]) {
-  assert.equal(beaconLoads(scenario).length, 0, 'Analytics privacy guard failed');
+for (const benign of [{search:'?column=network'}, {search:'?tag=VPS&utm_source=share'},
+  {referrer:'https://vanyu-hk.github.io/posts/?column=network'}]) {
+  assert.equal(beaconLoads(benign).length, 1, `Benign filter query should remain countable: ${JSON.stringify(benign)}`);
 }
+for (const scenario of [{hostname:'localhost'}, {search:'?q=test'}, {search:'?token=abc'},
+  {referrer:'https://vanyu-hk.github.io/search/?q=test'}, {referrer:'https://vanyu-hk.github.io/search/'},
+  {referrer:'https://vanyu-hk.github.io/tools/subscription-converter/'},
+  {referrer:'https://vanyu-hk.github.io/posts/?secret=1'},
+  {doNotTrack:'1'}, {globalPrivacyControl:true}]) {
+  assert.equal(beaconLoads(scenario).length, 0, `Analytics privacy guard failed: ${JSON.stringify(scenario)}`);
+}
+
 assert.match(home, /最新文章/, 'Missing home feed');
 assert.match(home, /置顶精选/, 'Missing pinned article');
 // All articles (including same-day publications) must be chronological, not grouped by column.
@@ -91,7 +129,7 @@ assert.deepEqual(publicationTimes, [...publicationTimes].sort((a,b)=>b-a), 'Arch
 const latestSection = home.match(/<section\b[^>]*aria-labelledby="latest-heading"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
 const latestLinks = [...latestSection.matchAll(/<h3><a href="(\/posts\/[^"]+)"/g)].map(row => row[1]);
 assert.deepEqual(latestLinks, archiveRows.slice(0,10).map(row=>row[1]), 'Homepage latest articles must match the chronological archive');
-for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html','search/index.html']) {
+for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html','search/index.html','404.html','robots.txt','search-index.json']) {
   assert.ok(existsSync(join(base,route)), `Missing main route: ${route}`);
 }
-console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, ${linksChecked} internal links and images checked.`);
+console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, OG metadata, search index (${searchIndex.length} posts), sitemap/robots/404, and ${linksChecked} internal links and images checked.`);

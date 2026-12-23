@@ -1,5 +1,16 @@
 # 项目修改说明
 
+## 2026-12-23 · V1.1 地基补漏与性能止血（`v1.1.0`）
+
+**目标**：落实 [docs/ROADMAP.md](docs/ROADMAP.md) 阶段 V1.1，补齐 404 与爬虫配置、修正社交分享元信息、将搜索全文索引从 HTML DOM 剥离、细化统计拦截粒度并补齐 PR CI。
+
+- **404、robots.txt 与 Sitemap 过滤**：新增自定义中文 [404.astro](src/pages/404.astro)（`noindex`、复用全站布局并提供搜索与主要入口）、[public/robots.txt](public/robots.txt)；在 [astro.config.mjs](astro.config.mjs) 中过滤 `/search/`、`/tools/subscription-converter/` 和 `/404`。
+- **Open Graph 社交分享修复**：在 [BaseLayout.astro](src/layouts/BaseLayout.astro) 与文章模板中为文章页输出 `og:type="article"`、`article:published_time` / `article:modified_time`；当封面为 `.svg` 时自动回退到栅格图 `/images/hero-desk.jpg`，避免社交卡片裂图。
+- **搜索索引按需外置**：新增构建期接口 [search-index.json.ts](src/pages/search-index.json.ts)，将 [search.astro](src/pages/search.astro) 内联在 HTML DOM 中的全文正文剥离（HTML 体积降至约 37 KB），页面保留无 JS 基础文章列表，用户聚焦/输入或携带 `?q=` 访问时按需加载 `/search-index.json`。
+- **统计拦截粒度细化**：调整 [BaseLayout.astro](src/layouts/BaseLayout.astro) 中的私有 Cloudflare Web Analytics 守卫，排除 404 页并继续拦截敏感查询参数（`q` / `token` / `secret` / `sub` 等）、搜索与转换器来源、`localhost`、`DNT` / `GPC`，同时放行带普通筛选/分享参数的公开页面。
+- **PR CI 与 Actions 升级**：新增 [.github/workflows/ci.yml](.github/workflows/ci.yml) 在 PR 阶段自动跑构建与 `check-pages.mjs`；升级 [.github/workflows/deploy.yml](.github/workflows/deploy.yml) 至 `checkout@v7`、`setup-node@v7`、`upload-pages-artifact@v5`、`deploy-pages@v5`。
+- **验收**：`npm run build && node scripts/check-pages.mjs` 通过（84 个 HTML 页面、OG 元信息、33 篇 `search-index.json`、404/robots/sitemap、统计守卫与 3036 个站内链接/图片校验）；Playwright 本地实测 390px / 768px / 1440px 无横向溢出，404 浅/深色主题正常，`/search/` 懒加载全文索引与中英文多词/正文搜索通过。
+
 ## 2026-12-23 · 私有网站访问统计
 
 - 通过 Cloudflare Web Analytics 的免费浏览器统计服务，在管理员后台查看浏览量、访问量、热门路径、来源与性能；不增加公开计数器，不改 DNS、不占用 VPS。
