@@ -8,6 +8,12 @@ category: "network"
 draft: false
 cover: "/images/network-guide/ipv6-ingress-ipv4-egress.svg"
 coverAlt: "IPv6 入站与 IPv4 出站双连接示意"
+series: "网络与 VPS 实战入门"
+seriesOrder: 3
+level: "intermediate"
+sourceType: "mixed"
+verifiedAt: "2026-12-22"
+testEnv: "脱敏运维知识库整理"
 updatedDate: "2026-12-22"
 ---
 

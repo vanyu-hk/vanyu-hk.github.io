@@ -8,6 +8,12 @@ category: "network"
 draft: false
 cover: "/images/network-guide/vps-migration-recovery.svg"
 coverAlt: "VPS 备份、恢复与逐项验收流程示意"
+series: "网络与 VPS 实战入门"
+seriesOrder: 5
+level: "intermediate"
+sourceType: "mixed"
+verifiedAt: "2026-12-22"
+testEnv: "脱敏运维知识库整理"
 updatedDate: "2026-12-22"
 ---
 

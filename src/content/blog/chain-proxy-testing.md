@@ -8,6 +8,12 @@ category: "network"
 draft: false
 cover: "/images/network-guide/chain-proxy-testing.svg"
 coverAlt: "链式代理入口与末端路径示意"
+series: "网络与 VPS 实战入门"
+seriesOrder: 4
+level: "intermediate"
+sourceType: "mixed"
+verifiedAt: "2026-12-22"
+testEnv: "脱敏运维知识库整理"
 updatedDate: "2026-12-22"
 ---
 

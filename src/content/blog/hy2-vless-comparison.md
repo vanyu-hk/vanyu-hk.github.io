@@ -9,6 +9,12 @@ featured: true
 draft: false
 cover: "/images/network-guide/hy2-vless-comparison.svg"
 coverAlt: "Hy2 与 VLESS + REALITY 传输对照示意"
+series: "网络与 VPS 实战入门"
+seriesOrder: 2
+level: "beginner"
+sourceType: "mixed"
+verifiedAt: "2026-12-22"
+testEnv: "脱敏运维知识库整理"
 updatedDate: "2026-12-22"
 ---
 

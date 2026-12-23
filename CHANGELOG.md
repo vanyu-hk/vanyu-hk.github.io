@@ -1,5 +1,16 @@
 # 项目修改说明
 
+## 2026-12-23 · V1.2 知识库阅读与检索升级（`v1.2.0`）
+
+**目标**：落实 [docs/ROADMAP.md](docs/ROADMAP.md) 阶段 V1.2，将文章流升级为可按顺序学习的知识库，并改善长图查看与国内网络字体首屏加载。
+
+- **统一教程 Frontmatter 与元信息条**：在 [content.config.ts](src/content.config.ts) 扩展可选字段（`series`、`seriesOrder`、`level`、`sourceType`、`verifiedAt`、`testEnv`），向后兼容全部历史文章；在文章头部展示轻量化难度、实测/整理状态、核查日期与验证环境标签。
+- **系列教程与章节导航**：在 [posts.ts](src/utils/posts.ts) 与 [posts/[...slug].astro](src/pages/posts/[...slug].astro) 增加系列章节目录卡片、右侧栏系列索引，以及优先按系列顺序串联的上下章导航；首批为 5 篇网络与 VPS 运维文章配置「网络与 VPS 实战入门」系列（第 1–5 篇），并为 Orca 教程补充官方文档核查元信息。
+- **按年 / 月归档视图**：在 [posts/index.astro](src/pages/posts/index.astro) 保持全站时间倒序文章流不变的前提下，新增按年月筛选标签与可折叠「按年 / 月折叠目录」，与专栏、标签和关键词筛选组合联动，并在列表条目中展示系列标识。
+- **阅读交互微调**：文章页新增面包屑导航、原生 `<dialog>` 轻量图片灯箱（点击或 `Enter`/`Space` 放大，`ESC`/遮罩/关闭按钮退出并恢复焦点）、全站长文一键回顶部按钮（尊重 `prefers-reduced-motion`）与可键盘聚焦的表格横滑容器。
+- **字体加载降阻**：移除 [BaseLayout.astro](src/layouts/BaseLayout.astro) 中阻塞首屏的重型中文字体（`Noto Sans SC` / `Noto Serif SC`），优先使用系统中文无衬线/衬线字体栈，并将精简后的拉丁/等宽字体改为 `media="print" onload="this.media='all'"` 非阻塞加载。
+- **验收**：`npm run build && node scripts/check-pages.mjs` 通过（84 页、3141 个内部链接与图片、V1.2 系列/归档/灯箱/字体门禁全绿）；Playwright 实测阻断 `fonts.googleapis.com` 下首屏即时渲染无阻塞，390px / 768px / 1440px 下首页、归档、系列文章与宽表页零横向溢出，图片灯箱键盘与鼠标交互、一键回顶部及年月归档筛选均通过。
+
 ## 2026-12-23 · V1.1 地基补漏与性能止血（`v1.1.0`）
 
 **目标**：落实 [docs/ROADMAP.md](docs/ROADMAP.md) 阶段 V1.1，补齐 404 与爬虫配置、修正社交分享元信息、将搜索全文索引从 HTML DOM 剥离、细化统计拦截粒度并补齐 PR CI。
