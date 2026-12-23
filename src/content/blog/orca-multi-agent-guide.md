@@ -8,6 +8,10 @@ category: "technology"
 draft: false
 cover: "/images/guide/orca-architecture.svg"
 coverAlt: "Orca 本地工作台、协调 Agent、执行 Agent 和云端模型的关系"
+level: "beginner"
+sourceType: "official-docs"
+verifiedAt: "2026-12-22"
+testEnv: "官方文档核查（无实机运行）"
 ---
 
 ## 一分钟看懂 Orca

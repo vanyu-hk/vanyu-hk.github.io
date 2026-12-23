@@ -9,17 +9,41 @@ import {
   formatDateISO,
   getColumn,
   getPublishedPosts,
+  getSeriesPosts,
+  LEVEL_LABELS,
+  SOURCE_TYPE_LABELS,
   type BlogPost,
 } from '../../utils/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
   return posts.map((post) => {
+    const seriesPosts = post.data.series ? getSeriesPosts(posts, post.data.series) : [];
+    const inSeries = seriesPosts.length >= 2;
+    if (inSeries) {
+      const seriesIdx = seriesPosts.findIndex((entry) => entry.id === post.id);
+      return {
+        params: { slug: post.id },
+        props: {
+          post,
+          prevPost: seriesPosts[seriesIdx - 1] ?? null,
+          nextPost: seriesPosts[seriesIdx + 1] ?? null,
+          seriesPosts,
+          isSeriesNav: true,
+        },
+      };
+    }
     const group = posts.filter((entry) => getColumn(entry).slug === getColumn(post).slug);
     const index = group.findIndex((entry) => entry.id === post.id);
     return {
       params: { slug: post.id },
-      props: { post, prevPost: group[index + 1] ?? null, nextPost: group[index - 1] ?? null },
+      props: {
+        post,
+        prevPost: group[index + 1] ?? null,
+        nextPost: group[index - 1] ?? null,
+        seriesPosts: [],
+        isSeriesNav: false,
+      },
     };
   });
 }
@@ -28,18 +52,26 @@ interface Props {
   post: BlogPost;
   prevPost: BlogPost | null;
   nextPost: BlogPost | null;
+  seriesPosts: BlogPost[];
+  isSeriesNav: boolean;
 }
 
-const { post, prevPost, nextPost } = Astro.props;
+const { post, prevPost, nextPost, seriesPosts, isSeriesNav } = Astro.props;
 const { Content, headings } = await render(post);
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const topSections = headings.filter((h) => h.depth === 2);
 const readingTime = estimateReadingTime(post.body);
 const column = getColumn(post);
-const related = (await getPublishedPosts()).filter(p => p.id !== post.id && getColumn(p).slug === column.slug).slice(0,4);
+const related = (await getPublishedPosts())
+  .filter((p) => p.id !== post.id && getColumn(p).slug === column.slug)
+  .slice(0, 4);
 const showUpdated =
   post.data.updatedDate &&
   formatDateISO(post.data.updatedDate) !== formatDateISO(post.data.pubDate);
+const seriesIndex = isSeriesNav ? seriesPosts.findIndex((entry) => entry.id === post.id) : -1;
+const hasTutorialMeta = Boolean(
+  post.data.level || post.data.sourceType || post.data.verifiedAt || post.data.testEnv,
+);
 ---
 
 <BaseLayout
@@ -54,7 +86,13 @@ const showUpdated =
 >
     <article class="portal-article">
       <header class="article-header">
-        <a href={`/columns/${column.slug}/`} class="back-link">← 返回{column.title}专栏</a>
+        <nav class="article-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href={`/columns/${column.slug}/`}>{column.title}</a>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current" aria-current="page">{post.data.title}</span>
+        </nav>
 
         <div class="post-meta">
           <a class="article-category" href={`/columns/${column.slug}/`} data-column={column.slug}>{column.title}</a>
@@ -76,6 +114,25 @@ const showUpdated =
         <h1 class="article-title">{post.data.title}</h1>
         <p class="article-summary">{post.data.description}</p>
 
+        {hasTutorialMeta && (
+          <div class="tutorial-meta" aria-label="教程元信息">
+            {post.data.level && (
+              <span class="tutorial-badge">难度：{LEVEL_LABELS[post.data.level]}</span>
+            )}
+            {post.data.sourceType && (
+              <span class="tutorial-badge tutorial-badge-source">
+                状态：{SOURCE_TYPE_LABELS[post.data.sourceType]}
+              </span>
+            )}
+            {post.data.verifiedAt && (
+              <span class="tutorial-badge">核查于 {formatDateISO(post.data.verifiedAt)}</span>
+            )}
+            {post.data.testEnv && (
+              <span class="tutorial-badge">环境：{post.data.testEnv}</span>
+            )}
+          </div>
+        )}
+
         <div class="tag-list">
           {
             post.data.tags.map((tag) => (
@@ -86,6 +143,32 @@ const showUpdated =
           }
         </div>
       </header>
+
+      {isSeriesNav && post.data.series && (
+        <details class="series-box" open>
+          <summary>
+            <span>系列教程：{post.data.series}</span>
+            <span class="series-progress">第 {seriesIndex + 1} / {seriesPosts.length} 篇</span>
+          </summary>
+          <ol class="series-list">
+            {seriesPosts.map((item, idx) => (
+              <li class:list={[{ current: item.id === post.id }]}>
+                {item.id === post.id ? (
+                  <span aria-current="page">
+                    <span class="series-num">{String(idx + 1).padStart(2, '0')}</span>
+                    {item.data.title}
+                  </span>
+                ) : (
+                  <a href={`/posts/${item.id}/`}>
+                    <span class="series-num">{String(idx + 1).padStart(2, '0')}</span>
+                    {item.data.title}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
 
       {
         post.data.cover && column.slug !== 'ai' && !post.body?.includes(post.data.cover) && (
@@ -126,10 +209,10 @@ const showUpdated =
 
       {
         (prevPost || nextPost) && (
-          <nav class="post-nav" aria-label="相邻文章导航">
+          <nav class="post-nav" aria-label={isSeriesNav ? '系列章节导航' : '相邻文章导航'}>
             {prevPost ? (
               <a href={`/posts/${prevPost.id}/`} class="post-nav-card">
-                <span class="post-nav-label">← 上一篇</span>
+                <span class="post-nav-label">{isSeriesNav ? '← 系列上一章' : '← 上一篇'}</span>
                 <span class="post-nav-title">{prevPost.data.title}</span>
               </a>
             ) : (
@@ -138,7 +221,7 @@ const showUpdated =
 
             {nextPost ? (
               <a href={`/posts/${nextPost.id}/`} class="post-nav-card next">
-                <span class="post-nav-label">下一篇 →</span>
+                <span class="post-nav-label">{isSeriesNav ? '系列下一章 →' : '下一篇 →'}</span>
                 <span class="post-nav-title">{nextPost.data.title}</span>
               </a>
             ) : (
@@ -148,6 +231,14 @@ const showUpdated =
         )
       }
     </article>
+
+    <dialog id="image-lightbox" class="image-lightbox" aria-label="图片放大预览">
+      <div class="lightbox-inner">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭预览">×</button>
+        <img id="lightbox-img" src="" alt="" />
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </dialog>
 
     <Fragment slot="rail">
       {tocItems.length > 0 && (
@@ -160,6 +251,22 @@ const showUpdated =
               </li>
             ))}
           </ul>
+        </section>
+      )}
+      {isSeriesNav && post.data.series && (
+        <section class="portal-panel" aria-label="系列章节">
+          <h2 class="rail-heading">{post.data.series}</h2>
+          <ol class="rail-series">
+            {seriesPosts.map((item, idx) => (
+              <li class:list={[{ current: item.id === post.id }]}>
+                {item.id === post.id ? (
+                  <span aria-current="page">{String(idx + 1).padStart(2, '0')} · {item.data.title}</span>
+                ) : (
+                  <a href={`/posts/${item.id}/`}>{String(idx + 1).padStart(2, '0')} · {item.data.title}</a>
+                )}
+              </li>
+            ))}
+          </ol>
         </section>
       )}
       {related.length > 0 && <section class="portal-panel">
@@ -212,14 +319,64 @@ const showUpdated =
         wrap.appendChild(btn);
       });
 
-      // Wrap tables in a horizontal scroll container so narrow tables stay full-width
+      // Wrap tables in an accessible horizontal scroll container
       document.querySelectorAll('.prose table').forEach((table) => {
         if (table.parentElement?.classList.contains('table-scroll')) return;
         const wrap = document.createElement('div');
         wrap.className = 'table-scroll';
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', '可横向滚动的数据表格');
         table.parentNode?.insertBefore(wrap, table);
         wrap.appendChild(table);
       });
+
+      // Lightweight native <dialog> lightbox for prose images
+      const lightbox = document.getElementById('image-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+      let lastTrigger = null;
+
+      if (lightbox && lightboxImg && lightboxCaption && typeof lightbox.showModal === 'function') {
+        const openLightbox = (img) => {
+          const src = img.currentSrc || img.getAttribute('src') || '';
+          if (!src) return;
+          lastTrigger = img;
+          lightboxImg.src = src;
+          lightboxImg.alt = img.alt || '';
+          lightboxCaption.textContent = img.alt || '';
+          lightboxCaption.hidden = !img.alt;
+          lightbox.showModal();
+          lightboxClose?.focus();
+        };
+
+        document.querySelectorAll('.prose img').forEach((img) => {
+          img.setAttribute('data-zoomable', 'true');
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-label', img.alt ? `放大查看：${img.alt}` : '放大查看图片');
+          img.addEventListener('click', () => openLightbox(img));
+          img.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openLightbox(img);
+            }
+          });
+        });
+
+        lightboxClose?.addEventListener('click', () => lightbox.close());
+        lightbox.addEventListener('click', (event) => {
+          if (event.target === lightbox) lightbox.close();
+        });
+        lightbox.addEventListener('close', () => {
+          lightboxImg.removeAttribute('src');
+          if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+          }
+          lastTrigger = null;
+        });
+      }
 
       // Open external prose links and full-size SVG links in a new tab cleanly
       document.querySelectorAll('.prose a[href]').forEach((a) => {

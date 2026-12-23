@@ -4,6 +4,7 @@ import SectionPageHeader from '../../components/SectionPageHeader.astro';
 import {
   estimateReadingTime,
   formatDateISO,
+  getMonthGroups,
   getPublishedPosts,
   getColumn,
   formatPublicationClock,
@@ -13,12 +14,12 @@ import {
 
 const posts = await getPublishedPosts();
 const tags = getTagCounts(posts);
-
+const monthGroups = getMonthGroups(posts);
 ---
 
-<BaseLayout title="文章" description="按时间归档的全部博客文章，支持关键词即时检索与标签筛选。">
+<BaseLayout title="文章" description="按时间归档的全部博客文章，支持关键词即时检索、年月归档与标签筛选。">
   <SectionPageHeader eyebrow="THE ARCHIVE" title="全部文章"
-    description={`共收录 ${posts.length} 篇文章，按发布时间从新到旧。可按左侧专栏、关键词或标签筛选。`} />
+    description={`共收录 ${posts.length} 篇文章，按发布时间从新到旧。可按左侧专栏、年月归档、关键词或标签筛选。`} />
 
     <div class="archive-main" id="all">
   <section class="filter-controls" aria-label="文章筛选与搜索">
@@ -59,6 +60,43 @@ const tags = getTagCounts(posts);
         ))
       }
     </div>
+
+    {monthGroups.length > 0 && (
+      <div class="archive-months" role="group" aria-label="按年月筛选">
+        <button type="button" class="filter-pill active" data-filter-month="all" aria-pressed="true">
+          全部月份 ({posts.length})
+        </button>
+        {monthGroups.map((group) => (
+          <button type="button" class="filter-pill" data-filter-month={group.key} aria-pressed="false">
+            {group.label} ({group.posts.length})
+          </button>
+        ))}
+      </div>
+    )}
+
+    {monthGroups.length > 0 && (
+      <details class="archive-timeline">
+        <summary>按年 / 月折叠目录（{monthGroups.length} 个归档月份）</summary>
+        <div class="archive-timeline-body">
+          {monthGroups.map((group) => (
+            <div class="archive-month-group">
+              <div class="archive-month-head">
+                <strong>{group.label}</strong>
+                <span>{group.posts.length} 篇</span>
+              </div>
+              <ul class="archive-month-list">
+                {group.posts.map((post) => (
+                  <li>
+                    <time datetime={getPublicationDate(post).toISOString()}>{formatDateISO(post.data.pubDate)}</time>
+                    <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    )}
   </section>
 
   <section class="archive-column" id="archive-post-list" aria-labelledby="archive-list-title">
@@ -69,21 +107,26 @@ const tags = getTagCounts(posts);
     <div class="post-list">
       {posts.map((post) => {
         const column = getColumn(post);
+        const pubISO = formatDateISO(post.data.pubDate);
         return <a
           href={`/posts/${post.id}/`}
           class="post-row"
           data-title={post.data.title.toLowerCase()}
           data-desc={post.data.description.toLowerCase()}
           data-tags={post.data.tags.join(',')}
+          data-month={pubISO.slice(0, 7)}
           data-post-column={column.slug}
           data-column-title={column.title}
         >
           <time class="post-row-date" datetime={getPublicationDate(post).toISOString()}>
-            {formatDateISO(post.data.pubDate)}
+            {pubISO}
             {formatPublicationClock(post) && <small class="post-row-clock">{formatPublicationClock(post)}</small>}
           </time>
           <div class="post-row-main">
-            <div class="archive-row-category"><span class="feed-category" data-column={column.slug}>{column.title}</span></div>
+            <div class="archive-row-category">
+              <span class="feed-category" data-column={column.slug}>{column.title}</span>
+              {post.data.series && <span class="series-chip">{post.data.series}{post.data.seriesOrder ? ` · #${post.data.seriesOrder}` : ''}</span>}
+            </div>
             <h3 class="post-row-title">{post.data.title}</h3>
             <p class="post-row-desc">{post.data.description}</p>
             <div class="tag-list">
@@ -106,6 +149,7 @@ const tags = getTagCounts(posts);
     (() => {
       const searchInput = document.getElementById('post-search-input');
       const pills = Array.from(document.querySelectorAll('[data-filter-tag]'));
+      const monthPills = Array.from(document.querySelectorAll('[data-filter-month]'));
       const rows = Array.from(document.querySelectorAll('#archive-post-list .post-row'));
       const emptyEl = document.getElementById('archive-empty');
       const resetBtn = document.getElementById('archive-reset-btn');
@@ -117,16 +161,23 @@ const tags = getTagCounts(posts);
       const sidebar = document.querySelector('[data-responsive-sidebar]');
       const mobile = window.matchMedia('(max-width: 860px)');
       let currentTag = 'all';
+      let currentMonth = 'all';
       let currentColumn = 'all';
       const setSidebarMode = () => { if (sidebar) sidebar.open = !mobile.matches; };
       setSidebarMode();
       mobile.addEventListener('change', setSidebarMode);
 
-      function resetTagAndSearch() {
+      function resetTagMonthAndSearch() {
         currentTag = 'all';
+        currentMonth = 'all';
         if (searchInput) searchInput.value = '';
         pills.forEach(pill => {
           const active = pill.getAttribute('data-filter-tag') === 'all';
+          pill.classList.toggle('active', active);
+          pill.setAttribute('aria-pressed', String(active));
+        });
+        monthPills.forEach(pill => {
+          const active = pill.getAttribute('data-filter-month') === 'all';
           pill.classList.toggle('active', active);
           pill.setAttribute('aria-pressed', String(active));
         });
@@ -144,13 +195,14 @@ const tags = getTagCounts(posts);
 
           const matchesColumn = currentColumn === 'all' || row.getAttribute('data-post-column') === currentColumn;
           const matchesTag = currentTag === 'all' || tagList.includes(currentTag);
+          const matchesMonth = currentMonth === 'all' || row.getAttribute('data-month') === currentMonth;
           const matchesQuery =
             !query ||
             title.includes(query) ||
             desc.includes(query) ||
             tagsStr.toLowerCase().includes(query);
 
-          const show = matchesColumn && matchesTag && matchesQuery;
+          const show = matchesColumn && matchesTag && matchesMonth && matchesQuery;
           row.style.display = show ? '' : 'none';
           if (show) visibleCount++;
         }
@@ -187,12 +239,12 @@ const tags = getTagCounts(posts);
 
       columnLinks.forEach(link => link.addEventListener('click', event => {
         event.preventDefault();
-        resetTagAndSearch();
+        resetTagMonthAndSearch();
         selectColumn(link.getAttribute('data-filter-column'), true);
       }));
 
       resetBtn?.addEventListener('click', () => {
-        resetTagAndSearch();
+        resetTagMonthAndSearch();
         selectColumn('all', true);
       });
 
@@ -204,6 +256,14 @@ const tags = getTagCounts(posts);
         pill.addEventListener('click', () => {
           currentTag = pill.getAttribute('data-filter-tag') || 'all';
           pills.forEach((p) => { p.classList.toggle('active', p === pill); p.setAttribute('aria-pressed', String(p === pill)); });
+          applyFilter();
+        });
+      });
+
+      monthPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          currentMonth = pill.getAttribute('data-filter-month') || 'all';
+          monthPills.forEach((p) => { p.classList.toggle('active', p === pill); p.setAttribute('aria-pressed', String(p === pill)); });
           applyFilter();
         });
       });

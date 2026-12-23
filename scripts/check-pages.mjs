@@ -132,4 +132,21 @@ assert.deepEqual(latestLinks, archiveRows.slice(0,10).map(row=>row[1]), 'Homepag
 for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html','search/index.html','404.html','robots.txt','search-index.json']) {
   assert.ok(existsSync(join(base,route)), `Missing main route: ${route}`);
 }
-console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, OG metadata, search index (${searchIndex.length} posts), sitemap/robots/404, and ${linksChecked} internal links and images checked.`);
+
+// V1.2 checks: non-blocking Google Fonts (no CJK webfonts), back-to-top, breadcrumbs, lightbox, series navigation, and year/month archive.
+assert.doesNotMatch(home, /Noto\+Sans\+SC|Noto\+Serif\+SC/, 'Google Fonts should not block on heavy CJK webfonts');
+assert.match(home, /fonts\.googleapis\.com[^>]*media="print"/, 'Google Fonts stylesheet must load non-blocking via media="print"');
+assert.match(home, /id="back-to-top"/, 'Missing back-to-top button');
+assert.match(archive, /class="archive-months"/, 'Missing year/month filter bar on archive page');
+assert.match(archive, /class="archive-timeline"/, 'Missing collapsible year/month directory on archive page');
+const seriesFirst = read(join(base, 'posts/public-ip-detection/index.html'));
+const seriesSecond = read(join(base, 'posts/hy2-vless-comparison/index.html'));
+assert.match(seriesFirst, /class="article-breadcrumb"/, 'Missing article breadcrumb');
+assert.match(seriesFirst, /class="tutorial-meta"/, 'Missing tutorial metadata bar');
+assert.match(seriesFirst, /系列教程：网络与 VPS 实战入门/, 'Missing series navigation box');
+assert.match(seriesFirst, /系列下一章 →/, 'First series chapter should link to next chapter');
+assert.match(seriesFirst, /href="\/posts\/hy2-vless-comparison\/"/, 'Chapter 1 should point to Chapter 2');
+assert.match(seriesSecond, /← 系列上一章/, 'Chapter 2 should link back to Chapter 1');
+assert.match(seriesFirst, /id="image-lightbox"/, 'Missing native image lightbox dialog');
+
+console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, OG metadata, search index (${searchIndex.length} posts), sitemap/robots/404, V1.2 series/archive/lightbox/fonts, and ${linksChecked} internal links and images checked.`);

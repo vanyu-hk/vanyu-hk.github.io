@@ -127,3 +127,58 @@ export function getColumnFamilies(posts: BlogPost[]) {
     groups: groups.filter(group => group.column.family === family.slug),
   })).filter(family => family.groups.length > 0);
 }
+
+export const LEVEL_LABELS = {
+  beginner: '入门',
+  intermediate: '进阶',
+  advanced: '高级',
+} as const;
+
+export const SOURCE_TYPE_LABELS = {
+  tested: '已实测',
+  'official-docs': '官方文档整理',
+  conceptual: '概念示意',
+  mixed: '实测 / 知识库整理',
+} as const;
+
+export function getSeriesPosts(posts: BlogPost[], seriesName: string): BlogPost[] {
+  return posts
+    .filter((post) => post.data.series === seriesName)
+    .sort((a, b) => {
+      const orderA = a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+      const orderB = b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+      if (orderA !== orderB) return orderA - orderB;
+      return getPublicationDate(a).valueOf() - getPublicationDate(b).valueOf() || a.id.localeCompare(b.id);
+    });
+}
+
+export interface MonthGroup {
+  key: string;
+  year: string;
+  month: number;
+  label: string;
+  posts: BlogPost[];
+}
+
+export function getMonthGroups(posts: BlogPost[]): MonthGroup[] {
+  const map = new Map<string, MonthGroup>();
+  for (const post of posts) {
+    const iso = formatDateISO(post.data.pubDate);
+    const [year, monthStr] = iso.split('-');
+    const key = `${year}-${monthStr}`;
+    const existing = map.get(key);
+    if (existing) {
+      existing.posts.push(post);
+    } else {
+      const month = Number(monthStr);
+      map.set(key, {
+        key,
+        year,
+        month,
+        label: `${year} 年 ${month} 月`,
+        posts: [post],
+      });
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => b.key.localeCompare(a.key));
+}
