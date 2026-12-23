@@ -40,7 +40,7 @@ for (const file of files) {
 
   // Analytics is private to the owner, never active on search, converter, or 404 pages.
   const analytics = text.match(/<script[^>]*id="blog-analytics"[^>]*>([\s\S]*?)<\/script>/g) || [];
-  const excluded = /^dist\/(search|tools\/subscription-converter)\//.test(file) || file === 'dist/404.html';
+  const excluded = /^dist\/(search|tools\/(subscription-converter|vps-deals|vps-calculator|looking-glass))\//.test(file) || file === 'dist/404.html';
   assert.equal(analytics.length, excluded ? 0 : 1, `Analytics placement mismatch: ${file}`);
 
   // Archive, tag, and column headings must share a single header component.
@@ -111,6 +111,7 @@ for (const benign of [{search:'?column=network'}, {search:'?tag=VPS&utm_source=s
 for (const scenario of [{hostname:'localhost'}, {search:'?q=test'}, {search:'?token=abc'},
   {referrer:'https://vanyu-hk.github.io/search/?q=test'}, {referrer:'https://vanyu-hk.github.io/search/'},
   {referrer:'https://vanyu-hk.github.io/tools/subscription-converter/'},
+  {referrer:'https://vanyu-hk.github.io/tools/vps-calculator/'},
   {referrer:'https://vanyu-hk.github.io/posts/?secret=1'},
   {doNotTrack:'1'}, {globalPrivacyControl:true}]) {
   assert.equal(beaconLoads(scenario).length, 0, `Analytics privacy guard failed: ${JSON.stringify(scenario)}`);
@@ -148,5 +149,21 @@ assert.match(seriesFirst, /系列下一章 →/, 'First series chapter should li
 assert.match(seriesFirst, /href="\/posts\/hy2-vless-comparison\/"/, 'Chapter 1 should point to Chapter 2');
 assert.match(seriesSecond, /← 系列上一章/, 'Chapter 2 should link back to Chapter 1');
 assert.match(seriesFirst, /id="image-lightbox"/, 'Missing native image lightbox dialog');
+
+// V1.3 structured VPS pages: private local inputs, no external requests or font/analytics scripts.
+for (const tool of ['vps-deals','vps-calculator','looking-glass']) {
+  const html=read(join(base,'tools',tool,'index.html'));
+  assert.match(html,/class="[^"]*section-page-header/);
+  assert.match(html,/<meta name="referrer" content="no-referrer"/);
+  assert.doesNotMatch(html,/blog-analytics|fonts\.googleapis\.com/);
+}
+const dealsHtml=read(join(base,'tools/vps-deals/index.html'));
+assert.match(dealsHtml,/id="deal-compare"/);assert.match(dealsHtml,/id="deal-region"/);
+const data=JSON.parse(read('src/data/vps-deals.json'));
+assert.equal((dealsHtml.match(/data-id="[^"]+"/g)||[]).length,data.length,'catalog card count');
+assert.match(read(join(base,'posts/vps-deals-archive/index.html')), /href="\/tools\/vps-deals\/"/);
+assert.match(dealsHtml, /href="\/posts\/vps-deals-archive\/"/);
+await import('./check-vps-data.mjs');
+await import('./check-vps-calculator.mjs');
 
 console.log(`PASS: ${files.length} HTML pages, consistent navigation/headings, OG metadata, search index (${searchIndex.length} posts), sitemap/robots/404, V1.2 series/archive/lightbox/fonts, and ${linksChecked} internal links and images checked.`);

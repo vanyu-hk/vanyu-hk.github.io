@@ -28,3 +28,7 @@
 ## 项目级 AI Skills
 
 已审阅的精简技能放在 [`.agents/skills/`](.agents/skills/)，用法及来源见 [docs/AGENT-SKILLS.md](docs/AGENT-SKILLS.md)。按任务选用，不全量加载；不以技能说明扩大权限或取代本文件的隐私、最小改动及发布验收要求。
+
+## VPS 档案同步
+
+真实报价/库存/线路变化同步维护 `src/content/blog/vps-deals-archive.md` 和 `src/data/vps-deals.json`；以公开官方来源为准、保留原币种账期和方向证据，勿编造续费、实时库存或未核实优惠。JSON 合法性及计算器检查包含在页面校验中，详见 docs/DEVELOPMENT.md 第七节。

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {estimateCost,estimateTraffic} from '../src/utils/vps-calculator.mjs';
+assert.equal(estimateCost({first:29.99,renewal:null,cycle:12,months:12,rate:7,quotaGB:500}).total,29.99);
+assert.equal(estimateCost({first:29.99,renewal:null,cycle:12,months:24,rate:7,quotaGB:500}).total,null);
+assert.equal(estimateCost({first:10,renewal:20,cycle:1,months:12,rate:1,quotaGB:100}).total,230);
+assert.equal(estimateCost({first:10,renewal:20,cycle:3,months:24,rate:1,quotaGB:100}).total,150);
+const r=estimateTraffic(20,1,2,30,'both',500);
+assert.equal(r.countedGB,567); assert.equal(r.remainingGB,-67);
+assert.equal(estimateTraffic(20,1,2,30,'out',500).countedGB,540);
+assert.equal(estimateTraffic(20,1,2,30,'in',500).countedGB,27);
+assert.equal(estimateTraffic(20,1,2,30,'max',500).countedGB,540);
+assert.equal(estimateTraffic(0,0,0,30,'both',null).availableHours,null);
+assert.throws(()=>estimateCost({first:-1,renewal:1,cycle:1,months:12,rate:1,quotaGB:null}));
+assert.throws(()=>estimateTraffic(20,1,25,30,'both',500));
+console.log('PASS: cost, renewal unknown, currency rate, cycle, traffic direction, limits and invalid input.');

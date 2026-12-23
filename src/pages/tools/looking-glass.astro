@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPageHeader from '../../components/SectionPageHeader.astro';
+import '../../styles/vps-tools.css';
+const nodes=[
+ {name:'RackNerd · 洛杉矶 DC-03',region:'美国',route:'普通国际线路',type:'独立 Looking Glass',url:'https://lg-lax03.racknerd.com/',source:'https://blog.racknerd.com/racknerd-expands-kvm-vps-services-to-los-angeles-dc03-location/',note:'官方 DC-03 测试地址、下载文件、Ping / Traceroute / MTR；不要视为大陆精品线路保证。'},
+ {name:'NoSLA · 圣何塞精品',region:'美国',route:'官方标称 9929 / CMIN2 / CN2 GIA',type:'官方测速索引',url:'https://nosla.cloud/speed.html',source:'https://nosla.cloud/speed.html',note:'在官方索引选择 SJC-PRE，IPv4 三网精品，IPv6 标普通路由；不同机房或套餐不能直接类推。'},
+ {name:'xTom · 东京 SoftBank / IIJ / Premium',region:'日本',route:'SoftBank / IIJ / Premium',type:'官方 Looking Glass 索引',url:'https://xtom.com/looking-glass/',source:'https://xtom.com/looking-glass/',note:'选择 Tokyo 对应线路，分别看延迟和路由；不要用不同上游的测试节点代替目标套餐。'},
+ {name:'xTom · 大阪 SoftBank / IIJ',region:'日本',route:'SoftBank / IIJ',type:'官方 Looking Glass 索引',url:'https://xtom.com/looking-glass/',source:'https://xtom.com/looking-glass/',note:'选择 Osaka 对应变体；软银和 IIJ 是日本网络上游，不等于国内精品线路。'},
+ {name:'HostDare · 东京',region:'日本',route:'日本优化 / 以具体产品页为准',type:'官方测试 IP 产品页',url:'https://bill.hostdare.com/store/cheap-nvme-kvm-vps-japan',source:'https://www.hostdare.com/premiumjapanvps.html',note:'官方产品目录提供测试 IP；普通日本产品与 Premium SoftBank 产品需分别核对，不混用测试地址。'},
+ {name:'AkileCloud · 日本',region:'日本',route:'按节点选择',type:'官方测试方法 / 产品页',url:'https://akile.io/vps/japan',source:'https://akile.io/zh-cn/docs/20',note:'在选购页选择准确节点，有「节点测试」按钮才提供测试；未确认某一套餐有可用 Looking Glass。'},
+ {name:'AkileCloud · 台湾',region:'台湾',route:'按节点选择',type:'官方测试方法 / 产品页',url:'https://akile.io/zh-cn/vps/taiwan',source:'https://akile.io/zh-cn/docs/20',note:'官方说明部分节点有测试入口，无按钮时不代表已提供测试 IP；此条仅是索引，不保证台湾特定节点可测速。'},
+ {name:'NoSLA · 香港标准',region:'香港',route:'官方标称 CN2 / 4837 / CMI',type:'官方测试 IP 与报告',url:'https://nosla.cloud/speed.html',source:'https://nosla.cloud/speed.html',note:'选择 HKG-STD。官方页面给出 IPv4 和第三方报告入口；未提供 IPv6 测试地址。'}
+];
+---
+<BaseLayout title="官方 Looking Glass 与测速索引" description="按地区与线路聚合官方网络测试入口，理解去程、回程与测速限制。" privateTool={true}>
+ <SectionPageHeader eyebrow="NETWORK / LOOKING GLASS" title="官方测速入口" description="仅整理厂商公开测试页面与说明，不转发探测、不读取你的 IP，不代表任一套餐的实际晚高峰体验。" backHref="/tools/" backLabel="实用工具"/>
+ <div class="vps-tool">
+  <div class="vps-note">入口核查日期：2026-12-23（官方页面/文档可查，未实际逐项发起测试）。第三方站点可能记录访问与测试目标，请仅测试自己有权限的地址。</div>
+  <section class="vps-panel">
+    <h2>先分辨测试方向</h2>
+    <dl class="vps-meta"><div><dt>去程</dt><dd>从本机向官方公布的目标测试地址 Ping / Traceroute。</dd></div><div><dt>回程</dt><dd>在目标机房的官方 Looking Glass 向你允许测试的目标发起探测；回波延迟仍是往返时间。</dd></div><div><dt>实际体验</dt><dd>同运营商、同晚高峰时段比较丢包、稳定性与真实业务；Ping 通不等于带宽高。文件下载测试会消耗流量，遵守厂商条款。</dd></div></dl>
+    <a href="/posts/chain-proxy-testing/">网络排查教程 →</a>
+  </section>
+  <section class="vps-panel">
+    <h2>筛选地区 / 线路</h2>
+    <div class="vps-fields"><label>地区 <select id="lg-region"><option value="">全部</option>{[...new Set(nodes.map(n=>n.region))].map(r=><option>{r}</option>)}</select></label><label>查找厂商或线路<input id="lg-query" type="search" placeholder="例如 IIJ、9929"/></label></div>
+    <p id="lg-count" role="status">{nodes.length} 个入口</p>
+  </section>
+  <section class="vps-list" aria-label="官方测试入口">
+  {nodes.map(n=><article class="vps-panel lg-card" data-region={n.region} data-query={n.name+' '+n.route+' '+n.region}><h3>{n.name}</h3><p><span class="vps-pill">{n.region}</span><span class="vps-pill">{n.type}</span></p><p>{n.route}：{n.note}</p><div class="vps-actions"><a href={n.url} rel="noopener noreferrer" target="_blank">前往官方页面 ↗</a><a href={n.source} rel="noopener noreferrer" target="_blank">官方说明 ↗</a></div></article>)}
+  </section>
+  <p id="lg-empty" class="vps-panel" hidden>未找到匹配入口，请更改条件。</p>
+  <p class="vps-note">如果官方没有明确同机房同线路测试地址，不要自行猜 IP。返回 <a href="/tools/vps-deals/">历史价格档案</a>。</p>
+ </div>
+</BaseLayout>
+<script>
+const region=document.getElementById('lg-region') as HTMLSelectElement;
+const query=document.getElementById('lg-query') as HTMLInputElement;
+const cards=Array.from(document.querySelectorAll<HTMLElement>('.lg-card'));
+function filter(){let count=0;cards.forEach(c=>{const show=(!region.value||c.dataset.region===region.value)&&c.dataset.query!.toLowerCase().includes(query.value.trim().toLowerCase());c.hidden=!show;if(show)count++;});document.getElementById('lg-count')!.textContent=count+' / '+cards.length+' 个入口';document.getElementById('lg-empty')!.hidden=count!==0;}
+region.addEventListener('change',filter);query.addEventListener('input',filter);filter();
+</script>
