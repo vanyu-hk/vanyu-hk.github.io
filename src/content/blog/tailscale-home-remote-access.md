@@ -2,6 +2,7 @@
 title: "Tailscale 实战：iPhone 远程控制 Mac，随时使用家里宽带"
 description: "一次从零组网的真实折腾记录：用 VNC 远程控制 Mac、配置 Exit Node，理解加密警告、出口方向和 TUN 虚拟网卡冲突。"
 pubDate: "2026-12-23"
+publishedAt: "2026-12-23T00:06:46+08:00"
 tags: ["Tailscale", "WireGuard", "Mac", "iPhone", "VNC", "远程访问", "网络"]
 category: "network"
 draft: false

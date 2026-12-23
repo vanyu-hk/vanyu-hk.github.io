@@ -2,6 +2,7 @@
 title: "公网 IP、分流与泄漏排查"
 description: "结合 RDAP、BGP、GeoIP 与设备侧检测，判断公网出口和分流是否符合预期。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T11:54:12+08:00"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false

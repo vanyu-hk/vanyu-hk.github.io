@@ -2,6 +2,7 @@
 title: "3x-ui 换域名：新旧地址并行"
 description: "DNS、TLS 证书、客户端和订阅的分阶段切换与回退。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T11:54:12+08:00"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false

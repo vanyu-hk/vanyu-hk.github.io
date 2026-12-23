@@ -55,6 +55,17 @@ const articles = files.filter(file => /^dist\/posts\/.+\/index\.html$/.test(file
 assert.equal((search.match(/class="feed-card search-result"/g) || []).length, articles.length, 'Search index should contain exactly the published article routes');
 assert.match(home, /最新文章/, 'Missing home feed');
 assert.match(home, /置顶精选/, 'Missing pinned article');
+// All articles (including same-day publications) must be chronological, not grouped by column.
+const archive = read(join(base, 'posts/index.html'));
+const archiveSection = archive.match(/<section\b[^>]*id="archive-post-list"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+const archiveRows = [...archiveSection.matchAll(/<a\b[^>]*href="(\/posts\/[^"]+)"[^>]*class="post-row"[^>]*data-post-column="([^"]+)"[^>]*>[\s\S]*?<time\b[^>]*datetime="([^"]+)"/g)];
+assert.equal(archiveRows.length, articles.length, 'Archive should list each article exactly once with its column');
+const publicationTimes = archiveRows.map(row => Date.parse(row[3]));
+assert.ok(publicationTimes.every(Number.isFinite), 'Archive dates must be valid');
+assert.deepEqual(publicationTimes, [...publicationTimes].sort((a,b)=>b-a), 'Archive is not newest-first');
+const latestSection = home.match(/<section\b[^>]*aria-labelledby="latest-heading"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+const latestLinks = [...latestSection.matchAll(/<h3><a href="(\/posts\/[^"]+)"/g)].map(row => row[1]);
+assert.deepEqual(latestLinks, archiveRows.slice(0,10).map(row=>row[1]), 'Homepage latest articles must match the chronological archive');
 for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html','search/index.html']) {
   assert.ok(existsSync(join(base,route)), `Missing main route: ${route}`);
 }

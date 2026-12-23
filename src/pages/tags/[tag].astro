@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionPageHeader from '../../components/SectionPageHeader.astro';
 import {
   estimateReadingTime,
-  formatDateISO,
+  formatDateISO, formatPublicationClock, getPublicationDate,
   getPublishedPosts,
   getTagCounts,
   type BlogPost,
@@ -37,8 +37,8 @@ const { tag, posts } = Astro.props;
     {
       posts.map((post) => (
         <a href={`/posts/${post.id}/`} class="post-row">
-          <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>
-            {formatDateISO(post.data.pubDate)}
+          <time class="post-row-date" datetime={getPublicationDate(post).toISOString()}>
+            {formatDateISO(post.data.pubDate)}{formatPublicationClock(post) && <small class="post-row-clock">{formatPublicationClock(post)}</small>}
           </time>
           <div class="post-row-main">
             <h2 class="post-row-title">{post.data.title}</h2>

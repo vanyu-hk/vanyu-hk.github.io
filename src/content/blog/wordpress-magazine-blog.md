@@ -2,6 +2,7 @@
 title: "用 WordPress Playground 试做杂志式个人博客"
 description: "不买主机、不动现有网站，用浏览器进行一次独立的 WordPress 成品演练。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T14:20:07+08:00"
 tags: ["技术", "工具", "WordPress"]
 category: "technology"
 draft: false

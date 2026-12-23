@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { SITE } from '../site.config';
-import { getPublishedPosts } from '../utils/posts';
+import { getPublishedPosts, getPublicationDate } from '../utils/posts';
 
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();
@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
-      pubDate: post.data.pubDate,
+      pubDate: getPublicationDate(post),
       link: `/posts/${post.id}/`,
     })),
     customData: `<language>${SITE.locale}</language>`,

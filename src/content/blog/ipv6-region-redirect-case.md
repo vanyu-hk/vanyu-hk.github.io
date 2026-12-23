@@ -2,6 +2,7 @@
 title: "IPv6 出口与网站地区跳转：一次排查复盘"
 description: "以 HTTP 首次响应、实际出站 IP 和地区数据库区分可能原因。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T11:54:12+08:00"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false

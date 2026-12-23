@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   estimateReadingTime,
   formatDateCN,
+  getPublicationDate,
+  formatPublicationClock,
   formatDateISO,
   getColumn,
   getPublishedPosts,
@@ -53,8 +55,8 @@ const showUpdated =
 
         <div class="post-meta">
           <a class="article-category" href={`/columns/${column.slug}/`} data-column={column.slug}>{column.title}</a>
-          <time datetime={post.data.pubDate.toISOString()}>
-            {formatDateCN(post.data.pubDate)}
+          <time datetime={getPublicationDate(post).toISOString()}>
+            {formatDateCN(post.data.pubDate)} {formatPublicationClock(post)}
           </time>
           {
             showUpdated && post.data.updatedDate && (

@@ -2,6 +2,7 @@
 title: "IPv6 入站与 IPv4 出站"
 description: "分别核对地址、路由与应用出口；记录双栈测试和故障定位方法。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T11:54:12+08:00"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false

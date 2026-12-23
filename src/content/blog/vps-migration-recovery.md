@@ -2,6 +2,7 @@
 title: "VPS 迁移与恢复清单"
 description: "迁移之前备份、在新机安全恢复，以及 DNS、服务和证书逐项验收。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T11:54:12+08:00"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 draft: false

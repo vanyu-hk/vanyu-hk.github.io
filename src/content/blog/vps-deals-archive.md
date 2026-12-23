@@ -2,6 +2,7 @@
 title: "优化线路 VPS 价格与优惠历史档案（持续更新）"
 description: "按美国、日本、台湾及运营商线路归档 VPS 报价、优惠码、续费与补货记录，区分官方信息、实测和未证实线索。"
 pubDate: "2026-12-23"
+publishedAt: "2026-12-23T11:54:18+08:00"
 updatedDate: "2026-12-23"
 tags: ["VPS", "价格追踪", "优惠码", "9929", "4837", "CMIN2"]
 category: "network"

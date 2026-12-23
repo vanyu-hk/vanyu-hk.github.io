@@ -2,6 +2,7 @@
 title: "第一次用 OpenWrt：先搭单设备测试网"
 description: "保持原主路由和家庭 Wi-Fi 不动，用一台备用设备验证 WAN、LAN、DHCP 和回退。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T14:20:07+08:00"
 tags: ["网络", "OpenWrt", "技术笔记"]
 category: "network"
 draft: false

@@ -1,9 +1,10 @@
 ---
-import { getTagCounts, getColumn, formatDateISO, type BlogPost } from '../utils/posts';
+import { getTagCounts, getColumn, formatDateISO, getPublicationDate, type BlogPost } from '../utils/posts';
 interface Props { posts: BlogPost[]; }
 const {posts} = Astro.props;
 const selected = [...posts.filter(p => p.data.featured), ...posts.filter(p => !p.data.featured && getColumn(p).slug === 'network')].slice(0,3);
-const updates = [...posts].sort((a,b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf()).slice(0,3);
+const lastChange = (p: BlogPost) => new Date(Math.max(getPublicationDate(p).valueOf(), p.data.updatedDate?.valueOf() ?? 0));
+const updates = [...posts].sort((a,b) => lastChange(b).valueOf() - lastChange(a).valueOf()).slice(0,3);
 const tags = getTagCounts(posts).slice(0,8);
 ---
 <section class="portal-panel">
@@ -15,7 +16,7 @@ const tags = getTagCounts(posts).slice(0,8);
 <section class="portal-panel">
   <h2 class="rail-heading"><span>最近更新</span><span class="rail-index">02</span></h2>
   <ul class="rail-updates">
-    {updates.map(p => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><time datetime={(p.data.updatedDate ?? p.data.pubDate).toISOString()}>{formatDateISO(p.data.updatedDate ?? p.data.pubDate)}</time></li>)}
+    {updates.map(p => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><time datetime={lastChange(p).toISOString()}>{formatDateISO(lastChange(p))}</time></li>)}
   </ul>
 </section>
 <section class="portal-panel">

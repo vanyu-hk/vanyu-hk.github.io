@@ -2,25 +2,43 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type BlogPost = CollectionEntry<'blog'>;
 
-export async function getPublishedPosts(): Promise<BlogPost[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
-  );
-}
+const dateParts = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+const clockFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
 
 export function formatDateISO(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  const parts = dateParts.formatToParts(date);
+  const get = (type: string) => parts.find(part => part.type === type)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
 export function formatDateCN(date: Date): string {
-  const y = date.getFullYear();
-  const m = date.getMonth() + 1;
-  const d = date.getDate();
-  return `${y} 年 ${m} 月 ${d} 日`;
+  const [y, m, d] = formatDateISO(date).split('-');
+  return `${y} 年 ${Number(m)} 月 ${Number(d)} 日`;
+}
+
+export function getPublicationDate(post: BlogPost): Date {
+  // Legacy date-only entries use the start of their Beijing calendar day for sorting only.
+  return post.data.publishedAt ?? new Date(`${formatDateISO(post.data.pubDate)}T00:00:00+08:00`);
+}
+
+export function formatPublicationClock(post: BlogPost): string {
+  return post.data.publishedAt ? clockFormatter.format(post.data.publishedAt) : '';
+}
+
+export function formatPublicationDate(post: BlogPost): string {
+  const clock = formatPublicationClock(post);
+  return `${formatDateISO(post.data.pubDate)}${clock ? ' ' + clock : ''}`;
+}
+
+export async function getPublishedPosts(): Promise<BlogPost[]> {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.sort(
+    (a, b) => getPublicationDate(b).valueOf() - getPublicationDate(a).valueOf() || a.id.localeCompare(b.id),
+  );
 }
 
 export function estimateReadingTime(body: string | undefined): string {

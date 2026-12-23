@@ -2,6 +2,7 @@
 title: "你好，欢迎来到我的个人博客"
 description: "这是博客的第一篇示例文章，带你快速了解如何新增 Markdown 文章、修改站点配置，并通过 Git push 自动更新线上页面。"
 pubDate: 2026-12-22
+publishedAt: "2026-12-22T10:45:34+08:00"
 tags: ["博客指南", "随笔", "GitHub Pages"]
 category: "notes"
 cover: "/images/writing-notes.jpg"

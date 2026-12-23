@@ -2,6 +2,7 @@
 title: "Hy2 与 VLESS：协议区别、替代方案与对照测试"
 description: "从传输、验证、入口出口和实际性能理解常见代理协议。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T11:54:12+08:00"
 tags: ["VPS", "网络", "技术笔记"]
 category: "network"
 featured: true

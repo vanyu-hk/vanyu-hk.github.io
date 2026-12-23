@@ -1821,3 +1821,9 @@ a.rail-index:hover { color: var(--accent); }
 .welcome-tools { color: var(--accent); font-weight: 600; }
 .welcome-tools:hover { text-decoration: underline; }
 .tool-links { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 4px; }
+
+/* Chronological archive: keep precise clock readable within the date column. */
+.post-row-clock { display: block; margin-top: 3px; font: inherit; color: var(--text-muted); }
+.archive-row-category { margin-bottom: 5px; }
+#archive-column-link[hidden] { display: none; }
+@media (max-width: 860px) { .post-row-clock { display: inline; margin-left: .5em; } }

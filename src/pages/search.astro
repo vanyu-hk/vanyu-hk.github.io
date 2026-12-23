@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionPageHeader from '../components/SectionPageHeader.astro';
-import {getPublishedPosts,getColumn,formatDateISO} from '../utils/posts';
+import {getPublishedPosts,getColumn,formatPublicationDate,getPublicationDate} from '../utils/posts';
 const posts = await getPublishedPosts();
 // Search only public, already-published Markdown entries. No draft data is serialized.
 ---
@@ -17,7 +17,7 @@ const posts = await getPublishedPosts();
   <div id="search-results" class="portal-feed">
     {posts.map(p => <article class="feed-card search-result" data-search={[p.data.title,p.data.description,p.data.tags.join(' '),getColumn(p).title,p.body || ''].join(' ')}>
       <div class="feed-copy">
-        <div class="feed-meta"><a class="feed-category" href={`/columns/${getColumn(p).slug}/`}>{getColumn(p).title}</a><time datetime={p.data.pubDate.toISOString()}>{formatDateISO(p.data.pubDate)}</time></div>
+        <div class="feed-meta"><a class="feed-category" href={`/columns/${getColumn(p).slug}/`}>{getColumn(p).title}</a><time datetime={getPublicationDate(p).toISOString()}>{formatPublicationDate(p)}</time></div>
         <h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.description}</p>
       </div>
     </article>)}

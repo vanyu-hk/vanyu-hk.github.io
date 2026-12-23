@@ -2,6 +2,7 @@
 title: "AI 早报｜Kimi K3.2 Flash 上线"
 description: "Kimi K3.2 Flash 逐步开放，OpenCode 扩展持续模式，Orca 支持 Claude Code 自动更新，FastMCP 修复安全问题。"
 pubDate: "2026-12-23"
+publishedAt: "2026-12-23T08:09:52+08:00"
 tags: ["AI", "AI 早报", "Kimi", "Orca"]
 category: "ai"
 draft: false

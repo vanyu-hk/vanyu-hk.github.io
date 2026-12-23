@@ -2,6 +2,7 @@
 title: "Orca 多 Agent 编程入门：总指挥如何调度 Codex、Claude Code"
 description: "从零理解本地 Agent、CLI、模型服务、Git worktree 和跨 Agent 调度，用三张原创流程图及一个实操演练串起完整工作流。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T18:49:13+08:00"
 tags: ["AI", "Orca", "Codex", "Claude Code", "Git", "技术笔记"]
 category: "technology"
 draft: false

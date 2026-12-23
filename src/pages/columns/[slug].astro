@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionPageHeader from '../../components/SectionPageHeader.astro';
-import { COLUMNS, getColumn, getPublishedPosts, formatDateISO, estimateReadingTime, type BlogPost, type Column } from '../../utils/posts';
+import { COLUMNS, getColumn, getPublishedPosts, formatDateISO, formatPublicationClock, getPublicationDate, estimateReadingTime, type BlogPost, type Column } from '../../utils/posts';
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
   return COLUMNS.map(column => ({
@@ -15,11 +15,11 @@ const {column, posts} = Astro.props;
 <BaseLayout title={column.title} description={column.description}>
   <SectionPageHeader eyebrow={column.en} title={column.title} description={column.description}
     backHref="/columns/" backLabel="所有专栏" column={column.slug} count={posts.length} />
-  <div class="section-header column-list-header"><h2 class="section-title">文章归档</h2><span class="column-count">按日期排序</span></div>
+  <div class="section-header column-list-header"><h2 class="section-title">文章归档</h2><span class="column-count">最新优先</span></div>
   <div class="post-list column-article-list">
     {posts.map(post => (
       <a class="post-row" href={`/posts/${post.id}/`}>
-        <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>{formatDateISO(post.data.pubDate)}</time>
+        <time class="post-row-date" datetime={getPublicationDate(post).toISOString()}>{formatDateISO(post.data.pubDate)}{formatPublicationClock(post) && <small class="post-row-clock">{formatPublicationClock(post)}</small>}</time>
         <div class="post-row-main column-post-main">
           <div>
             <h3 class="post-row-title">{post.data.title}</h3>

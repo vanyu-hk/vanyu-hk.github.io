@@ -2,6 +2,7 @@
 title: "AI 早报｜Claude 5.6 上线"
 description: "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6 并同步接入 Claude Code，FineRich 开源文档理解模型权重，MCP Python SDK 2.4.1 修复安全边界。"
 pubDate: "2026-12-22"
+publishedAt: "2026-12-22T11:54:12+08:00"
 tags: ["AI", "AI 早报"]
 category: "ai"
 draft: false

@@ -1,5 +1,5 @@
 ---
-import {getColumn, formatDateISO, estimateReadingTime, type BlogPost} from '../utils/posts';
+import {getColumn, formatDateISO, formatPublicationDate, getPublicationDate, estimateReadingTime, type BlogPost} from '../utils/posts';
 interface Props { post: BlogPost; pinned?: boolean; }
 const {post,pinned=false} = Astro.props;
 const {data} = post;
@@ -14,7 +14,7 @@ const recentUpdate = data.updatedDate && formatDateISO(data.updatedDate) !== for
     <div class="feed-meta">
       {pinned && <span class="pin-label">置顶</span>}
       <a class="feed-category" href={`/columns/${column.slug}/`}>{column.title}</a>
-      <time datetime={data.pubDate.toISOString()}>{formatDateISO(data.pubDate)}</time>
+      <time datetime={getPublicationDate(post).toISOString()}>{formatPublicationDate(post)}</time>
     </div>
     <h3><a href={`/posts/${post.id}/`}>{data.title}</a></h3>
     <p>{data.description}</p>

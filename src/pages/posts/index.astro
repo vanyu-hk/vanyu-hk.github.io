@@ -5,18 +5,20 @@ import {
   estimateReadingTime,
   formatDateISO,
   getPublishedPosts,
-  getColumnGroups,
+  getColumn,
+  formatPublicationClock,
+  getPublicationDate,
   getTagCounts,
 } from '../../utils/posts';
 
 const posts = await getPublishedPosts();
 const tags = getTagCounts(posts);
-const groups = getColumnGroups(posts);
+
 ---
 
 <BaseLayout title="文章" description="按时间归档的全部博客文章，支持关键词即时检索与标签筛选。">
   <SectionPageHeader eyebrow="THE ARCHIVE" title="全部文章"
-    description={`共收录 ${posts.length} 篇文章，按专栏分组。支持搜索或标签筛选，也可进入独立专栏。`} />
+    description={`共收录 ${posts.length} 篇文章，按发布时间从新到旧。可按左侧专栏、关键词或标签筛选。`} />
 
     <div class="archive-main" id="all">
   <section class="filter-controls" aria-label="文章筛选与搜索">
@@ -59,38 +61,40 @@ const groups = getColumnGroups(posts);
     </div>
   </section>
 
-  <div id="archive-post-list">
-    {groups.map(({column, posts: entries}) => (
-      <section class="archive-column" id={`column-${column.slug}`} data-archive-group={column.slug}>
-        <div class="section-header"><h2 class="section-title">{column.title}</h2><a class="section-link" href={`/columns/${column.slug}/`}>进入专栏 →</a></div>
-        <div class="post-list">
-          {entries.map((post) => (
-        <a
+  <section class="archive-column" id="archive-post-list" aria-labelledby="archive-list-title">
+    <div class="section-header">
+      <h2 class="section-title" id="archive-list-title">最新发布</h2>
+      <a class="section-link" id="archive-column-link" href="/columns/" hidden>进入专栏 →</a>
+    </div>
+    <div class="post-list">
+      {posts.map((post) => {
+        const column = getColumn(post);
+        return <a
           href={`/posts/${post.id}/`}
           class="post-row"
           data-title={post.data.title.toLowerCase()}
           data-desc={post.data.description.toLowerCase()}
           data-tags={post.data.tags.join(',')}
+          data-post-column={column.slug}
+          data-column-title={column.title}
         >
-          <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>
+          <time class="post-row-date" datetime={getPublicationDate(post).toISOString()}>
             {formatDateISO(post.data.pubDate)}
+            {formatPublicationClock(post) && <small class="post-row-clock">{formatPublicationClock(post)}</small>}
           </time>
           <div class="post-row-main">
+            <div class="archive-row-category"><span class="feed-category" data-column={column.slug}>{column.title}</span></div>
             <h3 class="post-row-title">{post.data.title}</h3>
             <p class="post-row-desc">{post.data.description}</p>
             <div class="tag-list">
-              {post.data.tags.map((tag) => (
-                <span class="tag"># {tag}</span>
-              ))}
+              {post.data.tags.map((tag) => <span class="tag"># {tag}</span>)}
             </div>
           </div>
           <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
-        </a>
-          ))}
-        </div>
-      </section>
-    ))}
-  </div>
+        </a>;
+      })}
+    </div>
+  </section>
 
   <div id="archive-empty" class="empty-state" hidden>
     <p style="margin: 0 0 14px;">当前筛选条件下没有匹配的文章。</p>
@@ -106,7 +110,9 @@ const groups = getColumnGroups(posts);
       const emptyEl = document.getElementById('archive-empty');
       const resetBtn = document.getElementById('archive-reset-btn');
       const archiveMain = document.getElementById('all');
-      const groups = Array.from(document.querySelectorAll('[data-archive-group]'));
+      const listEl = document.getElementById('archive-post-list');
+      const listTitle = document.getElementById('archive-list-title');
+      const columnPageLink = document.getElementById('archive-column-link');
       const columnLinks = Array.from(document.querySelectorAll('[data-filter-column]'));
       const sidebar = document.querySelector('[data-responsive-sidebar]');
       const mobile = window.matchMedia('(max-width: 860px)');
@@ -136,7 +142,7 @@ const groups = getColumnGroups(posts);
           const tagsStr = row.getAttribute('data-tags') || '';
           const tagList = tagsStr ? tagsStr.split(',') : [];
 
-          const matchesColumn = currentColumn === 'all' || row.closest('[data-archive-group]')?.getAttribute('data-archive-group') === currentColumn;
+          const matchesColumn = currentColumn === 'all' || row.getAttribute('data-post-column') === currentColumn;
           const matchesTag = currentTag === 'all' || tagList.includes(currentTag);
           const matchesQuery =
             !query ||
@@ -149,9 +155,7 @@ const groups = getColumnGroups(posts);
           if (show) visibleCount++;
         }
 
-        for (const group of groups) {
-          group.hidden = !Array.from(group.querySelectorAll('.post-row')).some((row) => row.style.display !== 'none');
-        }
+        if (listEl) listEl.hidden = visibleCount === 0;
 
         if (emptyEl) {
           emptyEl.hidden = visibleCount > 0;
@@ -164,6 +168,12 @@ const groups = getColumnGroups(posts);
           const active = link.getAttribute('data-filter-column') === currentColumn;
           link.classList.toggle('active', active);
           if (active) { link.setAttribute('aria-current', 'true'); const family = link.closest('.portal-family'); if (family) family.open = true; } else link.removeAttribute('aria-current');
+        }
+        const selectedRow = rows.find(row => row.getAttribute('data-post-column') === currentColumn);
+        if (listTitle) listTitle.textContent = selectedRow?.getAttribute('data-column-title') || '最新发布';
+        if (columnPageLink) {
+          columnPageLink.hidden = currentColumn === 'all';
+          columnPageLink.href = currentColumn === 'all' ? '/columns/' : `/columns/${currentColumn}/`;
         }
         if (updateURL) {
           history.replaceState(null, '', currentColumn === 'all' ? location.pathname : `#column-${currentColumn}`);
