@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-24 12:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-24 14:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -34,7 +34,7 @@ draft: false
 | [云悠 C.Lite Mini](https://yunyoo.cc/cart?fid=1&gid=36) | ¥17.99/月 | 1C/1G/10G起；500Mbps / 1TB双向 | 回程4837；去程未确认 | 12-23 10:28第三方记录短暂补货；14:08官网缺货；12-24 01:24第三方记录再次补货，02:09官网库存充足；历史码67有效性未知 |
 | [云悠 C.Lite Basic](https://yunyoo.cc/cart?fid=1&gid=36) | ¥32.99/月（起） | 2C/1G/20G起；500Mbps / 2TB双向 | [官方公告](https://yunyoo.cc/newsview?id=60) 确认4837回程；去程未确认 | 12-24 01:08 官网库存较少；历史码67若有效理论¥26.39/月循环，当前不可确认；续费待核 |
 | [云悠 C.Std.T Basic](https://yunyoo.cc/cart?fid=1&gid=13) | ¥19.99/月 | 2C/1G/30G起；100Mbps / 600GB双向 | 官方标9929与CMIN2回国优化；去程未证实 | 12-23 11:08 缺货；12-24 01:09仍缺货；01:24记录补货，02:09官网库存充足；06:09官网再度售罄；无已确认新码 |
-| [云悠 C.Std.T Plus](https://yunyoo.cc/cart?fid=1&gid=13) | ¥24.99/月 | 2C/2G/30G起；100Mbps / 700GB双向 | 官方标9929与CMIN2回国优化；去程未证实 | 12-23 12:44第三方记录短暂补货，14:08官网缺货；12-24 01:09仍缺货；01:24记录补货，02:09官网库存充足；12:09官网再度售罄；无已核实新优惠码 |
+| [云悠 C.Std.T Plus](https://yunyoo.cc/cart?fid=1&gid=13) | ¥24.99/月 | 2C/2G/30G起；100Mbps / 700GB双向 | 官方标9929与CMIN2回国优化；去程未证实 | 12-23 12:44第三方记录短暂补货，14:08官网缺货；12-24 01:09仍缺货；01:24记录补货，02:09官网库存充足；12:09官网再度售罄；13:39第三方记录闪回约5分钟售罄；14:09官网直查仍缺货；无已核实新优惠码 |
 | [HostDare CSSD1](https://bill.hostdare.com/store/premium-china-optimized-nvme-kvm) | US$60.99/年 | 1C/1G/25G；50Mbps / 500GB | CN2 GIA、9929、CMIN2，官网标单程 | 12-23 11:43 零库存；不套用普通国际产品优惠 |
 | [NoSLA 26冬-小杯](https://ccp.nosla.cloud/order/main/packages/lax-winter26/?group_id=64) | ¥179/年（约 ¥14.92/月） | 1C/768MB/7G；150Mbps共享 / 300GB双向 | 官网：联通常规去回9929，移动常规去回CMIN2；高入向流量可能切换去程 | 冬季活动价，非新圣诞码；12-23 官网列套餐，库存数量待确认 |
 | [CstoneCloud CUII-9929-A](https://www.cstonecloud.com/store/cuii9929) | ¥35/月（常规价） | 1C/1G/20G；100Mbps / 1TB | 官网标五网回程9929；去程未单独证明 | 12-23 官网挂牌；库存、节日码和续费待确认 |
@@ -114,6 +114,8 @@ draft: false
 | 12-24 06:09 | 云悠 C.Std.T Basic | [官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认 ¥19.99/月 Basic 再度售罄；[第三方记录](https://vpsding.com/restock/) 此批持续约4.1小时；Plus 仍显示充足（¥24.99/月），为原批次，不计为新补货 |
 
 | 12-24 12:09 | 云悠 C.Std.T Plus | [官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认 ¥24.99/月 Plus 再度售罄；[第三方时间线](https://vpsding.com/restock/) 显示01:24这一批约10.5小时售罄。Basic 仍缺货；没有新可购批次 |
+
+| 12-24 13:39、14:09 | 云悠 C.Std.T Plus | [第三方时间线](https://vpsding.com/restock/) 记录短暂补货约5分钟后售罄；搜索快照显示库存较少但各语言页面状态不一致，14:09直接请求[官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认仍缺货。未确认当时可购，不发补货提醒 |
 
 ## 建站型 VPS（独立统计）
 
