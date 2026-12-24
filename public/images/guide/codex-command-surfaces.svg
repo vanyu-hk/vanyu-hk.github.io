@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="580" viewBox="0 0 740 580" role="img" aria-labelledby="title desc">
+  <title id="title">命令入口先分清</title>
+  <desc id="desc">ChatGPT 输入框、桌面 Codex、Codex CLI 交互界面和系统终端分别使用各自对应的命令。</desc>
+  <rect x="1" y="1" width="738" height="578" rx="24" fill="#FCF8F0" stroke="#DFD6C9" stroke-width="2"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" fill="#312A22">
+    <text x="32" y="49" font-size="30" font-weight="700">命令入口先分清</text>
+    <text x="32" y="81" font-size="20" fill="#6A6156">同样的任务描述，不同的客户端触发机制</text>
+    <g transform="translate(32,108)">
+      <rect width="326" height="180" rx="16" fill="#E6F0FB" stroke="#7290B0" stroke-width="1.6"/>
+      <circle cx="31" cy="34" r="18" fill="#24496F"/>
+      <text x="31" y="41" text-anchor="middle" fill="white" font-size="18" font-weight="700">1</text>
+      <text x="57" y="42" font-size="22" fill="#24496F" font-weight="700">ChatGPT 输入框</text>
+      <text x="21" y="82" font-size="19">查资料、研究、学习</text>
+      <rect x="20" y="98" width="286" height="57" rx="8" fill="#FFFEFC" stroke="#AEC5DC"/>
+      <text x="36" y="132" font-family="monospace" font-size="20" fill="#24496F">@study  /Deepresearch</text>
+    </g>
+    <g transform="translate(382,108)">
+      <rect width="326" height="180" rx="16" fill="#E9F1E9" stroke="#87A58B" stroke-width="1.6"/>
+      <circle cx="31" cy="34" r="18" fill="#26573E"/>
+      <text x="31" y="41" text-anchor="middle" fill="white" font-size="18" font-weight="700">2</text>
+      <text x="57" y="42" font-size="22" fill="#26573E" font-weight="700">桌面 Codex</text>
+      <text x="21" y="82" font-size="19">选择计划、审查、会话</text>
+      <rect x="20" y="98" width="286" height="57" rx="8" fill="#FFFEFC" stroke="#AEC6AF"/>
+      <text x="36" y="132" font-family="monospace" font-size="20" fill="#26573E">/plan  /review</text>
+    </g>
+    <g transform="translate(32,310)">
+      <rect width="326" height="180" rx="16" fill="#FAEDDA" stroke="#D0A971" stroke-width="1.6"/>
+      <circle cx="31" cy="34" r="18" fill="#7B501C"/>
+      <text x="31" y="41" text-anchor="middle" fill="white" font-size="18" font-weight="700">3</text>
+      <text x="57" y="42" font-size="22" fill="#7B501C" font-weight="700">Codex CLI 交互框</text>
+      <text x="21" y="82" font-size="19">检查代码、管理技能</text>
+      <rect x="20" y="98" width="286" height="57" rx="8" fill="#FFFEFC" stroke="#DAC29D"/>
+      <text x="36" y="132" font-family="monospace" font-size="20" fill="#7B501C">/diff  /skills</text>
+    </g>
+    <g transform="translate(382,310)">
+      <rect width="326" height="180" rx="16" fill="#EDE7F5" stroke="#9B8DB3" stroke-width="1.6"/>
+      <circle cx="31" cy="34" r="18" fill="#5C497A"/>
+      <text x="31" y="41" text-anchor="middle" fill="white" font-size="18" font-weight="700">4</text>
+      <text x="57" y="42" font-size="22" fill="#5C497A" font-weight="700">系统终端（Shell）</text>
+      <text x="21" y="82" font-size="19">启动、恢复、自动化</text>
+      <rect x="20" y="98" width="286" height="57" rx="8" fill="#FFFEFC" stroke="#CABFD8"/>
+      <text x="36" y="132" font-family="monospace" font-size="20" fill="#5C497A">codex --help</text>
+    </g>
+    <text x="370" y="537" font-size="20" text-anchor="middle" font-weight="600" fill="#6C5741">SKILL.md 是操作说明，不会自动触发客户端斜杠命令</text>
+  </g>
+</svg>
