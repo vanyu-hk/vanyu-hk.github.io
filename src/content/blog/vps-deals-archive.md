@@ -9,13 +9,13 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-25 01:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-25 06:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
 ## 概览
 
-当前归档 18 个独立套餐，其中美国 15、日本 2、台湾 1。另列 4 条尚未核实适用性的折扣线索。18 个套餐中，2 个具有单独的官方活动或特价名称（NoSLA 冬特惠、DediOne Special），其余 16 个为常规报价或观察对象；**尚未发现已确认适用于目标低价优化套餐的 2026 圣诞新优惠码**。这里的统计只覆盖本档案，不是全网库存总量。
+当前归档 18 个独立套餐，其中美国 15、日本 2、台湾 1。另列 4 条尚未核实适用性的折扣线索与 1 项官方发售预告（价格待公布）。18 个套餐中，2 个具有单独的官方活动或特价名称（NoSLA 冬特惠、DediOne Special），其余 16 个为常规报价或观察对象；**尚未发现已确认适用于目标低价优化套餐的 2026 圣诞新优惠码**。这里的统计只覆盖本档案，不是全网库存总量。
 
 选择时要看真正支付的金额、带宽、流量计费方式、去程与回程，而非只看广告上的“月均价”或“三网优化”。
 
@@ -39,7 +39,6 @@ draft: false
 | [NoSLA 26冬-小杯](https://ccp.nosla.cloud/order/main/packages/lax-winter26/?group_id=64) | ¥179/年（约 ¥14.92/月） | 1C/768MB/7G；150Mbps共享 / 300GB双向 | 官网：联通常规去回9929，移动常规去回CMIN2；高入向流量可能切换去程 | 冬季活动价，非新圣诞码；12-23 官网列套餐，库存数量待确认 |
 | [CstoneCloud CUII-9929-A](https://www.cstonecloud.com/store/cuii9929) | ¥35/月（常规价） | 1C/1G/20G；100Mbps / 1TB | 官网标五网回程9929；去程未单独证明 | 12-23 官网挂牌；库存、节日码和续费待确认 |
 | [PanStar LAXPre.DC2 Nano](https://panstar.ai/servers?regionId=6&nodeId=26&productId=36&planId=678&cycle=1) | US$6.99/月（挂牌价） | 1C/1G/10G；500Mbps / 512GiB（约550GB）双向；1 IPv4 | 官网标注电信双程 CN2 GIA、联通双程 9929、移动双程 CMIN2；实际晚高峰未验证 | 12-23 17:10 官网显示有货；循环9折码见下，未实际结算 |
-
 | [光锥云 美国CUVIP 2H1G](https://www.lightcone.hk/cart?fid=3&gid=26) | ¥20/月（挂牌价） | 2C/1G/30G；300Mbps峰值 / 1TB；1 IPv4 | 官网标称三网4837回程，去程未保证 | 12-23 18:00轮次官网文本显示3台；`us85%` 循环85折，理论 ¥17/月，结算未验证 |
 | [光锥云 美国CUVIP 4H4G](https://www.lightcone.hk/cart?fid=3&gid=26) | ¥30/月（挂牌价） | 4C/4G/50G；300Mbps峰值 / 1TB；1 IPv4 | 官网标称三网4837回程，去程未保证 | 12-23 18:00轮次官网文本显示25台；`us85%` 循环85折，理论 ¥25.50/月，结算未验证 |
 | [AndNode 美国云-标准型](https://cloud.andnode.com/cart?fid=1&gid=2) | ¥18/月起 | 2C/2G/30G起；30Mbps起 / 不限 | 官方列美国9929节点；[12-17 同系列回程测评](https://mjjit.com/review/1135198/) 联通部分9929/4837、移动CMIN2；去程未证实 | 12-24 04:09 官网1台，16:10官网0台；[同系列晚高峰测评](https://www.nodeseek.com/post-1098309-1) 联通单线程约0.6–5.1Mbps，虽低价但不建议作为稳定4K主力；优惠码及续费待核 |
@@ -63,10 +62,13 @@ draft: false
 | HostDare 日本 JSSD/NKVM | `WWP2OEG8IM`，9折 | 官网称循环优惠；年付及多年套餐，实际订单及续费条款以结算页为准 | [官网优惠说明](https://hostdare.com/promo.html)，12-23可见；不是新圣诞活动 |
 | 云悠 C.Lite | `67`，月付8折，若 Mini / Basic 适用则分别 ¥14.39 / ¥26.39/月（理论计算） | 官方当时声明循环折扣、限用一次及限量；当前剩余名额及适用性未知；12-24 02:09 Mini 已补货 | [官方新品公告](https://yunyoo.cc/newsview?id=60)，历史码，不计为当前确认优惠 |
 | PanStar LAX Premium DC2 | `uspdc21215` 循环9折；Nano 挂牌 US$6.99/月，理论约 US$6.29/月 | 领取后3天内有效、账期不限；领取与实际结算、续费金额待确认 | [官方活动页](https://panstar.ai/activities)，12-23 17:10 公开列出且链接指向 DC2；未见旧 `USPre75DC2` 或 `USPre80DC2`，不承诺旧码有效；未标为圣诞专属 |
-
 | 光锥云 美国CUVIP | `us85%` 循环85折；2H1G ¥20→理论¥17/月，4H4G ¥30→理论¥25.50/月 | 官网列明循环折扣；结算、是否叠加及截止待核，300Mbps 是峰值，共享情况与实测未确认 | [官方产品页](https://www.lightcone.hk/cart?fid=3&gid=26)，12-23 18:00轮次可见；常规优惠非圣诞专属 |
 | RFCHost 双旦 | `RFC_HAPPY_80` 8折 | 官方活动至 2027-01-03 23:59（北京时间），具体SKU、库存、循环折扣待核；日本 JP2 Micro-Lite 原价 $9.99/月，理论 $7.99/月，超出低价参考，无已核实合格目标 | [官方频道公告](https://t.me/s/real_rfchost)；[日本 Lite 官方报价](https://my.rfchost.com/index.php?rp=/store/jp-2-china-optimization-network-lite)，不把随机奖励计入实付 |
 | KFCHost 双旦 | `CC_KFC_HAPPY_80` 8折 | 官方活动至 2027-01-03 23:59（北京时间）；日本回国优化「启明」公开旧基线 $7.19/月，理论 $5.75/月，512MB/100Mbps/500GB；当前库存、适用及续费未确认；广告 $3.91/月与国际版公开基线折后金额一致，不能视作回国优化实付 | [官方频道公告](https://t.me/s/real_rfchost)；[官方公开报价](https://kfchost.com/center/routeflex)，不把随机奖励计入实付 |
+
+### 已公布发售时间、尚未公布价格
+
+- **VIP Cloud 圣诞及一周年特别款**：商家[官方频道](https://t.me/s/vipcloudtg)公布 12 月 25 日北京时间 18:00–20:00 开售。美国圣诞版 2C/2G、60Mbps、400GB/月（仅月付）；一周年版 4C/4G、80Mbps、800GB/月（仅年付）。商家标称 CN2 GIA、联通 9929、移动 CMIN2 三网精品；去回程细节与晚高峰实测未公布。双向计费，流量耗尽暂停，每人限购一台，不退款。06:09 直查[官方活动入口](https://www.vipserver.cloud/cart/goodsList.htm?fpg_id=41&spg_id=42)返回 403，实际首付、续费、硬盘、库存及新客折扣均未知；不计入已确认报价或建站套餐统计。待开售后复核，不建议仅依据预告预付。
 
 ### 待核实的优惠线索（不可当作可用码）
 
@@ -75,7 +77,6 @@ draft: false
 | CstoneCloud 2026 圣诞 | `Christmas-mon` 月付8折、`Christmas-year` 年付6折，传截至 2027-01-31；若 CUII-9929-A 月付适用则 ¥28 | [第三方报道](https://www.vps234.com/cstonecloud-vps-shengdanjie-youhui/)；[官网公告](https://www.cstonecloud.com/announcements)未见活动规则，未确认该SKU库存、续费和码适用；不能由月价推出年付实际价 |
 | ZoroCloud | `ZORO` 月付9折；`ZOROYear` 年付7.5折 | [优惠目录](https://vpsding.com/coupons/)；未确认对 JP-TRI-Mini 和年付账期有效；非已证实2026圣诞码 |
 | HostDare 洛杉矶 CN2/9929/CMIN2 | `XW4JNQQJ8L` 年付8折（第三方记录） | [优惠目录](https://vpsding.com/coupons/)；当前 CSSD1 缺货、未确认官方现行适用性 |
-
 | 光锥云美国精品-A | `us90`，A型原价 ¥28.28/月，传折后 ¥25.45/月；B型原价 ¥40.40/月，传折后 ¥36.36/月 | [第三方商品页](https://stock.pickmyvps.com/store/lightcone/%E7%BE%8E%E5%9B%BD9929-cmin2-2%E6%A0%B8-2gb-1g%E5%B8%A6%E5%AE%BD-a%E5%9E%8B-53q16s8uue)；当前精确常规SKU官网库存/优惠码未核实，不与已售罄的双12半年付 A 型混淆 |
 
 ## 历史变更日志（北京时间）
@@ -96,7 +97,6 @@ draft: false
 | 12-23 12:44 | 云悠 C.Std.T Plus | 第三方时间线记录补货约10分钟售罄；14:08官网缺货，未确认当时可购，不触发在售提醒 |
 | 12-23 16:03 | 云悠 LA 4837 Mini | [第三方补货时间线](https://vpsding.com/restock/) 记录短暂补货约1分钟后卖完；17:10 官网仍缺货，未确认该批当时可购 |
 | 12-23 17:10 | PanStar LAXPre.DC2 Nano | 官方购买页显示 Available，US$6.99/月；官方公开活动页 `uspdc21215` 循环9折，理论约 US$6.29/月。无需年付；领取、实际结算与续费价格待核实 |
-
 | 12-23 17:17 | 云悠 LA 4837 Basic | [第三方补货记录](https://vpsding.com/restock/) 显示约5分钟售罄；18:00轮次官网缺货，不视为已验证在售 |
 | 12-23 18:00轮次 | 光锥云 美国CUVIP 2H1G / 4H4G | 官网文本分别显示3台和25台，月付挂牌 ¥20/¥30；官网循环码 `us85%`，理论月付 ¥17/¥25.50。三网4837回程，去程及晚高峰未验证 |
 | 12-23 18:00轮次 | RFCHost / KFCHost 双旦 | 官方频道确认8折及截止日期，两项活动存在，但未确认符合筛选目标的低价在售优化套餐；不作为可直接下单的推荐 |
@@ -105,26 +105,23 @@ draft: false
 | 12-23 20:32、21:06 | ZoroCloud JP-TRI-Mini | [第三方追踪](https://vpsrestock.com/zorocloud/) 记录20:32补货，21:06轮次[官网](https://my.zorocloud.com/store/jp-tri) 显示1可用，¥29.90/月原价不变；未确认新客码或循环折扣适用，Mini仅退账户余额 |
 | 12-23 22:00轮次 | ZoroCloud JP-TRI-Mini | [第三方追踪](https://vpsrestock.com/zorocloud/) 记录20:32补货后约59分钟售罄；本轮[官网](https://my.zorocloud.com/store/jp-tri) 确认0可用，价格未变 |
 | 12-23 21:18、21:55 | 云悠 LA 4837 Mini / Basic | [第三方时间线](https://vpsding.com/restock/) 显示 Mini 两次分别约10、5分钟售罄，Basic 各约5分钟售罄；23:00轮次[官网](https://yunyoo.cc/cart?fid=5&gid=24) 仍缺货，未确认当时可购 |
-
 | 12-23 23:29 | 云悠 C.Lite Mini | [第三方补货时间线](https://vpsding.com/restock/) 记录再次补货约5分钟售罄；12-24 00:09轮次[官网](https://yunyoo.cc/cart?fid=1&gid=36)显示缺货，未确认该批当时可购 |
 | 12-23 23:51、12-24 00:09 | 云悠 LA 4837 Mini / Basic | [第三方补货时间线](https://vpsding.com/restock/) 记录23:51补货；00:09直接请求[官网](https://yunyoo.cc/cart?fid=5&gid=24)显示两款库存充足，月付 ¥24.99/¥33.99，回程优化、去程未保证；没有核实新优惠码 |
 | 12-24 00:16、01:08 | 云悠 C.Lite Basic | [第三方补货时间线](https://vpsding.com/restock/) 记录00:16补货；01:08 [官网](https://yunyoo.cc/cart?fid=1&gid=36)显示库存较少；¥32.99/月起、2C/1G/20G起、500Mbps/2TB双向；4837回程优化，去程未验证，历史码67当前有效性未知 |
 | 12-24 01:24、02:09 | 云悠 C.Std.T Basic/Plus 与 C.Lite Mini | [第三方时间线](https://vpsding.com/restock/) 01:24补货；02:09 [C.Std.T 官网](https://yunyoo.cc/cart?fid=1&gid=13)及[C.Lite 官网](https://yunyoo.cc/cart?fid=1&gid=36)确认三款库存充足，挂牌分别 ¥19.99/¥24.99/¥17.99月付起；C.Std.T 标称9929/CMIN2回程，C.Lite标称4837回程，去程及晚高峰未核实。67仅为历史C.Lite码，有效性未知 |
 | 12-24 04:00、04:09 | AndNode 美国云-标准型 | [第三方记录](https://vpsding.com/restock/) 04:00补货；04:09[官网](https://cloud.andnode.com/cart?fid=1&gid=2) 显示1台，¥18月付起，30Mbps起、不限流量；[12-17回程测评](https://mjjit.com/review/1135198/) 与[晚高峰同系列对比](https://www.nodeseek.com/post-1098309-1) 表现有差异，不当作稳定高速方案，旧优惠码未确认适用 |
 | 12-24 06:09 | 云悠 C.Std.T Basic | [官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认 ¥19.99/月 Basic 再度售罄；[第三方记录](https://vpsding.com/restock/) 此批持续约4.1小时；Plus 仍显示充足（¥24.99/月），为原批次，不计为新补货 |
-
 | 12-24 12:09 | 云悠 C.Std.T Plus | [官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认 ¥24.99/月 Plus 再度售罄；[第三方时间线](https://vpsding.com/restock/) 显示01:24这一批约10.5小时售罄。Basic 仍缺货；没有新可购批次 |
-
 | 12-24 13:39、14:09 | 云悠 C.Std.T Plus | [第三方时间线](https://vpsding.com/restock/) 记录短暂补货约5分钟后售罄；搜索快照显示库存较少但各语言页面状态不一致，14:09直接请求[官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认仍缺货。未确认当时可购，不发补货提醒 |
 | 12-24 14:57、15:40、16:10 | 云悠 C.Std.T Basic/Plus | [第三方时间线](https://vpsding.com/restock/) 14:57两款再次补货，Basic约20分钟售罄后15:40再补；16:08官网公开页面显示两款有货，16:10直接请求[官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认 Basic 较少、Plus 充足；¥19.99/¥24.99月付起，去程及晚高峰未实测，新码/续费未确认 |
 | 12-24 16:10 | AndNode 美国云-标准型 | [第三方时间线](https://vpsding.com/restock/) 记录04:00补货后约11.5小时售罄；16:10直接请求[官网](https://cloud.andnode.com/cart?fid=1&gid=2) 确认库存0，¥18月付起价格不变 |
 | 12-24 17:18、17:51、18:09 | 云悠 C.Std.T Basic | [第三方时间线](https://vpsding.com/restock/) 15:40批次约1.4小时售罄，17:18补货约5分钟又卖完，17:51再次补货；18:09直接请求[官网](https://yunyoo.cc/cart?fid=1&gid=13) 确认库存充足，仍为 ¥19.99/月起。Plus 仍充足，为14:57原批次；未核实新折扣码及续费，不视为新优惠 |
-
 | 12-24 21:09 | 云悠 C.Std.T Basic/Plus | 17:51 Basic 批次据[第三方时间线](https://vpsding.com/restock/)约2.1小时售罄；直接请求[官网](https://yunyoo.cc/cart?fid=1&gid=13)确认两款均售罄，挂牌仍为¥19.99/¥24.99月付起。 |
 | 12-24 19:55、21:09 | 闪盾 US 9929 NTT ISP（待核实普通补货线索） | [第三方时间线](https://vpsding.com/restock/)记录补货；[第三方库存页](https://stock.pickmyvps.com/browse?country=US&m=shandun)曾列US$4/月（原价$4.99），[社区实测](https://mjjit.com/review/1102708/)显示联通10099/9929、移动CMIN2回程，但[官网](https://www.shandun.net/store/cloud-servers.html)直查403，精确配置、库存、折扣条件及续费未确认，不计为有效优惠或已证实套餐。 |
 | 12-24 23:09 | 云悠 C.Std.T Basic/Plus | 直接请求[官网](https://yunyoo.cc/cart?fid=1&gid=13)确认两款售罄后再次可购：Basic 库存较少、Plus 充足，挂牌仍为 ¥19.99/¥24.99 月付起；具体数量、去程、晚高峰表现及新优惠码、续费未确认。 |
 | 12-25 00:09 | 云悠 C.Std.T Basic、C.Lite Mini | 直接请求[C.Std.T 官网](https://yunyoo.cc/cart?fid=1&gid=13)与[C.Lite 官网](https://yunyoo.cc/cart?fid=1&gid=36)，确认 ¥19.99/月起 Basic 与 ¥17.99/月起 Mini 均售罄；Plus 仍有少量库存，属上轮批次。 |
 | 12-25 00:33、01:09 | 云悠 C.Std.T Basic、C.Lite Mini | [第三方时间线](https://vpsding.com/restock/)00:33记录补货；01:09直接请求[C.Std.T 官网](https://yunyoo.cc/cart?fid=1&gid=13)与[C.Lite 官网](https://yunyoo.cc/cart?fid=1&gid=36)，确认两款均库存较少，原价 ¥19.99/¥17.99 月付起；新码及续费未核实。 |
+| 12-25 06:09 | VIP Cloud 圣诞及一周年版 | [官方预告](https://t.me/s/vipcloudtg)今日18:00–20:00开售，两款配置已公布，价格与续费未公布；官方商品入口直查403，尚非可购报价。 |
 
 ## 建站型 VPS（独立统计）
 
@@ -138,7 +135,6 @@ draft: false
 | [DediOne 20250927-KC-Special-40.99](https://dedione.com/store/special-vps-plans) | 美国密苏里，未见优化承诺 | 2C/4G/80G NVMe；1Gbps / 8TB；1 IPv4 | US$40.99/年 | 官网挂牌，库存及续费未确认；既有特价 |
 | [DediRock Promo Performance VPS NY Power](https://www.billing.dedirock.com/index.php/store/promo-performance) | 纽约州，普通国际 | 2C/4G DDR5/60G NVMe；1Gbps / 6TB；1 IPv4 | US$44.88/年起 | 官网挂牌，库存及续费未确认；黑五历史低价不可视作现行折扣 |
 | [RackNerd 4 GB KVM VPS](https://www.racknerd.com/specials/) | 多机房选择，普通国际 | 3C/4G/60G SSD；1Gbps / 7TB；1 IPv4 | US$59.99/年 | 现行官网特价；各机房库存及续费需核实，黑五旧价不能当作现价 |
-
 | [Servitro Virtual-1](https://my.servitro.com/store/virtual-servers) | 德国法兰克福，普通国际 | 1C/4G/25G SSD；10Gbps / 1TB；1 IPv4；商家承诺工单免费提升至2C/4G/50G | US$20/年（原价US$44/年，需码） | 官网列码 S8KQX51KF6，未标零库存；12-21商家公开确认码、工单翻倍及续费；需工单升级，未下单；7日按未使用期退款（符合条款），99.5% SLA，无备份，售后评价有分歧；商家12-21确认循环US$20/年，实际结算未验证 |
 | [CloudCone XMAS26-SSD-VPS-3](https://hello.cloudcone.com/christmas-2026-ssd-vps-sale/) | 美国，两地可选；第三方观察圣路易斯/洛杉矶，官方部署区库存待核 | 7C/4G/60G Pure SSD RAID-10；1Gbps / 10TB；1 IPv4 | US$49.49/年起（LA第三方报$50.49，待核） | 圣诞专场官方挂牌，无需码；限2台/账号，活动机不可升级或换档；部署区实际库存与价格待核，7日退款宣传针对SC2，不保证本款；官网标循环同价，保持原套餐；结算未确认 |
 | [CloudCone XMAS26-STOR-VPS-3](https://hello.cloudcone.com/christmas-2026-storage-vps-sale/) | 美国洛杉矶，普通国际 | 6C/4G/220G SSD缓存HDD RAID-10；1Gbps / 10TB；1 IPv4 | US$40.88/年 | 圣诞专场官方挂牌，无需码；限3台/账号，不可升级或换档；库存待核；SSD缓存大盘非纯SSD，不优先用于高随机IO数据库；官网标循环同价，保持原套餐；结算未确认 |
@@ -151,7 +147,6 @@ draft: false
 | --- | --- | --- |
 | 12-23 12:33 | GreenCloud LA / 东京 IIJ / 东京 SoftBank | 官网均为 US$25/年、0 台；35GB 磁盘略小于 40GB 参考目标 |
 | 12-23 12:33 | DediOne KC / DediRock NY / RackNerd | 建立三个官网价格参照；尚无值得追抢的新低价 |
-
 | 12-24 00:09 | GreenCloud LA / 东京 IIJ / 东京 SoftBank | 官网直接核对仍0台；圣诞专场未列出三款的新库存 |
 | 12-24 00:09轮次 | Servitro Virtual-1 | [官网](https://my.servitro.com/store/virtual-servers) 原价US$44/年，公开码 S8KQX51KF6 折至US$20/年；[商家12-21论坛回复](https://lowendtalk.com/discussion/224384/12-year-epyc-vps-in-frankfurt-100-christmas-giveaway-10-winners-servitro/p20) 确认续费及工单翻倍；原配1C/4G/25G，需工单变为2C/4G/50G；库存数量及实际结算未核实。依据[服务条款](https://servitro.com/terms)，7日内可申请未用部分退款（有例外），99.5% SLA，不提供备份；[论坛售后反馈](https://lowendtalk.com/discussion/222738/frankfurt-vps-at-12-year-50-giveaway-another-servitro-let-deal/p10) 有分歧 |
 | 12-24 00:09轮次 | CloudCone 圣诞 Pure SSD / Storage | [纯SSD专场](https://hello.cloudcone.com/christmas-2026-ssd-vps-sale/) 4GB档US$49.49/年起；[大盘专场](https://hello.cloudcone.com/christmas-2026-storage-vps-sale/) 4GB档US$40.88/年；标循环同价，无需码，实际部署区和库存待核。普通线路，价格高于低价参考；纯SSD更适合数据库，缓存HDD适合文件备份 |
