@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-25 11:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-25 12:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -132,7 +132,7 @@ draft: false
 
 ## 建站型 VPS（独立统计）
 
-建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。2026-12-23 12:33（北京时间）建立6款基线；12-24 新增3款公开圣诞活动报价，共9个独立 SKU，不计入上方19个优化线路套餐统计。其中 GreenCloud 三款仍缺货，Servitro 折扣与工单升级规则有商家公开确认、库存数量和实际结算待核实；CloudCone 两款为官方报价，具体部署区库存待核实。
+建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。2026-12-23 12:33（北京时间）建立6款基线；12-24 新增3款公开圣诞活动报价，12-25 新增3款圣诞公开报价，共12个独立 SKU，不计入上方19个优化线路套餐统计（含3款实时库存待确认）。其中 GreenCloud 三款仍缺货，Servitro 折扣与工单升级规则有商家公开确认、库存数量和实际结算待核实；CloudCone 两款为官方报价，具体部署区库存待核实。
 
 | 商家 / 套餐 | 地区 / 线路 | 配置；带宽 / 月流量 | 实付挂牌价 | 库存、优惠与限制 |
 | --- | --- | --- | --- | --- |
@@ -145,6 +145,9 @@ draft: false
 | [Servitro Virtual-1](https://my.servitro.com/store/virtual-servers) | 德国法兰克福，普通国际 | 1C/4G/25G SSD；10Gbps / 1TB；1 IPv4；商家承诺工单免费提升至2C/4G/50G | US$20/年（原价US$44/年，需码） | 官网列码 S8KQX51KF6，未标零库存；12-21商家公开确认码、工单翻倍及续费；需工单升级，未下单；7日按未使用期退款（符合条款），99.5% SLA，无备份，售后评价有分歧；商家12-21确认循环US$20/年，实际结算未验证 |
 | [CloudCone XMAS26-SSD-VPS-3](https://hello.cloudcone.com/christmas-2026-ssd-vps-sale/) | 美国，两地可选；第三方观察圣路易斯/洛杉矶，官方部署区库存待核 | 7C/4G/60G Pure SSD RAID-10；1Gbps / 10TB；1 IPv4 | US$49.49/年起（LA第三方报$50.49，待核） | 圣诞专场官方挂牌，无需码；限2台/账号，活动机不可升级或换档；部署区实际库存与价格待核，7日退款宣传针对SC2，不保证本款；官网标循环同价，保持原套餐；结算未确认 |
 | [CloudCone XMAS26-STOR-VPS-3](https://hello.cloudcone.com/christmas-2026-storage-vps-sale/) | 美国洛杉矶，普通国际 | 6C/4G/220G SSD缓存HDD RAID-10；1Gbps / 10TB；1 IPv4 | US$40.88/年 | 圣诞专场官方挂牌，无需码；限3台/账号，不可升级或换档；库存待核；SSD缓存大盘非纯SSD，不优先用于高随机IO数据库；官网标循环同价，保持原套餐；结算未确认 |
+| [ServerHost Boxing Day 4 GB Linux KVM](https://serverhost.com/blackfriday/2026/ad.html) | 多机房，普通国际，具体可选地区待核 | 2C/4G/60G NVMe；1Gbps 共享不限量；具体机房与IPv4待核 | US$26.99/年 | 官网Boxing Day专场标每档限量100（并非实时剩余库存），截至美东12-26结束或售完，订单链接自带优惠码；当前可用库存及机房未验证；72小时退款有条款例外；活动页未明确续费同价；实际结算待核 |
+| [NaranjaTech Christmas #1 Xeon](https://lowendtalk.com/discussion/225515/naranjatech-christmas-2026-flash-sales-thread) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/50G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-XEON29，12-24至12-31，计划限4台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
+| [NaranjaTech Christmas #4 EPYC](https://lowendspirit.com/discussion/11879/naranjatech-christmas-2026-flash-sales) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/75G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-EPYC29，12-24至12-31，计划限16台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
 
 建站类首次基线：GreenCloud 官方 [Holiday Sale 2026](https://greencloudvps.com/billing/store/holiday-sale-2026) 暂无公开商品，不能据此判断开售时间。
 
@@ -157,6 +160,9 @@ draft: false
 | 12-24 00:09 | GreenCloud LA / 东京 IIJ / 东京 SoftBank | 官网直接核对仍0台；圣诞专场未列出三款的新库存 |
 | 12-24 00:09轮次 | Servitro Virtual-1 | [官网](https://my.servitro.com/store/virtual-servers) 原价US$44/年，公开码 S8KQX51KF6 折至US$20/年；[商家12-21论坛回复](https://lowendtalk.com/discussion/224384/12-year-epyc-vps-in-frankfurt-100-christmas-giveaway-10-winners-servitro/p20) 确认续费及工单翻倍；原配1C/4G/25G，需工单变为2C/4G/50G；库存数量及实际结算未核实。依据[服务条款](https://servitro.com/terms)，7日内可申请未用部分退款（有例外），99.5% SLA，不提供备份；[论坛售后反馈](https://lowendtalk.com/discussion/222738/frankfurt-vps-at-12-year-50-giveaway-another-servitro-let-deal/p10) 有分歧 |
 | 12-24 00:09轮次 | CloudCone 圣诞 Pure SSD / Storage | [纯SSD专场](https://hello.cloudcone.com/christmas-2026-ssd-vps-sale/) 4GB档US$49.49/年起；[大盘专场](https://hello.cloudcone.com/christmas-2026-storage-vps-sale/) 4GB档US$40.88/年；标循环同价，无需码，实际部署区和库存待核。普通线路，价格高于低价参考；纯SSD更适合数据库，缓存HDD适合文件备份 |
+| 12-25 12:09 | ServerHost Boxing Day 4GB | [官网](https://serverhost.com/blackfriday/2026/ad.html)明确2C/4G/60G NVMe、US$26.99/年，1Gbps共享不限量，每档计划100台，美东12-26结束或售罄；非实时余量；具体机房、独立IPv4、续费与实际结算未核实。 [退款条款](https://serverhost.com/terms.php)为72小时有条件退款，不能保证所有活动订单可退。 |
+| 12-25 12:09 | NaranjaTech 圣诞 #1/#4 | [商家发布](https://lowendtalk.com/discussion/225515/naranjatech-christmas-2026-flash-sales-thread)分别为Xeon 2C/4G/50G NVMe与EPYC 2C/4G/75G NVMe，均€29/年（未含适用VAT），码 CH26-XEON29、CH26-EPYC29，商家标循环价，拟4/16台且库存不在结算自动验证，12-24至12-31，不退款（法定权利除外）；库存待核，不建议抢购未经验证的余量。 |
+| 12-25 12:09 | IronHosting 冬季折扣线索 | [官网](https://ironhosting.net/vps/)直接查到标准2C/4G/40G NVMe、1Gbps/4TB、独立IPv4，洛杉矶称有货，阿什本缺货；挂牌US$4.99/月或US$44.91/年。早期商家论坛 Winter_40 与搜索缓存 Winter_Sale30 不能当作当前有效码，实时官网未见活动横幅；不计入已证实优惠。 |
 
 ## 如何阅读和维护本档案
 

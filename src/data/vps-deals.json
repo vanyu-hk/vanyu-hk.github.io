@@ -602,5 +602,68 @@
     "observedStock": "待确认",
     "notes": "圣诞专场官方挂牌，无需码；限3台/账号，不可升级或换档；库存待核；SSD缓存大盘非纯SSD，不优先用于高随机IO数据库",
     "source": "https://hello.cloudcone.com/christmas-2026-storage-vps-sale/"
+  },
+  {
+    "id": "serverhost-boxing26-4gb",
+    "name": "ServerHost Boxing Day 4 GB Linux KVM",
+    "region": "MULTI",
+    "configuration": "2C/4G/60G NVMe；1Gbps 共享不限量；具体机房与IPv4待核",
+    "currency": "USD",
+    "price": 26.99,
+    "priceLabel": "US$26.99/年",
+    "route": "多机房，普通国际，具体可选地区待核",
+    "renewal": "活动页未明确续费同价；实际结算待核",
+    "notes": "官网Boxing Day专场标每档限量100（并非实时剩余库存），截至美东12-26结束或售完，订单链接自带优惠码；当前可用库存及机房未验证；72小时退款有条款例外",
+    "source": "https://serverhost.com/blackfriday/2026/ad.html",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "普通国际，无优化承诺",
+    "billingMonths": 12,
+    "lastChecked": "2026-12-25",
+    "observedStock": "待确认"
+  },
+  {
+    "id": "naranjatech-xmas26-xeon29",
+    "name": "NaranjaTech Christmas #1 Xeon",
+    "region": "OTHER",
+    "configuration": "2C/4G/50G NVMe RAID10；1Gbps / 10TB；1 IPv4",
+    "currency": "EUR",
+    "price": 29,
+    "priceLabel": "€29/年（未含适用VAT，需码）",
+    "route": "荷兰阿姆斯特丹，普通国际",
+    "renewal": "商家公开标循环价，促销有效期间；实际结算待核",
+    "notes": "商家公开码 CH26-XEON29，12-24至12-31，计划限4台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存",
+    "source": "https://lowendtalk.com/discussion/225515/naranjatech-christmas-2026-flash-sales-thread",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "普通国际，无优化承诺",
+    "billingMonths": 12,
+    "lastChecked": "2026-12-25",
+    "observedStock": "待确认"
+  },
+  {
+    "id": "naranjatech-xmas26-epyc29",
+    "name": "NaranjaTech Christmas #4 EPYC",
+    "region": "OTHER",
+    "configuration": "2C/4G/75G NVMe RAID10；1Gbps / 10TB；1 IPv4",
+    "currency": "EUR",
+    "price": 29,
+    "priceLabel": "€29/年（未含适用VAT，需码）",
+    "route": "荷兰阿姆斯特丹，普通国际",
+    "renewal": "商家公开标循环价，促销有效期间；实际结算待核",
+    "notes": "商家公开码 CH26-EPYC29，12-24至12-31，计划限16台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存",
+    "source": "https://lowendspirit.com/discussion/11879/naranjatech-christmas-2026-flash-sales",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "普通国际，无优化承诺",
+    "billingMonths": 12,
+    "lastChecked": "2026-12-25",
+    "observedStock": "待确认"
   }
 ]
