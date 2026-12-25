@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-25 06:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-25 08:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -27,7 +27,7 @@ draft: false
 
 | 商家 / 套餐 | 实付挂牌价 | 配置；带宽 / 月流量 | 去程与回程 | 最近核查 / 备注 |
 | --- | --- | --- | --- | --- |
-| [DediOne CMIN2.1C1G10G-Annual](https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii) | US$29.99/年（约 $2.50/月，须年付） | 1C/1G/10G；200Mbps / 500GB | 联通 CUII/9929、移动 CMIN2；方向未分别证实 | 12-23 11:43 官网零库存；常规价，无新节日码 |
+| [DediOne CMIN2.1C1G10G-Annual](https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii) | US$29.99/年（约 $2.50/月，须年付） | 1C/1G/10G；200Mbps / 500GB | 联通 CUII/9929、移动 CMIN2；方向未分别证实 | 12-23 11:43 官网零库存；12-25 08:08 官网直查补货1台，仍为 US$29.99 年付；常规价，无已核实新客券或节日码，续费待核 |
 | [DediOne CN.2C2G40G-Special-25.99](https://dedione.com/store/special-vps-plans) | US$25.99/年（约 $2.17/月） | 2C/2G/40G；200Mbps / 不限 | 联通4837、移动CMI；双向程度未确认 | 12-23 11:08 观察库存213；既有特价非圣诞新款 |
 | [云悠 4837ISP-TCVM Mini](https://yunyoo.cc/cart?fid=5&gid=24) | ¥24.99/月 | 1C/1G/10G起；300Mbps / 500GB双向 | 商家标三网回程4837；去程未保证 | 12-23 03:08曾见库存，08:10售罄；第三方记录10:18/11:21、16:03、18:37及21:18/21:55短暂补货；23:00轮次官网仍缺货；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费 |
 | [云悠 4837ISP TCVM Basic](https://yunyoo.cc/cart?fid=5&gid=24) | ¥33.99/月 | 2C/1G/10G起；300Mbps / 900GB双向 | 回程4837；去程未保证 | 12-23 第三方记录17:17、21:18、21:55补货，各约5分钟售罄；23:00轮次官网仍缺货；折扣码未核实；12-23 23:51 第三方记录再补货，12-24 00:09 官网显示库存充足，未核实新折扣码及续费 |
@@ -122,6 +122,7 @@ draft: false
 | 12-25 00:09 | 云悠 C.Std.T Basic、C.Lite Mini | 直接请求[C.Std.T 官网](https://yunyoo.cc/cart?fid=1&gid=13)与[C.Lite 官网](https://yunyoo.cc/cart?fid=1&gid=36)，确认 ¥19.99/月起 Basic 与 ¥17.99/月起 Mini 均售罄；Plus 仍有少量库存，属上轮批次。 |
 | 12-25 00:33、01:09 | 云悠 C.Std.T Basic、C.Lite Mini | [第三方时间线](https://vpsding.com/restock/)00:33记录补货；01:09直接请求[C.Std.T 官网](https://yunyoo.cc/cart?fid=1&gid=13)与[C.Lite 官网](https://yunyoo.cc/cart?fid=1&gid=36)，确认两款均库存较少，原价 ¥19.99/¥17.99 月付起；新码及续费未核实。 |
 | 12-25 06:09 | VIP Cloud 圣诞及一周年版 | [官方预告](https://t.me/s/vipcloudtg)今日18:00–20:00开售，两款配置已公布，价格与续费未公布；官方商品入口直查403，尚非可购报价。 |
+| 12-25 08:08 | DediOne CMIN2.1C1G10G-Annual | 直接请求[官网](https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii)确认此前售罄后恢复1台，US$29.99年付，1C/1G/10GB NVMe、200Mbps/500GB每月、1 IPv4+2 IPv6；标称联通9929及移动CMIN2，方向与晚高峰未验证，续费及适用新客券/节日码未确认。 |
 
 ## 建站型 VPS（独立统计）
 
