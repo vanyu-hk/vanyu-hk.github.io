@@ -24,7 +24,7 @@ const archive = currentPath === '/posts/';
             <summary><span>{family.title}</span><span class="family-total">{groups.reduce((n,group) => n + group.posts.length,0)}</span></summary>
             {groups.map(({column, posts: entries}) => {
               const isActive = activeColumn === column.slug || currentPath === `/columns/${column.slug}/`;
-              return <a href={archive ? `#column-${column.slug}` : `/columns/${column.slug}/`}
+              return <a href={`/columns/${column.slug}/`}
                 data-filter-column={archive ? column.slug : undefined}
                 data-column={column.slug} class:list={['sidebar-link', {active: isActive}]}
                 aria-current={isActive ? 'true' : undefined}>
@@ -33,10 +33,10 @@ const archive = currentPath === '/posts/';
             })}
           </details>
         ))}
-        <a class="sidebar-all" href="/columns/">专栏总览 →</a>
+        <a class="sidebar-all" href="/columns/" aria-current={currentPath === '/columns/' ? 'page' : undefined}>专栏总览 →</a>
       </nav>
       <a class:list={['sidebar-link', {active: currentPath.startsWith('/tools/')}]} href="/tools/"><span>实用工具</span><span aria-hidden="true">↗</span></a>
-      <div class="portal-rail-links"><a href="/tags/">全部标签</a><a href="/rss.xml">RSS</a></div>
+      <div class="portal-rail-links"><a href="/tags/" aria-current={currentPath === '/tags/' ? 'page' : undefined}>全部标签</a><a href="/rss.xml">RSS</a></div>
     </div>
   </details>
 </aside>

@@ -30,7 +30,7 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout title={`标签：${tag}`} description={`包含标签「${tag}」的全部文章。`} noindex={posts.length === 0}>
+<BaseLayout listedPosts={posts} title={`标签：${tag}`} description={`包含标签「${tag}」的全部文章。`} noindex={posts.length === 0}>
   <SectionPageHeader eyebrow="TOPIC" title={`# ${tag}`} description={`该标签下共有 ${posts.length} 篇文章。`}
     backHref="/tags/" backLabel="全部标签" />
 

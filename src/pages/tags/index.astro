@@ -9,16 +9,41 @@ const tags = getTagCounts(posts);
 
 <BaseLayout title="标签" description="按主题标签浏览全部博客文章。">
   <SectionPageHeader eyebrow="THE TAGS" title="全部标签"
-    description={`共 ${tags.length} 个主题标签，点击任意标签即可查看相关文章。`} />
+    description={`标签按文章数量从多到少排列，点击可查看相关文章。`} />
 
+  <div id="tag-filter" hidden>
+    <input id="tag-query" type="search" class="search-input" aria-label="查找标签"
+      placeholder="查找标签，例如 VPS、英语" autocomplete="off" />
+    <p class="search-status" role="status" id="tag-status"></p>
+  </div>
   <section class="tags-grid" aria-label="标签列表">
     {
       tags.map(({ tag, count }) => (
-        <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag-card">
+        <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag-card" data-tag={tag}>
           <span class="tag-card-name"># {tag}</span>
           <span class="tag-card-num">{count} 篇</span>
         </a>
       ))
     }
   </section>
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('tag-query');
+      const status = document.getElementById('tag-status');
+      const cards = document.querySelectorAll('.tag-card');
+      const normalize = value => value.normalize('NFKC').trim().toLowerCase();
+      function filterTags() {
+        const query = normalize(input.value).replace(/^#\s*/, '');
+        let count = 0;
+        for (const card of cards) {
+          card.hidden = !normalize(card.dataset.tag).includes(query);
+          if (!card.hidden) count++;
+        }
+        status.textContent = count ? `显示 ${count} 个标签` : '没有匹配的标签，请换个关键词或清空搜索框。';
+      }
+      input.addEventListener('input', filterTags);
+      document.getElementById('tag-filter').hidden = false;
+      filterTags();
+    })();
+  </script>
 </BaseLayout>

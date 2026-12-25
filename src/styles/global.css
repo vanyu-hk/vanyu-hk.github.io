@@ -1009,6 +1009,7 @@ input {
 /* ==========================================================================
    Tags & About Page
    ========================================================================== */
+#tag-query { padding-left: 16px; }
 .tags-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -1026,6 +1027,12 @@ input {
   transition: all var(--transition);
 }
 
+@media (min-width: 360px) and (max-width: 560px) {
+  .tags-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .tag-card { padding: 13px 10px; font-size: .86rem; }
+  .tags-grid .tag-card-num { font-size: .74rem; padding: 2px 6px; }
+}
+
 .tag-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
@@ -1033,11 +1040,14 @@ input {
 }
 
 .tag-card-name {
+  overflow-wrap: anywhere;
+  margin-right: 8px;
   font-weight: 600;
   color: var(--text);
 }
 
 .tag-card-num {
+  flex: none;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--accent);
@@ -1490,6 +1500,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   color: var(--text-muted);
   font-size: .78rem;
 }
+.sidebar-all[aria-current], .portal-rail-links a[aria-current] { font-weight: 600; color: var(--accent); }
 .sidebar-all:hover { color: var(--accent); }
 .archive-column { scroll-margin-top: 105px; }
 @media (max-width: 800px) {

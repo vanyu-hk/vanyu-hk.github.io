@@ -19,7 +19,7 @@ const monthGroups = getMonthGroups(posts);
 
 <BaseLayout title="文章" description="按时间归档的全部博客文章，支持关键词即时检索、年月归档与标签筛选。">
   <SectionPageHeader eyebrow="THE ARCHIVE" title="全部文章"
-    description={`共收录 ${posts.length} 篇文章，按发布时间从新到旧。可按左侧专栏、年月归档、关键词或标签筛选。`} />
+    description={`共收录 ${posts.length} 篇文章，按发布时间从新到旧。可按专栏、月份、关键词或标签筛选。`} />
 
     <div class="archive-main" id="all">
   <section class="filter-controls" aria-label="文章筛选与搜索">
@@ -70,11 +70,11 @@ const monthGroups = getMonthGroups(posts);
     {monthGroups.length > 0 && (
       <div class="archive-months" role="group" aria-label="按年月筛选">
         <button type="button" class="filter-pill active" data-filter-month="all" aria-pressed="true">
-          全部月份 ({posts.length})
+          全部月份 (<span>{posts.length}</span>)
         </button>
         {monthGroups.map((group) => (
           <button type="button" class="filter-pill" data-filter-month={group.key} aria-pressed="false">
-            {group.label} ({group.posts.length})
+            {group.label} (<span>{group.posts.length}</span>)
           </button>
         ))}
       </div>
@@ -82,7 +82,7 @@ const monthGroups = getMonthGroups(posts);
 
     {monthGroups.length > 0 && (
       <details class="archive-timeline">
-        <summary>按年 / 月折叠目录（{monthGroups.length} 个归档月份）</summary>
+        <summary>按月浏览（<span id="timeline-count">{posts.length}</span> 篇）</summary>
         <div class="archive-timeline-body">
           {monthGroups.map((group) => (
             <div class="archive-month-group">
@@ -160,6 +160,13 @@ const monthGroups = getMonthGroups(posts);
       const tagSummary = document.getElementById('archive-tag-summary');
       const monthPills = Array.from(document.querySelectorAll('[data-filter-month]'));
       const rows = Array.from(document.querySelectorAll('#archive-post-list .post-row'));
+      const timeline = document.querySelector('.archive-timeline');
+      const timelineCount = document.getElementById('timeline-count');
+      const monthGroups = Array.from(document.querySelectorAll('.archive-month-group')).map(group => ({
+        group,
+        count: group.querySelector('.archive-month-head span'),
+        items: Array.from(group.querySelectorAll('li')),
+      }));
       const emptyEl = document.getElementById('archive-empty');
       const resetBtn = document.getElementById('archive-reset-btn');
       const archiveMain = document.getElementById('all');
@@ -172,9 +179,6 @@ const monthGroups = getMonthGroups(posts);
       let currentTag = 'all';
       let currentMonth = 'all';
       let currentColumn = 'all';
-      const setSidebarMode = () => { if (sidebar) sidebar.open = !mobile.matches; };
-      setSidebarMode();
-      mobile.addEventListener('change', setSidebarMode);
 
       function resetTagMonthAndSearch() {
         currentTag = 'all';
@@ -216,7 +220,8 @@ const monthGroups = getMonthGroups(posts);
 
       function applyFilter() {
         const query = (searchInput?.value || '').trim().toLowerCase();
-        let visibleCount = 0;
+        const visible = new Set();
+        const monthCounts = new Map();
 
         for (const row of rows) {
           const title = row.getAttribute('data-title') || '';
@@ -233,16 +238,36 @@ const monthGroups = getMonthGroups(posts);
             desc.includes(query) ||
             tagsStr.toLowerCase().includes(query);
 
-          const show = matchesColumn && matchesTag && matchesMonth && matchesQuery;
-          row.style.display = show ? '' : 'none';
-          if (show) visibleCount++;
+          // Count other months before applying the month selection.
+          const matches = matchesColumn && matchesTag && matchesQuery;
+          if (matches) {
+            const month = row.dataset.month;
+            monthCounts.set(month, (monthCounts.get(month) || 0) + 1);
+          }
+          row.hidden = !(matches && matchesMonth);
+          if (!row.hidden) visible.add(row.href);
         }
 
-        if (listEl) listEl.hidden = visibleCount === 0;
-
-        if (emptyEl) {
-          emptyEl.hidden = visibleCount > 0;
+        const total = Array.from(monthCounts.values()).reduce((sum, n) => sum + n, 0);
+        for (const pill of monthPills) {
+          const key = pill.dataset.filterMonth;
+          const count = key === 'all' ? total : monthCounts.get(key) || 0;
+          pill.querySelector('span').textContent = String(count);
+          pill.hidden = count === 0 && key !== 'all' && key !== currentMonth;
         }
+        for (const {group, count, items} of monthGroups) {
+          let size = 0;
+          for (const item of items) {
+            item.hidden = !visible.has(item.querySelector('a').href);
+            if (!item.hidden) size++;
+          }
+          group.hidden = size === 0;
+          count.textContent = size + ' 篇';
+        }
+        if (timelineCount) timelineCount.textContent = String(visible.size);
+        if (timeline) timeline.hidden = visible.size === 0;
+        if (listEl) listEl.hidden = visible.size === 0;
+        if (emptyEl) emptyEl.hidden = visible.size > 0;
       }
 
       function selectColumn(slug, updateURL = false) {
@@ -269,11 +294,17 @@ const monthGroups = getMonthGroups(posts);
         applyFilter();
       }
 
-      columnLinks.forEach(link => link.addEventListener('click', event => {
-        event.preventDefault();
-        resetTagMonthAndSearch();
-        selectColumn(link.getAttribute('data-filter-column'), true);
-      }));
+      for (const link of columnLinks) {
+        // Without JavaScript, the original href opens the static column page.
+        const slug = link.dataset.filterColumn;
+        if (slug !== 'all') link.setAttribute('href', '#column-' + slug);
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          resetTagMonthAndSearch();
+          selectColumn(slug, true);
+        });
+      }
 
       resetBtn?.addEventListener('click', () => {
         resetTagMonthAndSearch();

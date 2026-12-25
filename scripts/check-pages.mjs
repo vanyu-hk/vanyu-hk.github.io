@@ -146,7 +146,27 @@ assert.ok(publicationTimes.every(Number.isFinite), 'Archive dates must be valid'
 assert.deepEqual(publicationTimes, [...publicationTimes].sort((a,b)=>b-a), 'Archive is not newest-first');
 const latestSection = home.match(/<section\b[^>]*aria-labelledby="latest-heading"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
 const latestLinks = [...latestSection.matchAll(/<h3><a href="(\/posts\/[^"]+)"/g)].map(row => row[1]);
-assert.deepEqual(latestLinks, archiveRows.slice(0,10).map(row=>row[1]), 'Homepage latest articles must match the chronological archive');
+const pinnedLink = home.match(/aria-labelledby="featured-heading"[\s\S]*?<h3><a href="([^"]+)"/)?.[1];
+assert.ok(archiveRows.some(row => row[1] === pinnedLink), 'Pinned post must be published');
+assert.deepEqual(latestLinks, archiveRows.map(row => row[1]).filter(href => href !== pinnedLink).slice(0,10),
+  'Homepage must show the latest posts in order, skipping the pinned one');
+
+const sitemapPaths = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => decodeURIComponent(new URL(m[1]).pathname)));
+for (const file of files.filter(f => f === 'dist/index.html' || /^dist\/(columns|tags)\//.test(f))) {
+  const html = read(file);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+  // A feed thumbnail and its headline form one recommendation.
+  const links = [...main.matchAll(/<a\b[^>]*href="(\/posts\/[^"]+)"[^>]*>/g)]
+    .filter(m => !m[0].includes('class="feed-image')).map(m => m[1]);
+  assert.equal(new Set(links).size, links.length, `Repeated article recommendations: ${file}`);
+  if (file === 'dist/index.html') continue;
+  assert.match(html, /href="\/posts\/" class="nav-link active"/, `Inactive articles tab: ${file}`);
+  if (!/^dist\/(columns|tags)\/[^/]+\/index\.html$/.test(file)) continue;
+  const path = file.slice('dist'.length, -'index.html'.length);
+  const empty = !html.includes('class="post-row"');
+  assert.equal(html.includes('name="robots" content="noindex'), empty, `Archive indexability: ${file}`);
+  assert.equal(sitemapPaths.has(path), !empty, `Archive sitemap mismatch: ${file}`);
+}
 for (const route of ['index.html','posts/index.html','columns/index.html','tags/index.html','about/index.html','search/index.html','404.html','robots.txt','search-index.json']) {
   assert.ok(existsSync(join(base,route)), `Missing main route: ${route}`);
 }

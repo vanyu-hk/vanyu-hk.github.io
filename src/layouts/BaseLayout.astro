@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { SITE } from '../site.config';
 import PortalSidebar from '../components/PortalSidebar.astro';
 import PortalRail from '../components/PortalRail.astro';
-import { getPublishedPosts } from '../utils/posts';
+import { getPublishedPosts, type BlogPost } from '../utils/posts';
 
 interface Props {
   title?: string;
@@ -15,6 +15,7 @@ interface Props {
   noindex?: boolean;
   showProgress?: boolean;
   activeColumn?: string;
+  listedPosts?: BlogPost[];
   privateTool?: boolean;
 }
 
@@ -28,6 +29,7 @@ const {
   noindex = false,
   showProgress = false,
   activeColumn,
+  listedPosts = [],
   privateTool = false,
 } = Astro.props;
 
@@ -114,7 +116,8 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
                 const isActive =
                   item.href === '/'
                     ? currentPath === '/'
-                    : currentPath === item.href || currentPath.startsWith(item.href) || (item.href === '/posts/' && currentPath.startsWith('/tags/'));
+                    : currentPath === item.href || currentPath.startsWith(item.href) ||
+                      (item.href === '/posts/' && (currentPath.startsWith('/tags/') || currentPath.startsWith('/columns/')));
                 return (
                   <li>
                     <a
@@ -186,7 +189,7 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
         <PortalSidebar posts={allPosts} currentPath={currentPath} activeColumn={activeColumn} />
         <div class="portal-main"><slot /></div>
         <aside class="portal-right" aria-label={showProgress ? '文章导航和相关阅读' : '精选与最近更新'}>
-          <slot name="rail"><PortalRail posts={allPosts} /></slot>
+          <slot name="rail"><PortalRail posts={allPosts} listedPosts={listedPosts} /></slot>
         </aside>
       </div>
     </main>

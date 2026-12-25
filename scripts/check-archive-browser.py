@@ -27,10 +27,25 @@ try:
             errors = []
             page.on('pageerror', lambda err: errors.append(str(err)))
             page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base+'/') else route.abort())
-            for route in ['/', '/posts/', '/columns/network/', '/tags/', '/tags/VPS/', '/search/', '/posts/agent-skills-guide/', '/tools/vps-deals/']:
+            for route in ['/', '/about/', '/posts/', '/columns/', '/columns/network/', '/tags/', '/tags/VPS/', '/search/', '/posts/agent-skills-guide/', '/tools/vps-deals/']:
                 page.goto(base+route)
                 assert [s.strip() for s in page.get_by_role('navigation',name='主导航').get_by_role('link').all_text_contents()] == ['首页','文章','关于'], route
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,route)
+                if route in ['/', '/columns/', '/tags/']:
+                    page.screenshot(path=str(artifacts/f"{route.strip('/') or 'home'}-{width}.png"))
+            page.goto(base+'/tags/')
+            query = page.get_by_role('searchbox', name='查找标签')
+            cards = page.locator('.tag-card:visible')
+            total = cards.count()
+            query.fill('# vPs')
+            assert 0 < cards.count() < total
+            assert page.locator('.tag-card[href="/tags/VPS/"]').is_visible()
+            query.fill('英语')
+            assert page.locator('.tag-card[data-tag="英语"]').is_visible()
+            query.fill('不存在的测试标签XYZ')
+            assert cards.count() == 0 and '没有匹配' in page.locator('#tag-status').inner_text()
+            query.fill('')
+            assert cards.count() == total
             page.goto(base+'/posts/')
             rows = page.locator('#archive-post-list .post-row')
             all_rows = rows.evaluate_all("(rows)=>rows.map(r=>({column:r.dataset.postColumn,tags:r.dataset.tags.split(',').filter(Boolean),title:r.dataset.title,desc:r.dataset.desc}))")
@@ -61,11 +76,19 @@ try:
             assert details.get_attribute('open') is None
             assert page.locator('#archive-tag-summary').inner_text() == f"# VPS ({sum(tag in r['tags'] for r in expected)})"
             assert page.locator('#archive-post-list .post-row:visible').count() == sum(tag in row['tags'] for row in expected)
+            matches = page.locator('#archive-post-list .post-row:visible')
+            assert int(page.locator('[data-filter-month="all"] span').inner_text()) == matches.count()
+            assert int(page.locator('#timeline-count').inner_text()) == matches.count()
+            page.locator('.archive-timeline summary').click()
+            hrefs = '(links) => links.map(a => a.href)'
+            assert page.locator('.archive-month-list a:visible').evaluate_all(hrefs) == matches.evaluate_all(hrefs)
             page.locator('#post-search-input').fill('不存在的测试关键词XYZ')
+            assert page.locator('.archive-timeline').is_hidden()
             assert page.locator('#archive-empty').is_visible()
             page.locator('#archive-reset-btn').click()
             assert details.get_attribute('open') is None
             assert page.locator('#archive-post-list .post-row:visible').count()==len(all_rows)
+            assert int(page.locator('#timeline-count').inner_text()) == len(all_rows)
             assert '全部 ·' in page.locator('#archive-tag-summary').inner_text()
             page.goto(base+'/posts/#column-technology')
             assert page.locator('#archive-post-list .post-row:visible').count()==sum(r['column']=='technology' for r in all_rows)
@@ -77,6 +100,10 @@ try:
             assert page.locator('html').get_attribute('data-theme')=='dark'
             page.wait_for_function("getComputedStyle(document.body).backgroundColor === 'rgb(20, 19, 17)'")
             page.screenshot(path=str(artifacts/f'archive-dark-{width}.png'))
+            for route in ['/', '/columns/', '/tags/', '/tags/VPS/', '/columns/network/']:
+                page.goto(base+route)
+                assert page.locator('html').get_attribute('data-theme') == 'dark'
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,route)
             assert not errors, errors
             page.close()
         browser.close()

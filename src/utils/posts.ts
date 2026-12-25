@@ -66,7 +66,7 @@ export function estimateReadingTime(body: string | undefined): string {
 export function getTagCounts(posts: BlogPost[]): Array<{ tag: string; count: number }> {
   const map = new Map<string, number>();
   for (const post of posts) {
-    for (const tag of post.data.tags) {
+    for (const tag of new Set(post.data.tags)) {
       map.set(tag, (map.get(tag) || 0) + 1);
     }
   }
@@ -74,6 +74,8 @@ export function getTagCounts(posts: BlogPost[]): Array<{ tag: string; count: num
     .map(([tag, count]) => ({ tag, count }))
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh-CN'));
 }
+
+export const COLUMN_PREVIEW_LIMIT = 3;
 
 export const COLUMN_FAMILIES = [
   { slug: 'tech-tools', title: '技术与工具', en: 'TECH & TOOLS' },

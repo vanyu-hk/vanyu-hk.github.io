@@ -4,10 +4,10 @@ import FeedCard from '../components/FeedCard.astro';
 import {getPublishedPosts, getColumnGroups} from '../utils/posts';
 const posts = await getPublishedPosts();
 const featured = posts.find(p => p.data.featured) ?? posts[0];
-const latest = posts.slice(0,10);
+const latest = posts.filter(post => post.id !== featured?.id).slice(0, 10);
 const groups = getColumnGroups(posts);
 ---
-<BaseLayout>
+<BaseLayout listedPosts={featured ? [featured, ...latest] : latest}>
   <section class="portal-welcome">
     <div class="welcome-copy">
       <h1>Vanyu 的博客</h1>

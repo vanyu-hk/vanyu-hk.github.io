@@ -2,11 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionPageHeader from '../../components/SectionPageHeader.astro';
 import ColumnFamilies from '../../components/ColumnFamilies.astro';
-import { getPublishedPosts } from '../../utils/posts';
+import { COLUMN_PREVIEW_LIMIT, getColumnGroups, getPublishedPosts } from '../../utils/posts';
 const posts = await getPublishedPosts();
+const groups = getColumnGroups(posts);
+const previews = groups.flatMap(group => group.posts.slice(0, COLUMN_PREVIEW_LIMIT));
 ---
-<BaseLayout title="专栏" description="按主题独立浏览 Vanyu 的 AI 早报、VPS 网络知识库、技术工具和随笔。">
+<BaseLayout listedPosts={previews} title="专栏" description="按主题独立浏览 Vanyu 的 AI 早报、VPS 网络知识库、技术工具和随笔。">
   <SectionPageHeader eyebrow="THE COLLECTIONS" title="文章专栏"
-    description="把技术、知识与生活分成独立的收藏。找到感兴趣的专栏，从一篇笔记开始。" />
+    description={`共 ${groups.length} 个专栏，收录 ${posts.length} 篇文章。每个专栏最多展示 ${COLUMN_PREVIEW_LIMIT} 篇新文章，点击专栏名查看全部。`} />
   <ColumnFamilies posts={posts} heading="h2" />
 </BaseLayout>

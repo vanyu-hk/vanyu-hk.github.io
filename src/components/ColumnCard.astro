@@ -1,5 +1,5 @@
 ---
-import { formatDateISO, type BlogPost, type Column } from '../utils/posts';
+import { COLUMN_PREVIEW_LIMIT, formatDateISO, type BlogPost, type Column } from '../utils/posts';
 interface Props { column: Column; posts: BlogPost[]; heading?: 'h2' | 'h3' | 'h4'; }
 const { column, posts, heading = 'h3' } = Astro.props;
 const Heading = heading;
@@ -31,7 +31,7 @@ const columnURL = `/columns/${column.slug}/`;
   </a>
   <p class="column-description">{column.description}</p>
   <ul class="column-recent">
-    {posts.slice(0, 3).map(post => (
+    {posts.slice(0, COLUMN_PREVIEW_LIMIT).map(post => (
       <li>
         <a href={`/posts/${post.id}/`}>
           <span>{post.data.title}</span>

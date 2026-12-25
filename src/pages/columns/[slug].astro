@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 interface Props { column: Column; posts: BlogPost[]; }
 const {column, posts} = Astro.props;
 ---
-<BaseLayout title={column.title} description={column.description}>
+<BaseLayout listedPosts={posts} noindex={posts.length === 0} title={column.title} description={column.description}>
   <SectionPageHeader eyebrow={column.en} title={column.title} description={column.description}
     backHref="/columns/" backLabel="所有专栏" column={column.slug} count={posts.length} />
   <div class="section-header column-list-header"><h2 class="section-title">文章归档</h2><span class="column-count">最新优先</span></div>
@@ -31,6 +31,6 @@ const {column, posts} = Astro.props;
         <span class="post-row-reading">{estimateReadingTime(post.body)}</span>
       </a>
     ))}
-    {posts.length === 0 && <p class="empty-state">这个专栏的文章正在积累中。</p>}
+    {posts.length === 0 && <p class="empty-state">这个专栏暂无公开文章。 <a href="/columns/">浏览其他专栏 →</a></p>}
   </div>
 </BaseLayout>
