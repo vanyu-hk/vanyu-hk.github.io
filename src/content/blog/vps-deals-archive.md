@@ -3,13 +3,13 @@ title: "优化线路 VPS 价格与优惠历史档案（持续更新）"
 description: "按美国、日本、台湾及运营商线路归档 VPS 报价、优惠码、续费与补货记录，区分官方信息、实测和未证实线索。"
 pubDate: "2026-12-23"
 publishedAt: "2026-12-23T11:54:18+08:00"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 tags: ["VPS", "价格追踪", "优惠码", "9929", "4837", "CMIN2"]
 category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-26 15:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-27 00:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -194,6 +194,8 @@ draft: false
 | 12-25 12:09 | IronHosting 冬季折扣线索 | [官网](https://ironhosting.net/vps/)直接查到标准2C/4G/40G NVMe、1Gbps/4TB、独立IPv4，洛杉矶称有货，阿什本缺货；挂牌US$4.99/月或US$44.91/年。早期商家论坛 Winter_40 与搜索缓存 Winter_Sale30 不能当作当前有效码，实时官网未见活动横幅；不计入已证实优惠。 |
 
 | 12-26 12:09 | EnderHost 圣诞建站价（库存待核线索） | [商家12-25公告](https://lowendtalk.com/discussion/225555/christmas-sale-enderhost-ny-kvm-vps-4gb-29-38-yr-59-2-off-recurring-free-offsite-backups)发布纽约州布法罗 2C/4G/40GB NVMe、1Gbps/2TB、独立IPv4、普通国际线路；原价US$6/月，年付基础价US$61.20，码 LETCHRISTMAS26 再减52%，标US$29.38/年循环、含每日异地备份（税费待核）。[官网商品目录](https://billing.enderhost.co/index.php?rp=%2Fstore%2Fbudget-vps-hosting)列对应配置与购买入口，但纽约机房余量、优惠最终结算及实际备份交付均未核实；限量售完即止、未公布准确截止。依据[条款](https://enderhost.co/terms-of-service)，退款按下单起72小时有条件申请、续费不退款；超额流量US$10/TB或停机至下周期，备份非保证，仍需自行备份。不计入结构化已确认库存或优惠数。 |
+
+| 12-27 00:09 | Server44（原 VPSNerds）圣诞建站价，风险及库存待核线索 | [官方专场](https://server44.com/christmas-specials/)现列 Turbo 2C/4G/80GB SSD、US$21/年，Inferno 2C/4G/100GB NVMe、US$26/年，Comet 3C/8G/256GB NVMe、US$30/年，均7TB/月、标循环同价，至2027-01-02或售完；[云服务器说明](https://server44.com/cloud-servers/cloud-packages/)称KVM、独立IPv4、共享端口（速率无保证），具体部署区/余量和实际结算未核。当前[FAQ](https://server44.com/faq/)年付限Wise或数字货币，[服务条款](https://server44.com/legal/terms-of-service/)退款仅开通后30分钟；旧活动帖曾写6小时，按当前官方条款为准。[社区用户反馈](https://lowendtalk.com/discussion/224968/vpsnerds-refunded-my-order-instead-of-moving-it-to-another-location)有付款后选定机房未能交付的个案；品牌及条款刚调整，实际服务稳定性和库存尚待验证，不建议仅因低价年付。本条不计入结构化已确认库存或优惠数。 |
 
 ## 如何阅读和维护本档案
 
