@@ -9,13 +9,13 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-27 15:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-27 16:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
 ## 概览
 
-当前归档 22 个独立套餐，其中美国 17、日本 4、台湾 1。另列 4 条尚未核实适用性的折扣线索与 1 项官方预售活动（售价及当前可购状态未核）。22 个套餐中，3 个具有单独的官方活动或特价名称（NoSLA 冬特惠、DediOne Special、云悠三周年限定），其余 19 个为常规报价或观察对象；云悠三周年活动已开售，官方公开9折新购券 YUNYOO3RD；US8限量款及 C.Std.T Basic/Plus/Pro 截至12-27 09:09仍售罄；C.Lite Mini 官网再次显示售罄；StoneHD 日本 Mini 12-27 14:09 官网页面重新可订购，挂牌由 US$3.50/月涨至 US$4.89/月；15:09 StoneHD 日本 Tiny 官网也重新可订购，C.Lite Basic 已售罄；实际结算待核。这里的统计只覆盖本档案，不是全网库存总量。
+当前归档 22 个独立套餐，其中美国 17、日本 4、台湾 1。另列 4 条尚未核实适用性的折扣线索与 1 项官方预售活动（售价及当前可购状态未核）。22 个套餐中，3 个具有单独的官方活动或特价名称（NoSLA 冬特惠、DediOne Special、云悠三周年限定），其余 19 个为常规报价或观察对象；云悠三周年活动已开售，官方公开9折新购券 YUNYOO3RD；US8限量款及 C.Std.T Basic/Plus/Pro 截至12-27 09:09仍售罄；C.Lite Mini 官网再次显示售罄；StoneHD 日本 Mini 12-27 14:09 官网页面重新可订购，挂牌由 US$3.50/月涨至 US$4.89/月；15:09 StoneHD 日本 Tiny 官网重新可订购，16:09 再度售罄；C.Lite Basic 已售罄；实际结算待核。这里的统计只覆盖本档案，不是全网库存总量。
 
 选择时要看真正支付的金额、带宽、流量计费方式、去程与回程，而非只看广告上的“月均价”或“三网优化”。
 
@@ -51,7 +51,7 @@ draft: false
 | --- | --- | --- | --- | --- |
 | [ZoroCloud JP-TRI-Mini](https://my.zorocloud.com/store/jp-tri) | ¥29.90/月 | 1C/1G/10G；50Mbps / 500GB | 标称三网优化回程；[第三方同系列实测](https://mjjit.com/review/1042770/) 联通10099→4837、移动CMI，去程未确认 | 12-23 20:00轮次官网0可用；20:32第三方记录补货，21:06轮次官网1可用，22:00轮次再次官网0可用；码未验证适用；Mini仅退账户余额 |
 | [Akile JPIIJ-Lite](https://akile.io/zh-cn/vps/japan) | ¥24.99/月 | 1C/1G/10G；1Gbps / 1TB | IIJ/SoftBank 上游；不等于联通、移动双向优化 | 12-21 检查曾有货20+，当前库存待确认 |
-| [StoneHD 日本中国优化 Tiny](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) | US$2.50/月（另年付 $22） | 1C/512MB/10G SSD；1Gbps共享 / 500GB出向；独立IPv4+IPv6 | 商家标 IIJ/SoftBank/Lumen；[同型号历史实测](https://www.pickmyvps.com/app/m/stonehd-nrt-co-tiny) 广东回程联通4837、移动CMI；去程与当前晚高峰未核 | 12-27 14:09 官网显示售罄；15:09 官网页面重新显示立即订购，仍 US$2.50/月，季付$6.50、半年$11.90、年付$22；未确认新客码、续费锁价或实际结算；500GB耗尽限速5Mbps |
+| [StoneHD 日本中国优化 Tiny](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) | US$2.50/月（另年付 $22） | 1C/512MB/10G SSD；1Gbps共享 / 500GB出向；独立IPv4+IPv6 | 商家标 IIJ/SoftBank/Lumen；[同型号历史实测](https://www.pickmyvps.com/app/m/stonehd-nrt-co-tiny) 广东回程联通4837、移动CMI；去程与当前晚高峰未核 | 12-27 14:09 官网显示售罄；15:09 官网页面重新显示立即订购，仍 US$2.50/月，季付$6.50、半年$11.90、年付$22；未确认新客码、续费锁价或实际结算；500GB耗尽限速5Mbps；12-27 16:09 官网页面由已可购变为售罄，挂牌 US$2.50/月不变 |
 | [StoneHD 日本中国优化 Mini](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) | US$4.89/月（另年付 $48.90） | 1C/1G/20G SSD；2Gbps共享 / 1TB出向；独立IPv4+IPv6 | 商家标 IIJ/SoftBank/Lumen；[2026-09历史同型号实测](https://mjjit.com/review/945172/) 回程联通4837、移动CMI（31省均值95/99ms）；去程及当前晚高峰未核 | 12-27 13:09 官网页面售罄（US$3.50/月）；14:09 显示立即订购、US$4.89/月或$48.90/年（涨价）；季付$13.90、半年$26.50，未核实新客优惠或循环码、续费锁价和实际结算；流量耗尽限速5Mbps |
 | [TCSCloud TPE-P Lite](https://billing.tcscloud.net/index.php?rp=/store/taipei-premium) | US$5.83/月 | 1C/1G/10G；1Gbps / 750GB双向 | 官方称大陆基础优化、无SLA；历史回程观察联通4837、移动CMI；去程未证实 | 12-22 曾确认可购；12-23 仍列产品，库存随结算变化 |
 
@@ -174,6 +174,8 @@ draft: false
 | 12-27 14:09 | StoneHD 日本中国优化 Mini 官网重新可购并涨价 | [官网](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) 13:09 显示售罄、US$3.50/月；14:09 公开目录显示立即订购、US$4.89/月或US$48.90/年，1C/1G/20G、2Gbps共享、1TB出向；[历史测评](https://mjjit.com/review/945172/) 联通4837、移动CMI回程，去程/晚高峰未核；未核实新客券、续费锁价和实际结算。 |
 
 | 12-27 15:09 | StoneHD 日本 Tiny 重新可购；云悠 C.Lite Basic/Plus 售罄 | [StoneHD官网](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) Tiny 由14:09售罄变为立即订购，US$2.50/月或$22/年，1C/512MB/10G、1Gbps共享、500GB出向；[历史同型号实测](https://www.pickmyvps.com/app/m/stonehd-nrt-co-tiny) 联通4837、移动CMI回程，去程/晚高峰未核；未验证额外优惠与续费锁价。Mini仍可购。 [云悠官网](https://yunyoo.cc/cart?fid=1&gid=36) C.Lite Basic/Plus由较少变为售罄，挂牌¥32.99/¥64.99月付不变。 |
+
+| 12-27 16:09 | StoneHD 日本 Tiny 再售罄 | [官网](https://stonehd.net/order/forms/) 16:09 确认15:09可购的 Tiny 再售罄，仍 US$2.50/月；Mini 维持 US$4.89/月可订购，未重复记为新补货。云悠 C.Lite 与 C.Std.T 入门档均售罄。 |
 
 ## 建站型 VPS（独立统计）
 
