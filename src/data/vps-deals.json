@@ -487,6 +487,28 @@
     "source": "https://billing.tcscloud.net/index.php?rp=/store/taipei-premium"
   },
   {
+    "id": "666clouds-us-4837-1c1g",
+    "name": "六六云 美国双向4837优化 1核1G",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837"
+    ],
+    "evidence": "厂商标称双向",
+    "route": "联通 AS4837 去程与回程双向优化（商家声明）；机房IP非住宅；实际晚高峰未测",
+    "configuration": "1C/1G/15G；1Gbps / 1TB；1 IPv4",
+    "currency": "CNY",
+    "price": 50,
+    "billingMonths": 1,
+    "priceLabel": "¥50/月（活动码理论¥40/月）",
+    "renewal": "官网称666NY80首购及续费循环8折；实际结算待核",
+    "lastChecked": "2026-12-28",
+    "observedStock": "曾可购",
+    "notes": "12-28 02:10 官网现货，库存不限。官方活动至2027-01-03 23:59，常规产品循环8折，特价专区除外，结算及叠加待核。商品页标注48小时不满意退款；活动期间部分节点计划维护重启。",
+    "source": "https://666clouds.com/shop/232?planSubId=123&selectionRevision=5&cycle=monthly",
+    "routeSource": "https://666clouds.com/announcements/157"
+  },
+  {
     "id": "greencloud-budget-la-2",
     "name": "GreenCloud BudgetKVMLA-2",
     "region": "US",
