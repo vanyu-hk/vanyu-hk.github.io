@@ -143,9 +143,9 @@
     "billingMonths": 1,
     "priceLabel": "¥32.99/月起",
     "renewal": "未确认续费金额；以结算页为准",
-    "lastChecked": "2026-12-25",
-    "observedStock": "曾可购",
-    "notes": "12-24 00:16 第三方记录补货；01:08 官网显示库存较少；历史首发码67理论¥26.39/月循环，当前有效性未知；12-25 16:07 官网直查库存较少，常规月付新购9折公开码 YUNYOO3RD（12-29 23:59止，每人每券一次），理论首付¥29.69，原价不变，续费不适用、实际结算待核；12-25 21:09 官网库存较少，仍为¥32.99/月起",
+    "lastChecked": "2026-12-27",
+    "observedStock": "缺货",
+    "notes": "12-24 00:16 第三方记录补货；01:08 官网显示库存较少；历史首发码67理论¥26.39/月循环，当前有效性未知；12-25 16:07 官网直查库存较少，常规月付新购9折公开码 YUNYOO3RD（12-29 23:59止，每人每券一次），理论首付¥29.69，原价不变，续费不适用、实际结算待核；12-25 21:09 官网库存较少，仍为¥32.99/月起；12-27 15:09 官网确认由14:09库存较少转为售罄，挂牌¥32.99/月起不变",
     "source": "https://yunyoo.cc/cart?fid=1&gid=36"
   },
   {
@@ -413,6 +413,31 @@
     "observedStock": "曾可购",
     "notes": "12-21 检查曾有货20+，当前库存待确认",
     "source": "https://akile.io/zh-cn/vps/japan"
+  },
+  {
+    "id": "stonehd-jp-co-tiny",
+    "name": "StoneHD 日本中国优化 Tiny",
+    "region": "JP",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837",
+      "CMI",
+      "IIJ",
+      "SoftBank"
+    ],
+    "evidence": "同型号历史回程实测",
+    "route": "商家标IIJ/SoftBank/Lumen；历史同型号广东回程联通4837、移动CMI，去程及当前晚高峰未核",
+    "configuration": "1C/512MB/10G SSD；1Gbps共享 / 500GB出向；独立IPv4+IPv6",
+    "currency": "USD",
+    "price": 2.5,
+    "billingMonths": 1,
+    "priceLabel": "US$2.50/月（另年付 $22）",
+    "renewal": "未确认续费锁价；以结算页为准",
+    "lastChecked": "2026-12-27",
+    "observedStock": "曾可购",
+    "notes": "12-27 14:09 官网显示售罄；15:09 官网页面重新显示立即订购，仍 US$2.50/月，季付$6.50、半年$11.90、年付$22；未确认新客码、续费锁价或实际结算；500GB耗尽限速5Mbps",
+    "source": "https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4",
+    "routeSource": "https://www.pickmyvps.com/app/m/stonehd-nrt-co-tiny"
   },
   {
     "id": "stonehd-jp-co-mini",
