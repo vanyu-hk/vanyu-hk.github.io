@@ -415,6 +415,31 @@
     "source": "https://akile.io/zh-cn/vps/japan"
   },
   {
+    "id": "stonehd-jp-co-mini",
+    "name": "StoneHD 日本中国优化 Mini",
+    "region": "JP",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837",
+      "CMI",
+      "IIJ",
+      "SoftBank"
+    ],
+    "evidence": "同型号历史回程实测",
+    "route": "商家标 IIJ/SoftBank/Lumen；2026-09 历史同型号回程实测联通4837、移动CMI，31省均值95/99ms；去程及当前晚高峰未核",
+    "configuration": "1C/1G/20G SSD；2Gbps共享 / 1TB出向；独立IPv4+IPv6",
+    "currency": "USD",
+    "price": 4.89,
+    "billingMonths": 1,
+    "priceLabel": "US$4.89/月（另年付 $48.90）",
+    "renewal": "未确认续费锁价；以结算页为准",
+    "lastChecked": "2026-12-27",
+    "observedStock": "曾可购",
+    "notes": "12-27 13:09 官网页面售罄（US$3.50/月）；14:09 显示立即订购、US$4.89/月或$48.90/年（涨价）；季付$13.90、半年$26.50，未核实新客优惠或循环码、续费锁价和实际结算；流量耗尽限速5Mbps",
+    "source": "https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4",
+    "routeSource": "https://mjjit.com/review/945172/"
+  },
+  {
     "id": "tcscloud-tpe-p-lite",
     "name": "TCSCloud TPE-P Lite",
     "region": "TW",
