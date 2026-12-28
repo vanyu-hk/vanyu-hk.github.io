@@ -38,7 +38,7 @@ gdocs readonly read "<DOC_ID>"
 
 Before drafting any public Markdown, verify every item against `AGENTS.md`:
 
-- **Private content gate**: Strip or reject real server IPs, tokens, credentials, subscription URLs, company-confidential remarks, private personal plans, and raw Google Doc IDs/URLs. If the entire document is private/personal, **do not publish to the public blog**—stop, report why, and offer the private notes repo or ask the user.
+- **Private content gate**: Strip or reject real server IPs, tokens, credentials, subscription URLs, company-confidential remarks, private personal plans, and raw Google Doc/Drive IDs or URLs. Because this repository is **public**, never put Google Doc IDs, Drive folder IDs, or `docs.google.com` / `drive.google.com` links into Markdown files, commit messages, PR titles, or PR bodies (only share clickable Docs/Drive links in private chat replies). If an entire document is private/personal, **do not publish or open a PR**—stop, report why, and suggest the private notes repo or ask the user.
 - **Factuality gate**: Never fabricate personal experiences, exam scores, benchmarks, or test runs. Calibrate stale technical claims against the actual repository state when referencing this blog.
 
 ## 4. Summarize & Polish ("去汇总化" Editorial Pass)
@@ -76,23 +76,25 @@ draft: false
 - When updating an already-published post, keep its original `pubDate` and `publishedAt` unchanged and set `updatedDate` instead.
 - Add a brief closing scope note stating the curation date and verification boundary.
 
-## 6. Build Gate, Commit & Live Verification
+## 6. Build Gate, Publish Mode & Verification
 
 1. Run the mandatory local verification gate and a privacy scan on new/changed post files:
    ```bash
    npm run build && node scripts/check-pages.mjs
-   rg -n "docs\.google\.com|1[A-Za-z0-9_-]{25,}|IMMI|机密" src/content/blog/<kebab-case>.md || echo "Clean"
+   rg -n "docs\.google\.com|drive\.google\.com|1[A-Za-z0-9_-]{25,}|IMMI|机密" src/content/blog/<kebab-case>.md || echo "Clean"
    ```
-2. Stage only the intended file(s), commit to `main` (or open a PR if running in review-first automation mode), and push:
-   - **Never create a Git tag** for routine article syncs.
-   - If `origin/main` moved while working, run `git pull --rebase origin main` and re-run `npm run build && node scripts/check-pages.mjs` before pushing.
-3. Verify live deployment:
-   - Watch `Deploy Astro Blog to GitHub Pages` (`gh run list --workflow=deploy.yml --limit 5` → `gh run watch <run-id> --exit-status`).
-   - Fetch each live URL (`https://vanyu-hk.github.io/posts/<slug>/`) and confirm `HTTP 200` and expected `<title>`.
+2. Publish according to the requested mode (**never create a Git tag** for routine article syncs):
+   - **PR review mode (default for scheduled automation)**:
+     - Check open PRs (`gh pr list --state open`) to avoid duplicating an already-pending post.
+     - Create branch `docs/gdocs-sync-YYYYMMDD` from `main`, commit only intended files, push to `origin`, and open a PR to `main` via `gh pr create` (keep PR title/body free of Drive/Doc IDs and URLs). Do not auto-merge.
+     - If operating on a Drive whitelist folder (`Blog-Publish` → `Blog-Published`), move each processed doc to `Blog-Published` via `gdrive mutate mv <DOC_ID> <ARCHIVE_FOLDER_ID>` after the PR is created so future runs do not duplicate PRs.
+   - **Direct publish mode (when user explicitly asks to publish directly)**:
+     - Commit only intended files to `main` and push to `origin main` (if remote moved, `git pull --rebase origin main` and re-run `npm run build && node scripts/check-pages.mjs` first).
+     - Watch `Deploy Astro Blog to GitHub Pages` (`gh run list --workflow=deploy.yml --limit 5` → `gh run watch <run-id> --exit-status`), then fetch each live URL (`https://vanyu-hk.github.io/posts/<slug>/`) to confirm `HTTP 200` and expected `<title>`.
 
 ## 7. Report Back
 
 Always include:
 1. Clickable Google Docs UI link(s) (`https://docs.google.com/document/d/<DOC_ID>/edit`) and concise source summary.
 2. Key editorial polish and privacy/factuality adjustments made.
-3. Local file path(s), live blog URL(s), commit hash, and exact build/Actions/HTTP 200 verification evidence (plus any skipped private docs).
+3. Local file path(s), PR link (in PR mode) or live blog URL(s) (in direct mode), commit hash, Drive archive move status (if applicable), and exact build/check/deploy evidence (plus any skipped private docs).
