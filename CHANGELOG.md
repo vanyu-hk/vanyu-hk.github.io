@@ -1,5 +1,11 @@
 # 项目修改说明
 
+## 2026-12-28 · Google Docs 同步博客项目级技能（`gdocs-to-blog`）
+
+- 新增仓库自建技能 `.agents/skills/gdocs-to-blog/SKILL.md` 并同步更新 `docs/AGENT-SKILLS.md`，固化「拉取仓库 → 发现并完整读取 Google Docs → 隐私与真实性审查 → 总结与去汇总化润色 → Astro Frontmatter/系列映射 → 构建与站内链接门禁 → 推送并验证 GitHub Pages 线上 200」的完整流程。
+- 纯 Markdown 编排，不增加网站依赖、第三方脚本或权限；严格遵循 `AGENTS.md` 隐私红线与日常文章不打 Tag 规则。
+- 验收：`npm run build && node scripts/check-pages.mjs` 全站静态检查通过。
+
 ## 2026-12-25 · 首页去重与归档筛选修复
 
 - 首页保留置顶和按时间倒序的十篇其他新文。首页、专栏总览、单专栏和单标签页的右栏跳过正文区已列出的文章，精选与更新也互相去重。

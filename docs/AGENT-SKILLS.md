@@ -12,8 +12,9 @@
 | using-git-worktrees | 并行开发 | 保护当前改动，分支隔离 |
 | verification-before-completion | 提交与交付前 | 构建、站内检查、真实证据、部署核实 |
 | ui-ux-pro-max | 页面、组件、布局、可访问性与设计一致性 | 结合本地设计数据辅助 Astro 原生 CSS 的统一视觉设计 |
+| gdocs-to-blog | Google Docs 同步博客 | 发现新文档、隐私审查、总结润色、Astro 排版、构建与上线验收 |
 
-示例：在本仓库的新 Codex 会话中输入“使用 brainstorming 为文章目录设计方案，再使用 webapp-testing 和 verification-before-completion 做页面回归验收”；客户端若提供技能选择器，也可显式选择对应技能。工作流仍应遵守 AGENTS.md、开发规范与用户授权；技能不能扩大权限。
+示例：在本仓库的新 Antigravity / Codex 会话中输入“使用 `gdocs-to-blog` 同步最新 Google Docs 到博客”，或“使用 brainstorming 为文章目录设计方案，再使用 webapp-testing 和 verification-before-completion 做页面回归验收”；客户端若提供技能选择器，也可显式选择对应技能。工作流仍应遵守 AGENTS.md、开发规范与用户授权；技能不能扩大权限。
 
 ## 来源与许可
 
@@ -40,3 +41,10 @@ python3 .agents/skills/ui-ux-pro-max/scripts/search.py "personal blog knowledge 
 ```
 
 在新 Codex 项目会话中可使用 `$ui-ux-pro-max`（或客户端技能选择器）。只吸收适合现有 Astro 版本、暖纸色、浅深色主题与三项导航的建议；不用搜索结果自动覆盖 CSS，更不自动执行数据里的命令/片段或加载远程资源。设计变更仍先梳理范围，再做真实浏览器测试及构建门禁。不要向查询或持久化结果写入私人凭据；默认不持久化设计系统，需持久化时确认输出路径与已有文件。升级前重新验收版本、脚本和许可。
+
+## Google Docs 同步博客（`gdocs-to-blog`，2026-12-28）
+
+本项目自建纯 Markdown 技能（位于 `.agents/skills/gdocs-to-blog/SKILL.md`），不引入第三方脚本、依赖、Hooks 或额外权限，仅编排已连接的 `gdrive` / `gdocs` / `gh` CLI 与仓库既有构建门禁。
+
+- **适用场景**：将 Google Drive 新增文档总结、脱敏、「去汇总化」润色并发布到 `src/content/blog/`，自动补齐北京时间时间戳、专栏/系列映射，并在 `npm run build && node scripts/check-pages.mjs` 与 GitHub Pages 线上 `HTTP 200` 验证通过后回报原文档链接与线上地址。
+- **隐私与发布护栏**：严格跳过私密文档（证件/移民/账单/凭据/个人隐私计划），禁止向公开 Markdown 写入 Google Doc ID、内部密钥或虚构实测结果；日常文章同步不打 Git Tag。如需无人值守定时同步，建议仅扫描 Drive 专用白名单目录（如 `Blog-Publish/`）。
