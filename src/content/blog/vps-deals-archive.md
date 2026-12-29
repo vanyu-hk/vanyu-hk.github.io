@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-29 11:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-29 12:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -241,11 +241,10 @@ draft: false
 | 12-25 12:09 | ServerHost Boxing Day 4GB | [官网](https://serverhost.com/blackfriday/2026/ad.html)明确2C/4G/60G NVMe、US$26.99/年，1Gbps共享不限量，每档计划100台，美东12-26结束或售罄；非实时余量；具体机房、独立IPv4、续费与实际结算未核实。 [退款条款](https://serverhost.com/terms.php)为72小时有条件退款，不能保证所有活动订单可退。 |
 | 12-25 12:09 | NaranjaTech 圣诞 #1/#4 | [商家发布](https://lowendtalk.com/discussion/225515/naranjatech-christmas-2026-flash-sales-thread)分别为Xeon 2C/4G/50G NVMe与EPYC 2C/4G/75G NVMe，均€29/年（未含适用VAT），码 CH26-XEON29、CH26-EPYC29，商家标循环价，拟4/16台且库存不在结算自动验证，12-24至12-31，不退款（法定权利除外）；库存待核，不建议抢购未经验证的余量。 |
 | 12-25 12:09 | IronHosting 冬季折扣线索 | [官网](https://ironhosting.net/vps/)直接查到标准2C/4G/40G NVMe、1Gbps/4TB、独立IPv4，洛杉矶称有货，阿什本缺货；挂牌US$4.99/月或US$44.91/年。早期商家论坛 Winter_40 与搜索缓存 Winter_Sale30 不能当作当前有效码，实时官网未见活动横幅；不计入已证实优惠。 |
-
 | 12-26 12:09 | EnderHost 圣诞建站价（库存待核线索） | [商家12-25公告](https://lowendtalk.com/discussion/225555/christmas-sale-enderhost-ny-kvm-vps-4gb-29-38-yr-59-2-off-recurring-free-offsite-backups)发布纽约州布法罗 2C/4G/40GB NVMe、1Gbps/2TB、独立IPv4、普通国际线路；原价US$6/月，年付基础价US$61.20，码 LETCHRISTMAS26 再减52%，标US$29.38/年循环、含每日异地备份（税费待核）。[官网商品目录](https://billing.enderhost.co/index.php?rp=%2Fstore%2Fbudget-vps-hosting)列对应配置与购买入口，但纽约机房余量、优惠最终结算及实际备份交付均未核实；限量售完即止、未公布准确截止。依据[条款](https://enderhost.co/terms-of-service)，退款按下单起72小时有条件申请、续费不退款；超额流量US$10/TB或停机至下周期，备份非保证，仍需自行备份。不计入结构化已确认库存或优惠数。 |
-
 | 12-27 00:09 | Server44（原 VPSNerds）圣诞建站价，风险及库存待核线索 | [官方专场](https://server44.com/christmas-specials/)现列 Turbo 2C/4G/80GB SSD、US$21/年，Inferno 2C/4G/100GB NVMe、US$26/年，Comet 3C/8G/256GB NVMe、US$30/年，均7TB/月、标循环同价，至2027-01-02或售完；[云服务器说明](https://server44.com/cloud-servers/cloud-packages/)称KVM、独立IPv4、共享端口（速率无保证），具体部署区/余量和实际结算未核。当前[FAQ](https://server44.com/faq/)年付限Wise或数字货币，[服务条款](https://server44.com/legal/terms-of-service/)退款仅开通后30分钟；旧活动帖曾写6小时，按当前官方条款为准。[社区用户反馈](https://lowendtalk.com/discussion/224968/vpsnerds-refunded-my-order-instead-of-moving-it-to-another-location)有付款后选定机房未能交付的个案；品牌及条款刚调整，实际服务稳定性和库存尚待验证，不建议仅因低价年付。本条不计入结构化已确认库存或优惠数。 |
 | 12-29 00:09 | ServerHost 元旦专场（同 SKU 活动更新） | [官方专场](https://serverhost.com/blackfriday/2026/ad.html) 从 Boxing Day 改为 2027 元旦，4GB Linux KVM 仍2C/4G/60GB NVMe、US$26.99/年、1Gbps共享不限量；链接内码 BOX4GBLX，标截至美东2027-01-01 23:59（北京时间01-02 12:59），每档限100，非实时库存。倒计时页面静态为0，实际库存、适用机房、结算及续费未验证，不作为确认可购买的新库存；保留原 SKU 统计。 |
+| 12-29 12:09 | ColoCrossing 黑五4GB闪购，旧活动现挂牌、库存待核 | [官方特价区](https://cloud.colocrossing.com/index.php?rp=%2Fstore%2Fspecials) 仍列 FLASH OFFER - Black Friday 4GB RAM VPS (2026)，3C/4G/30GB SSD、1Gbps/10TB、独立IPv4，US$24.99/年；[商家11-27公告](https://lowendtalk.com/discussion/223844/black-friday-offers-are-live-dedicated-servers-from-just-20-m-cloud-vps-from-just-17-99-yr/p2) 为原黑五闪购，并非新元旦优惠。目录有购买入口但无明确剩余数量，机房、续费及结算待核；30GB低于40GB参考值，[官方退款说明](https://cloud.colocrossing.com/index.php?rp=%2Fknowledgebase%2F1%2FDo-you-offer-refunds.html) 明确云VPS不退款。暂不作为已确认现货或结构化优惠数。GreenCloud Phoenix 2C/4G/35GB US$25/年第三方记录10:44短暂补货，12:09[官网](https://greencloudvps.com/billing/store/budget-kvm-sale)显示0台，未核实该批实际可购；LA/东京两线路的4GB档仍0台。 |
 
 ## 如何阅读和维护本档案
 
