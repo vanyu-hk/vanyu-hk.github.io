@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-29 12:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-29 16:10（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -207,6 +207,7 @@ draft: false
 | 12-29 02:09 | 云悠 C.Lite Basic 再补货 | [官网](https://yunyoo.cc/cart?fid=1&gid=36) 确认由售罄再次转为库存较少，¥32.99/月起；2C/1G/20G、500Mbps/2TB双向；商家标称4837回程，去程与晚高峰未核。周年券 YUNYOO3RD 理论首付¥29.69，仅新购常规月付、每人每券一次，12-29 23:59截止，续费不适用、结算待核。[第三方时间线](https://vpsding.com/restock/)记录01:22补货，同期4837ISP Mini与日本东京 Basic 闪回后约5分钟售罄，未验证当时可购。DediOne $29.99年付、StoneHD日本Tiny/Mini仍缺货；ZoroCloud第三方补货未获实时官网确认。 |
 | 12-29 04:09 | 云悠 C.Lite Basic 再售罄 | [官网](https://yunyoo.cc/cart?fid=1&gid=36) 确认由库存较少转售罄，挂牌¥32.99/月起未变；03:09 同批仍少量可购。[第三方时间线](https://vpsding.com/restock/)记录01:22补货、约2.2小时后售罄，精确时间未核。4837ISP Basic 同批少量、其余重点低价档及StoneHD日本Tiny/Mini仍缺货；DediOne 官网超时，不能确认当前库存。 |
 | 12-29 11:09 | 云悠 4837ISP Basic 售罄；StoneHD 美国 VIP Tiny 基线补录 | [云悠官网](https://yunyoo.cc/cart?fid=5&gid=24) Basic 由少量库存转为售罄，挂牌¥33.99/月起不变；10:09仍少量可购。[StoneHD官网](https://stonehd.net/order/forms/) 美国 VIP Tiny 显示可订，US$20年付，1C/512MB/5G SSD、1Gbps共享/1TB，标称三网4837；曾于12-19观察可购，未核实新批、具体去回程、晚高峰、额外优惠、续费及实际结算，作为常规观察款补入基线。日本Tiny/Mini仍售罄；DediOne官网维护，库存无法确认。 |
+| 12-29 16:10 | NovixLink LAX-CUII Lite、PPFlight SCRAP S 候选（待核实） | [NovixLink 官方产品页](https://novixlink.com/store/idcipvps/) 的公开索引显示 CAD 6.99/月（1C/768MB/10GB RAID10 SSD、200Mbps、500GB双向、独享机房IPv4），商家标联通9929、移动CMIN2双向、电信去程BGP回程9929；页面索引售罄，直接访问受限，第三方13:25补货线索未证实；[退款规则](https://novixlink.com/knowledgebase/79/) 24小时内且流量≤10GB等条件。 [PPFlight 官方目录](https://www.ppflight.com/buy?locale=zh_CN) 的公开索引显示 US$3.68/月（1C/1G/20GiB NVMe、1Gbps端口、1500GB单向、IPv4，超量128kbps），商家标联通去程4837→HE、回程HE→4837，其他运营商非该优化；第三方15:17补货记录，但实时访问受验证限制，不能确认当前可买。两款均未确认适用新优惠、续费或当前批次晚高峰实测；仅作为观察线索，不计入已确认现货及结构化套餐统计。 |
 
 ## 建站型 VPS（独立统计）
 
