@@ -577,6 +577,29 @@
     "routeSource": "https://vpsding.com/bench/666clouds-us-lax-4837-isp-199/"
   },
   {
+    "id": "vps-taxi-la-premium-1g",
+    "name": "VPS.Taxi LA Premium LA 1G",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "9929",
+      "CMIN2"
+    ],
+    "evidence": "厂商公布双向路由，独立实测待核",
+    "route": "联通去回程9929、移动去回程CMIN2；电信去程163、回程9929；晚高峰未核",
+    "configuration": "1C/1G/15G SSD；500Mbps / 1TB双向；1 IPv4、IPv6 /64",
+    "currency": "USD",
+    "price": 5,
+    "billingMonths": 1,
+    "priceLabel": "US$5/月（未含适用税费）",
+    "renewal": "未确认续费锁价；以结算页为准",
+    "lastChecked": "2026-12-31",
+    "observedStock": "缺货",
+    "notes": "12-31 00:08轮次官网显示1台，00:09复查售罄；未确认新客码或折扣，月流量耗尽限1Mbps。官方7天首单退款有条件（≤50GB且不超过配额20%、平均CPU≤20%等）；路由可变化，晚高峰未核。",
+    "source": "https://my.vps.taxi/order/main/packages/vps/?group_id=4",
+    "routeSource": "https://vps.taxi/los-angeles/"
+  },
+  {
     "id": "greencloud-budget-la-2",
     "name": "GreenCloud BudgetKVMLA-2",
     "region": "US",
@@ -827,5 +850,26 @@
     "billingMonths": 12,
     "lastChecked": "2026-12-25",
     "observedStock": "待确认"
+  },
+  {
+    "id": "greencloud-budgetkvmaz-3",
+    "name": "GreenCloud BudgetKVMAZ-3",
+    "region": "US",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通线路"
+    ],
+    "evidence": "官网规格；无大陆优化承诺",
+    "route": "美国凤凰城普通国际线路",
+    "configuration": "4C/8G/60G SSD RAID-10；10Gbps / 8TB；1 IPv4、IPv6 /64",
+    "currency": "USD",
+    "price": 45,
+    "billingMonths": 12,
+    "priceLabel": "US$45/年",
+    "renewal": "未确认续费锁价",
+    "lastChecked": "2026-12-31",
+    "observedStock": "曾可购",
+    "notes": "12-31 00:09轮次官网1台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。",
+    "source": "https://greencloudvps.com/billing/store/budget-kvm-sale"
   }
 ]

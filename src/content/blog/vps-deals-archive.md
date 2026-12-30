@@ -3,19 +3,19 @@ title: "优化线路 VPS 价格与优惠历史档案（持续更新）"
 description: "按美国、日本、台湾及运营商线路归档 VPS 报价、优惠码、续费与补货记录，区分官方信息、实测和未证实线索。"
 pubDate: "2026-12-23"
 publishedAt: "2026-12-23T11:54:18+08:00"
-updatedDate: "2026-12-30"
+updatedDate: "2026-12-31"
 tags: ["VPS", "价格追踪", "优惠码", "9929", "4837", "CMIN2"]
 category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-30 21:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-31 00:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
 ## 概览
 
-当前归档 26 个独立套餐，其中美国 21、日本 4、台湾 1。另列 4 条尚未核实适用性的折扣线索与 1 项官方预售活动（售价及当前可购状态未核）。26 个套餐中，4 个具有单独的官方活动或特价名称（NoSLA 冬特惠、DediOne Special、云悠三周年限定、六六云美西NTT年付特价），其余 22 个为常规报价或观察对象；云悠三周年活动已开售，官方公开9折新购券 YUNYOO3RD；US8限量款及 C.Std.T Basic/Plus/Pro 截至12-27 09:09仍售罄；C.Lite Mini 12-28 03:09 官网重新可购、08:09 再次售罄；StoneHD 日本 Mini 12-27 14:09 官网页面重新可订购，挂牌由 US$3.50/月涨至 US$4.89/月；15:09 StoneHD 日本 Tiny 官网重新可订购，16:09 再度售罄；C.Lite Basic 和 4837ISP Mini 12-28 00:09 官网重新可购（分别库存较少、充足），4837ISP Mini 12:09 再次售罄，C.Lite Basic 13:09 再次售罄；14:09 4837ISP Mini 与 C.Std.T Plus 再次少量可购、15:12 两款均再售罄；17:09 4837ISP Mini 再补货且库存充足、19:09 再售罄、20:09 再补货；12-28 六六云官网核实美国双向4837常规款现货及元旦循环8折活动，理论¥40/月；20:10 三网CN2 GIA 1C1G补货16台，理论¥44/月循环，同规格10月晚高峰有历史实测；实际结算待核；21:09–21:10 官网确认云悠 4837ISP Mini、六六云三网 CN2 GIA 1C1G、StoneHD 日本 Mini 均再次售罄；22:09 云悠 C.Lite Basic 再补货；12-29 00:09 再次售罄，02:09 官网再次少量可购、04:09 再次售罄；11:09 4837ISP Basic 确认售罄，并补录此前已观察的 StoneHD 美国 VIP Tiny 常规年付 US$20 基线（官网可选，未证实新批次）。12-30 00:09 云悠 C.Lite Mini 再次少量可购（¥17.99/月起）；三周年限量活动与新购9折券已于12-29 23:59结束。12-30 01:09 官网确认 C.Lite Mini 再次售罄，4837ISP Basic 再补货少量（¥33.99/月起）。12-30 02:09 云悠 C.Std.T Basic 再次少量可购（¥19.99/月起），4837ISP Basic 再次售罄。12-30 03:09 官网确认 C.Std.T Basic 再次售罄；14:09 云悠 4837ISP Mini 再次少量可购（¥24.99/月起），15:09 官网再次确认售罄；18:11 官网再次少量可购，挂牌不变；19:09 官网确认再次售罄。12-30 21:09 补录六六云美西 NTT ¥199/年同价续费活动及当日午间回程实测，官方索引缺货、直接访问受限，实时库存待确认。这里的统计只覆盖本档案，不是全网库存总量。
+当前归档 27 个独立套餐，其中美国 22、日本 4、台湾 1。另列 4 条尚未核实适用性的折扣线索与 1 项官方预售活动（售价及当前可购状态未核）。27 个套餐中，4 个具有单独的官方活动或特价名称（NoSLA 冬特惠、DediOne Special、云悠三周年限定、六六云美西NTT年付特价），其余 23 个为常规报价或观察对象；云悠三周年活动已开售，官方公开9折新购券 YUNYOO3RD；US8限量款及 C.Std.T Basic/Plus/Pro 截至12-27 09:09仍售罄；C.Lite Mini 12-28 03:09 官网重新可购、08:09 再次售罄；StoneHD 日本 Mini 12-27 14:09 官网页面重新可订购，挂牌由 US$3.50/月涨至 US$4.89/月；15:09 StoneHD 日本 Tiny 官网重新可订购，16:09 再度售罄；C.Lite Basic 和 4837ISP Mini 12-28 00:09 官网重新可购（分别库存较少、充足），4837ISP Mini 12:09 再次售罄，C.Lite Basic 13:09 再次售罄；14:09 4837ISP Mini 与 C.Std.T Plus 再次少量可购、15:12 两款均再售罄；17:09 4837ISP Mini 再补货且库存充足、19:09 再售罄、20:09 再补货；12-28 六六云官网核实美国双向4837常规款现货及元旦循环8折活动，理论¥40/月；20:10 三网CN2 GIA 1C1G补货16台，理论¥44/月循环，同规格10月晚高峰有历史实测；实际结算待核；21:09–21:10 官网确认云悠 4837ISP Mini、六六云三网 CN2 GIA 1C1G、StoneHD 日本 Mini 均再次售罄；22:09 云悠 C.Lite Basic 再补货；12-29 00:09 再次售罄，02:09 官网再次少量可购、04:09 再次售罄；11:09 4837ISP Basic 确认售罄，并补录此前已观察的 StoneHD 美国 VIP Tiny 常规年付 US$20 基线（官网可选，未证实新批次）。12-30 00:09 云悠 C.Lite Mini 再次少量可购（¥17.99/月起）；三周年限量活动与新购9折券已于12-29 23:59结束。12-30 01:09 官网确认 C.Lite Mini 再次售罄，4837ISP Basic 再补货少量（¥33.99/月起）。12-30 02:09 云悠 C.Std.T Basic 再次少量可购（¥19.99/月起），4837ISP Basic 再次售罄。12-30 03:09 官网确认 C.Std.T Basic 再次售罄；14:09 云悠 4837ISP Mini 再次少量可购（¥24.99/月起），15:09 官网再次确认售罄；18:11 官网再次少量可购，挂牌不变；19:09 官网确认再次售罄。12-30 21:09 补录六六云美西 NTT ¥199/年同价续费活动及当日午间回程实测，官方索引缺货、直接访问受限，实时库存待确认。12-31 00:09 新增 VPS.Taxi LA Premium LA 1G 常规月付基线：官网先见1台，复查已售罄。这里的统计只覆盖本档案，不是全网库存总量。
 
 选择时要看真正支付的金额、带宽、流量计费方式、去程与回程，而非只看广告上的“月均价”或“三网优化”。
 
@@ -48,6 +48,8 @@ draft: false
 | [六六云 美国原生IP三网CN2 GIA大带宽 1核1G](https://666clouds.com/shop/193?cycle=monthly&planSubId=59&selectionRevision=6) | ¥55/月；活动码理论¥44/月 | 1C/1G/15G；200Mbps / 820GB；1 IPv4 | [同规格10月晚高峰实测](https://mjjit.com/review/977211/) 联通去程9929、移动去程CMIN2，三网回程CN2 GIA；联通/移动回程均值164/174ms；非当前IP与时间保证 | 12-28 20:10 官网页面16台，48小时不满意退款；666NY80 常规产品循环8折，2027-01-03 23:59止，结算待核。新IP段不保证ISP属性；12-28 21:10 该1核1G配置官网再次缺货，¥55/月不变 |
 | [StoneHD 美国中国优化 VIP Tiny](https://stonehd.net/order/forms/) | US$20/年（仅年付） | 1C/512MB/5G SSD；1Gbps共享 / 1TB；IPv4+IPv6 | 官方标三网4837；具体去回程与当前晚高峰未核 | 12-19 已观察可订；12-29 11:09 官网显示立即订购，常规价不变，尚无证据证明新补货批次；耗尽后限速5Mbps，换IPv4收费US$6；未核实新客券、实际结算或续费锁价 |
 | [六六云 美国年付特价 - 美西NTT线路](https://666clouds.com/shop/225) | ¥199/年（须年付；续费同价） | 1C/1G/15G；1Gbps / 800GB；1 IP | [12-30 同批次午间实测](https://vpsding.com/bench/666clouds-us-lax-4837-isp-199/) 三网IPv4/UDP回程 NTT→4837，浙江联通常规163ms、0%丢包；去程路由和晚高峰待核 | 12-30 21:09 官方商品索引显示暂时缺货，本批限166台，不叠加优惠码、不适用48小时无理由退款；直接请求403，实时库存待确认；午间结果不代表晚高峰或全部IP |
+
+| [VPS.Taxi LA Premium LA 1G](https://my.vps.taxi/order/main/packages/vps/?group_id=4) | US$5/月（未含适用税费） | 1C/1G/15G SSD；500Mbps / 1TB双向；1 IPv4、IPv6 /64 | 联通去回程9929、移动去回程CMIN2；电信去程163、回程9929；晚高峰未核（商家公布，独立验证待核） | 12-31 00:08轮次官网显示1台，00:09复查售罄；未确认新客码或折扣，月流量耗尽限1Mbps。官方7天首单退款有条件（≤50GB且不超过配额20%、平均CPU≤20%等）；路由可变化，晚高峰未核。 [退款条款](https://vps.taxi/legal/refund/) |
 
 ### 日本与台湾
 
@@ -224,9 +226,11 @@ draft: false
 | 12-30 19:09 | 云悠 4837ISP Mini 再次售罄 | [官网](https://yunyoo.cc/cart?fid=5&gid=24) 确认售罄，¥24.99/月起不变；[第三方时间线](https://vpsding.com/restock/) 记录18:16补货约10分钟后售罄及18:56 C.Std.T Basic补货约5分钟后售罄，后者当前官网仍售罄，未确认该批可购。 |
 | 12-30 21:09 | 六六云美西 NTT ¥199/年实测证据补录 | [官方商品页](https://666clouds.com/shop/225) 索引明确年付199元、续费同价、本批166台、暂时缺货；直接访问403，不视为实时库存核验。[当日午间实测](https://vpsding.com/bench/666clouds-us-lax-4837-isp-199/) 显示三网IPv4/UDP回程 NTT→4837，联通大包30/31省无重传，浙江联通常规163ms、0%丢包；移动部分省份大包重传7%–13%，去程及晚高峰吞吐未证实。特价不叠加券、无48小时无理由退款。 |
 
+| 12-31 00:09 | VPS.Taxi 洛杉矶 Premium LA 1G 短暂可购后售罄 | [官方商店](https://my.vps.taxi/order/main/packages/vps/?group_id=4) 首次直查1台、复查售罄，US$5/月，商家公布联通9929、移动CMIN2双向路由，电信去程163/回程9929；1C/1G/15GB、500Mbps/1TB双向，实际晚高峰和折扣未核。 [退款条款](https://vps.taxi/legal/refund/) 有条件7天首单退款；不视为当前可购。 |
+
 ## 建站型 VPS（独立统计）
 
-建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。2026-12-23 12:33（北京时间）建立6款基线；12-24 新增3款公开圣诞活动报价，12-25 新增3款圣诞公开报价，共12个独立 SKU，不计入上方25个优化线路套餐统计（含3款实时库存待确认）。其中 GreenCloud 三款仍缺货，Servitro 折扣与工单升级规则有商家公开确认、库存数量和实际结算待核实；CloudCone 两款为官方报价，具体部署区库存待核实。
+建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。2026-12-23 12:33（北京时间）建立6款基线；12-24 新增3款公开圣诞活动报价，12-25 新增3款圣诞公开报价，12-31新增凤凰城8GB对比档，共13个独立 SKU，不计入上方27个优化线路套餐统计（含3款实时库存待确认）。其中 GreenCloud 三款仍缺货，Servitro 折扣与工单升级规则有商家公开确认、库存数量和实际结算待核实；CloudCone 两款为官方报价，具体部署区库存待核实。
 
 | 商家 / 套餐 | 地区 / 线路 | 配置；带宽 / 月流量 | 实付挂牌价 | 库存、优惠与限制 |
 | --- | --- | --- | --- | --- |
@@ -242,6 +246,8 @@ draft: false
 | [ServerHost Boxing Day 4 GB Linux KVM](https://serverhost.com/blackfriday/2026/ad.html) | 多机房，普通国际，具体可选地区待核 | 2C/4G/60G NVMe；1Gbps 共享不限量；具体机房与IPv4待核 | US$26.99/年 | 官网Boxing Day专场标每档限量100（并非实时剩余库存），截至美东12-26结束或售完，订单链接自带优惠码；当前可用库存及机房未验证；72小时退款有条款例外；活动页未明确续费同价；实际结算待核；12-29 00:09 官网原活动页换为2027元旦专场，同规格US$26.99/年、订单链接码 BOX4GBLX；标美东2027-01-01 23:59止（北京时间01-02 12:59），每档限100，非实时库存；未核实购买地区、可购余量、结算与续费同价 |
 | [NaranjaTech Christmas #1 Xeon](https://lowendtalk.com/discussion/225515/naranjatech-christmas-2026-flash-sales-thread) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/50G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-XEON29，12-24至12-31，计划限4台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
 | [NaranjaTech Christmas #4 EPYC](https://lowendspirit.com/discussion/11879/naranjatech-christmas-2026-flash-sales) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/75G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-EPYC29，12-24至12-31，计划限16台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
+
+| [GreenCloud BudgetKVMAZ-3](https://greencloudvps.com/billing/store/budget-kvm-sale) | 凤凰城，普通国际 | 4C/8G/60G SSD RAID-10；10Gbps / 8TB；1 IPv4、IPv6 /64 | US$45/年 | 12-31 00:09轮次官网1台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。 |
 
 建站类首次基线：GreenCloud 官方 [Holiday Sale 2026](https://greencloudvps.com/billing/store/holiday-sale-2026) 暂无公开商品，不能据此判断开售时间。
 
@@ -261,6 +267,8 @@ draft: false
 | 12-27 00:09 | Server44（原 VPSNerds）圣诞建站价，风险及库存待核线索 | [官方专场](https://server44.com/christmas-specials/)现列 Turbo 2C/4G/80GB SSD、US$21/年，Inferno 2C/4G/100GB NVMe、US$26/年，Comet 3C/8G/256GB NVMe、US$30/年，均7TB/月、标循环同价，至2027-01-02或售完；[云服务器说明](https://server44.com/cloud-servers/cloud-packages/)称KVM、独立IPv4、共享端口（速率无保证），具体部署区/余量和实际结算未核。当前[FAQ](https://server44.com/faq/)年付限Wise或数字货币，[服务条款](https://server44.com/legal/terms-of-service/)退款仅开通后30分钟；旧活动帖曾写6小时，按当前官方条款为准。[社区用户反馈](https://lowendtalk.com/discussion/224968/vpsnerds-refunded-my-order-instead-of-moving-it-to-another-location)有付款后选定机房未能交付的个案；品牌及条款刚调整，实际服务稳定性和库存尚待验证，不建议仅因低价年付。本条不计入结构化已确认库存或优惠数。 |
 | 12-29 00:09 | ServerHost 元旦专场（同 SKU 活动更新） | [官方专场](https://serverhost.com/blackfriday/2026/ad.html) 从 Boxing Day 改为 2027 元旦，4GB Linux KVM 仍2C/4G/60GB NVMe、US$26.99/年、1Gbps共享不限量；链接内码 BOX4GBLX，标截至美东2027-01-01 23:59（北京时间01-02 12:59），每档限100，非实时库存。倒计时页面静态为0，实际库存、适用机房、结算及续费未验证，不作为确认可购买的新库存；保留原 SKU 统计。 |
 | 12-29 12:09 | ColoCrossing 黑五4GB闪购，旧活动现挂牌、库存待核 | [官方特价区](https://cloud.colocrossing.com/index.php?rp=%2Fstore%2Fspecials) 仍列 FLASH OFFER - Black Friday 4GB RAM VPS (2026)，3C/4G/30GB SSD、1Gbps/10TB、独立IPv4，US$24.99/年；[商家11-27公告](https://lowendtalk.com/discussion/223844/black-friday-offers-are-live-dedicated-servers-from-just-20-m-cloud-vps-from-just-17-99-yr/p2) 为原黑五闪购，并非新元旦优惠。目录有购买入口但无明确剩余数量，机房、续费及结算待核；30GB低于40GB参考值，[官方退款说明](https://cloud.colocrossing.com/index.php?rp=%2Fknowledgebase%2F1%2FDo-you-offer-refunds.html) 明确云VPS不退款。暂不作为已确认现货或结构化优惠数。GreenCloud Phoenix 2C/4G/35GB US$25/年第三方记录10:44短暂补货，12:09[官网](https://greencloudvps.com/billing/store/budget-kvm-sale)显示0台，未核实该批实际可购；LA/东京两线路的4GB档仍0台。 |
+
+| 12-31 00:09 | GreenCloud 凤凰城8GB对比档 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 显示 BudgetKVMAZ-3 1台，US$45/年，4C/8G/60GB SSD、10Gbps/8TB，独立IPv4、不可退款。2C4G预算档 LA、东京及凤凰城仍0台；8GB价格高于建站目标，仅作比较。 |
 
 ## 如何阅读和维护本档案
 
