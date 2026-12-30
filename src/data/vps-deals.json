@@ -231,10 +231,10 @@
     "price": 60.99,
     "billingMonths": 12,
     "priceLabel": "US$60.99/年",
-    "renewal": "未确认续费金额；以结算页为准",
-    "lastChecked": "2026-12-23",
+    "renewal": "2027-03-01后按续费时官网常规价；现存优惠不再适用，已预付周期不变",
+    "lastChecked": "2026-12-31",
     "observedStock": "缺货",
-    "notes": "12-23 11:43 零库存；不套用普通国际产品优惠",
+    "notes": "12-23 11:43 零库存；不套用普通国际产品优惠；12-31 07:09 官网仍0台、US$60.99/年；12-25官方公告明确2027-03-01后洛杉矶中国优化 VPS 续费恢复届时常规价，详见文字档案。",
     "source": "https://bill.hostdare.com/store/premium-china-optimized-nvme-kvm"
   },
   {
