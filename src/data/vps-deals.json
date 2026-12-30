@@ -554,6 +554,29 @@
     "routeSource": "https://mjjit.com/review/977211/"
   },
   {
+    "id": "666clouds-us-ntt-199",
+    "name": "六六云 美国年付特价 - 美西NTT线路",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837",
+      "NTT"
+    ],
+    "evidence": "同批次午间回程实测",
+    "route": "三网IPv4/UDP回程 NTT→联通4837；浙江联通常规163ms、0%丢包；去程路由、晚高峰未证实；移动部分省份大包重传7%–13%",
+    "configuration": "1C/1G/15G；1Gbps / 800GB；1 IP",
+    "currency": "CNY",
+    "price": 199,
+    "billingMonths": 12,
+    "priceLabel": "¥199/年（约¥16.58/月，须年付）",
+    "renewal": "官网明确续费同价；特价不叠加优惠码",
+    "lastChecked": "2026-12-30",
+    "observedStock": "待确认",
+    "notes": "12-30 21:09 官网页面索引显示暂时缺货，本批限量166台；直访403，实时库存待确认。特价不适用48小时无理由退款。同批次11:48–11:51午间实测联通大包30/31省无重传，不保证晚高峰或全部IP。",
+    "source": "https://666clouds.com/shop/225",
+    "routeSource": "https://vpsding.com/bench/666clouds-us-lax-4837-isp-199/"
+  },
+  {
     "id": "greencloud-budget-la-2",
     "name": "GreenCloud BudgetKVMLA-2",
     "region": "US",
