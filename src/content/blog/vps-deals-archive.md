@@ -3,13 +3,13 @@ title: "优化线路 VPS 价格与优惠历史档案（持续更新）"
 description: "按美国、日本、台湾及运营商线路归档 VPS 报价、优惠码、续费与补货记录，区分官方信息、实测和未证实线索。"
 pubDate: "2026-12-23"
 publishedAt: "2026-12-23T11:54:18+08:00"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["VPS", "价格追踪", "优惠码", "9929", "4837", "CMIN2"]
 category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-31 18:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2027-01-01 00:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -244,6 +244,7 @@ draft: false
 | 12-31 13:09 | GreenCloud 凤凰城4GB与8GB再售罄 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 确认 BudgetKVMAZ-2 与 BudgetKVMAZ-3 均0台，原价分别US$25/年、US$45/年；不再视作可购库存。跟踪站显示4GB本批持续约1.5小时，仅作历史参考。 |
 | 12-31 17:09 | GreenCloud 凤凰城4GB与8GB再次补货 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 两次核实 BudgetKVMAZ-2 1台、BudgetKVMAZ-3 10台，仍为US$25/年、US$45/年；跟踪站16:31记录新批次。普通国际线路、不可退款，续费锁价和额外优惠未确认。 |
 | 12-31 18:09 | GreenCloud 凤凰城4GB再次售罄 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) BudgetKVMAZ-2 再次0台，US$25/年；BudgetKVMAZ-3 仍有9台，US$45/年。跟踪站显示4GB本批约39分钟，仅作历史参考。 |
+| 01-01 00:09 | ServerHost 跨年夜 Ryzen/i9 4GB 闪购线索 | [商家跨年公告](https://lowendtalk.com/discussion/223853/serverhost-black-friday-7-yr-linux-vps-19-99-yr-ryzen-i9-1000-in-prizes/p46)新报2C/4G/100GB NVMe、1Gbps共享不限量、US$39.99/年，码 NYE4GBRYZ（每档计划100台，并非实时余量），相比[官方元旦专场](https://serverhost.com/blackfriday/2026/ad.html)同配置US$41.99/年低US$2；原2C/4G/60GB Xeon US$26.99/年仍在公开页面。独立IPv4、部署地、实际可用库存、闪购截止及续费同价未核，直接访问订购目录返回403；按[退款条款](https://serverhost.com/terms.php)须满足72小时有条件规则，不保证活动单可退。此款高于低价年付参考，仅留高性能比较线索，不计入结构化确认记录。 |
 
 ## 如何阅读和维护本档案
 
