@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2026-12-31 17:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2026-12-31 18:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -219,7 +219,7 @@ draft: false
 | [NaranjaTech Christmas #1 Xeon](https://lowendtalk.com/discussion/225515/naranjatech-christmas-2026-flash-sales-thread) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/50G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-XEON29，12-24至12-31，计划限4台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
 | [NaranjaTech Christmas #4 EPYC](https://lowendspirit.com/discussion/11879/naranjatech-christmas-2026-flash-sales) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/75G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-EPYC29，12-24至12-31，计划限16台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
 | [GreenCloud BudgetKVMAZ-3](https://greencloudvps.com/billing/store/budget-kvm-sale) | 凤凰城，普通国际 | 4C/8G/60G SSD RAID-10；10Gbps / 8TB；1 IPv4、IPv6 /64 | US$45/年 | 12-31 00:09轮次官网1台、12:09复核仍1台，13:09售罄，17:09重新确认官网10台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。 |
-| [GreenCloud BudgetKVMAZ-2](https://greencloudvps.com/billing/store/budget-kvm-sale) | 凤凰城，普通国际 | 2C/4G/35G SSD RAID-10；10Gbps / 4TB；1 IPv4、IPv6 /64 | US$25/年 | 12-31 12:09两次核实官网3台、13:09再确认0台，17:09重新确认官网1台；E5v4、1次备份/快照，不退款；磁盘略小于40GB参考，无已核实适用新客码，续费锁价未确认。 |
+| [GreenCloud BudgetKVMAZ-2](https://greencloudvps.com/billing/store/budget-kvm-sale) | 凤凰城，普通国际 | 2C/4G/35G SSD RAID-10；10Gbps / 4TB；1 IPv4、IPv6 /64 | US$25/年 | 12-31 12:09两次核实官网3台、13:09再确认0台，17:09重新确认官网1台、18:09再售罄；E5v4、1次备份/快照，不退款；磁盘略小于40GB参考，无已核实适用新客码，续费锁价未确认。 |
 
 建站类首次基线：GreenCloud 官方 [Holiday Sale 2026](https://greencloudvps.com/billing/store/holiday-sale-2026) 暂无公开商品，不能据此判断开售时间。
 
@@ -243,6 +243,7 @@ draft: false
 | 12-31 12:09 | GreenCloud 凤凰城4GB补货 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 两次核实 BudgetKVMAZ-2 3台，实付US$25/年，2C/4G/35GB SSD RAID-10、10Gbps/4TB、独立IPv4及IPv6 /64；E5v4、1次备份/快照，普通线路、不退款，磁盘略小于40GB参考，续费锁价与额外优惠码未确认；LA与东京4GB档仍0台。 |
 | 12-31 13:09 | GreenCloud 凤凰城4GB与8GB再售罄 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 确认 BudgetKVMAZ-2 与 BudgetKVMAZ-3 均0台，原价分别US$25/年、US$45/年；不再视作可购库存。跟踪站显示4GB本批持续约1.5小时，仅作历史参考。 |
 | 12-31 17:09 | GreenCloud 凤凰城4GB与8GB再次补货 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 两次核实 BudgetKVMAZ-2 1台、BudgetKVMAZ-3 10台，仍为US$25/年、US$45/年；跟踪站16:31记录新批次。普通国际线路、不可退款，续费锁价和额外优惠未确认。 |
+| 12-31 18:09 | GreenCloud 凤凰城4GB再次售罄 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) BudgetKVMAZ-2 再次0台，US$25/年；BudgetKVMAZ-3 仍有9台，US$45/年。跟踪站显示4GB本批约39分钟，仅作历史参考。 |
 
 ## 如何阅读和维护本档案
 
