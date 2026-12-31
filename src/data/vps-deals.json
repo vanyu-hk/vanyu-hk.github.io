@@ -868,8 +868,8 @@
     "priceLabel": "US$45/年",
     "renewal": "未确认续费锁价",
     "lastChecked": "2026-12-31",
-    "observedStock": "曾可购",
-    "notes": "12-31 00:09轮次官网1台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。",
+    "observedStock": "缺货",
+    "notes": "12-31 00:09轮次官网1台、12:09复核仍1台，13:09售罄；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。",
     "source": "https://greencloudvps.com/billing/store/budget-kvm-sale"
   },
   {
@@ -889,8 +889,8 @@
     "priceLabel": "US$25/年",
     "renewal": "未确认续费锁价",
     "lastChecked": "2026-12-31",
-    "observedStock": "曾可购",
-    "notes": "12-31 12:09两次核实官网3台；E5v4、1次备份/快照，不退款；磁盘略小于40GB参考，无已核实适用新客码，续费锁价未确认。",
+    "observedStock": "缺货",
+    "notes": "12-31 12:09两次核实官网3台、13:09再确认0台；E5v4、1次备份/快照，不退款；磁盘略小于40GB参考，无已核实适用新客码，续费锁价未确认。",
     "source": "https://greencloudvps.com/billing/store/budget-kvm-sale"
   }
 ]
