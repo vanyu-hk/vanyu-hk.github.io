@@ -871,5 +871,26 @@
     "observedStock": "曾可购",
     "notes": "12-31 00:09轮次官网1台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。",
     "source": "https://greencloudvps.com/billing/store/budget-kvm-sale"
+  },
+  {
+    "id": "greencloud-budgetkvmaz-2",
+    "name": "GreenCloud BudgetKVMAZ-2",
+    "region": "US",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "官网规格；无大陆优化承诺",
+    "route": "美国凤凰城普通国际线路",
+    "configuration": "2C/4G/35G SSD RAID-10；10Gbps / 4TB；1 IPv4、IPv6 /64",
+    "currency": "USD",
+    "price": 25,
+    "billingMonths": 12,
+    "priceLabel": "US$25/年",
+    "renewal": "未确认续费锁价",
+    "lastChecked": "2026-12-31",
+    "observedStock": "曾可购",
+    "notes": "12-31 12:09两次核实官网3台；E5v4、1次备份/快照，不退款；磁盘略小于40GB参考，无已核实适用新客码，续费锁价未确认。",
+    "source": "https://greencloudvps.com/billing/store/budget-kvm-sale"
   }
 ]
