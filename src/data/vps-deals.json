@@ -615,9 +615,9 @@
     "billingMonths": 1,
     "priceLabel": "US$5/月（未含适用税费）",
     "renewal": "未确认续费锁价；以结算页为准",
-    "lastChecked": "2026-12-31",
-    "observedStock": "缺货",
-    "notes": "12-31 00:08轮次官网显示1台，00:09复查售罄；未确认新客码或折扣，月流量耗尽限1Mbps。官方7天首单退款有条件（≤50GB且不超过配额20%、平均CPU≤20%等）；路由可变化，晚高峰未核。",
+    "lastChecked": "2027-01-01",
+    "observedStock": "曾可购",
+    "notes": "12-31 00:08轮次官网显示1台，00:09复查售罄；未确认新客码或折扣，月流量耗尽限1Mbps。官方7天首单退款有条件（≤50GB且不超过配额20%、平均CPU≤20%等）；路由可变化，晚高峰未核。；01-01 19:09 官网两次确认补货11台，US$5/月；官网年付说明为月付10倍（理论US$50/年，实际结算待核），未核实额外优惠或续费锁价；七天首单退款有条件。",
     "source": "https://my.vps.taxi/order/main/packages/vps/?group_id=4",
     "routeSource": "https://vps.taxi/los-angeles/"
   },
@@ -640,8 +640,8 @@
     "priceLabel": "US$20/季（无月付）；$38/半年；$72/年",
     "renewal": "未确认续费金额；以结算页为准",
     "lastChecked": "2027-01-01",
-    "observedStock": "曾可购",
-    "notes": "01-01 18:09 官网两次由缺货转可购；数量、额外优惠、续费锁价、实际结算及晚高峰未核；较高价比较款，Fair Use。",
+    "observedStock": "缺货",
+    "notes": "01-01 18:09 官网两次由缺货转可购；数量、额外优惠、续费锁价、实际结算及晚高峰未核；较高价比较款，Fair Use。；01-01 19:09 官网再次售罄，原价不变；Standard 同批仍可购。",
     "source": "https://clients.zgovps.com/index.php?/cart/los-angeles-amd-optimised-vps/"
   },
   {
