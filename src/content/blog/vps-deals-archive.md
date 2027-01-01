@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2027-01-02 00:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2027-01-02 03:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -221,6 +221,9 @@ draft: false
 | 01-01 21:09 | VPS.Taxi LA Premium LA 1G 再次售罄 | [官网](https://my.vps.taxi/order/main/packages/vps/?group_id=4) 两次确认售罄，US$5/月挂牌不变；19:09 批次结束。DediOne CMIN2/CUII US$29.99/年仍0台，CN 30GB 特价款仍228台。 |
 | 01-01 22:09 | ZGO 洛杉矶 AMD Optimised Standard 再次售罄 | [官网](https://clients.zgovps.com/index.php?/cart/los-angeles-amd-optimised-vps/) 两次确认售罄，US$38/季挂牌不变；Starter 仍售罄。DediOne US$29.99/年仍0台，VPS.Taxi LA 1G 仍售罄。 |
 | 01-01 23:09 | Aiarks 日本 JPP Special 开业优惠现货 | [官网](https://aiarks.io/shop/server?areaId=11&nodeId=28&planId=97&type=traffic)两次显示 Available，实际未用码报价US$1.99/月；[商家开业活动](https://www.nodeseek.com/post-1173296-1)新客循环9折理论US$1.79/月至01-08 23:59（时区未标），结算与叠加未核；1C/512MB/5GB，500Mbps/512GB，独立IPv4+IPv6。[同型号晨间实测](https://mjjit.com/review/1169870/)浙江联通4837回程55ms、移动CMI回程62ms，0%重传；[单独早期测评](https://mjjit.com/review/1164191/)联通重传偏高，去程与当前晚高峰未核。官网标国际多线且IP定位有不一致；[退款条款](https://aiarks.io/refund)特价/用券不退款。仅低成本试用候选。 |
+
+| 01-02 03:09 | FlawlessNode 元旦活动及线路实测线索 | [官网公开价目（搜索索引）](https://www.flawlessnode.com/en_US/pricing/) 列 Plus 新年特殊款 1C/2G/15GB NVMe、1Gbps/2TB出向 US$79/年；BFP 2C/4G/20GB NVMe、4Gbps/4TB出向 US$199/年。依[活动整理](https://stock.pickmyvps.com/deals/479-flawlessnode)，限量年付标续费同价，01-07 23:59北京时间或售完；PLUS2027 首期8折（订单US$110–1100，不含特殊款），PLUS12M 符合条件月付首12个月85折，第13个月恢复原价，每码限40次；[商家原帖](https://t.me/FlawlessNode/77)及实时订购页无法直接核验，库存、码适用及结算未确认。[官方线路说明](https://www.flawlessnode.com/docs/purchasing-and-plan-selection/) Plus 标4837回程、纯IPv4；[第三方同系列实测](https://www.nodeseek.com/post-1173974-1) 晚高峰波动、单线程约50Mbps，不能以闲时带宽推定晚高峰稳定性。高额预付且不符合低价优先，仅保留线索，不作为确认可购。 |
+| 01-02 03:09 | VMISS US.LA.9929.Basic 元旦回程参考 | [01-01 14:44同型号 TQ 样本](https://mjjit.com/review/1173256/) 浙江联通10099→9929、152ms，移动CMIN2、161ms，均0%重传；其它联通省份仍有4837样本，不能推定全网9929；联通/移动单线程回程均值282/244Mbps，仅该时段样本，去程和晚高峰未核。非 TRI Basic 的实测；官网相关目录访问受限，实时库存与优惠未证实，不计入现货。 |
 
 ## 建站型 VPS（独立统计）
 
