@@ -622,6 +622,52 @@
     "routeSource": "https://vps.taxi/los-angeles/"
   },
   {
+    "id": "zgo-la-amd-opt-starter",
+    "name": "ZGO Los Angeles AMD Optimised VPS Starter",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "CN2 GIA",
+      "9929",
+      "CMIN2"
+    ],
+    "evidence": "厂商标称，方向待核",
+    "route": "厂商标GIA、9929、CMIN2；去回程及晚高峰未核",
+    "configuration": "1C/1G/10GB NVMe；200Mbps / 500GB；1 IPv4",
+    "currency": "USD",
+    "price": 20,
+    "billingMonths": 3,
+    "priceLabel": "US$20/季（无月付）；$38/半年；$72/年",
+    "renewal": "未确认续费金额；以结算页为准",
+    "lastChecked": "2027-01-01",
+    "observedStock": "曾可购",
+    "notes": "01-01 18:09 官网两次由缺货转可购；数量、额外优惠、续费锁价、实际结算及晚高峰未核；较高价比较款，Fair Use。",
+    "source": "https://clients.zgovps.com/index.php?/cart/los-angeles-amd-optimised-vps/"
+  },
+  {
+    "id": "zgo-la-amd-opt-standard",
+    "name": "ZGO Los Angeles AMD Optimised VPS Standard",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "CN2 GIA",
+      "9929",
+      "CMIN2"
+    ],
+    "evidence": "厂商标称，方向待核",
+    "route": "厂商标GIA、9929、CMIN2；去回程及晚高峰未核",
+    "configuration": "2C/2G/20GB NVMe；200Mbps / 1TB；1 IPv4",
+    "currency": "USD",
+    "price": 38,
+    "billingMonths": 3,
+    "priceLabel": "US$38/季（无月付）；$72/半年；$132/年",
+    "renewal": "未确认续费金额；以结算页为准",
+    "lastChecked": "2027-01-01",
+    "observedStock": "曾可购",
+    "notes": "01-01 18:09 官网两次由缺货转可购；数量、额外优惠、续费锁价、实际结算及晚高峰未核；较高价比较款，Fair Use。",
+    "source": "https://clients.zgovps.com/index.php?/cart/los-angeles-amd-optimised-vps/"
+  },
+  {
     "id": "greencloud-budget-la-2",
     "name": "GreenCloud BudgetKVMLA-2",
     "region": "US",
