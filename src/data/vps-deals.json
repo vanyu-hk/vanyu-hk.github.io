@@ -981,5 +981,28 @@
     "observedStock": "曾可购",
     "notes": "01-01 12:09 官网两次确认17台；原价€5.99/月、€55.99/年，商家公告 LDNY2027 循环6折至01-06（具体时刻未公布），新老用户均可，实际结算未验证；同价续费为商家声明，长期锁价未确认；无免费备份，退款以消费者法定权利和服务条款为准。",
     "source": "https://manager.elypsecloud.com/store/vps-linux"
+  },
+  {
+    "id": "aiarks-jpp-special",
+    "name": "Aiarks 日本 JPP Special",
+    "region": "JP",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "4837",
+      "CMI"
+    ],
+    "evidence": "同型号第三方回程实测；官网标国际多线",
+    "route": "2026-12-31 晨间实测联通4837、移动CMI回程，浙江55/62ms、0%重传；另有较差早期样本；去程、当前晚高峰未核",
+    "configuration": "1C/512MB/5GB；500Mbps / 512GB；1 IPv4 + 1 IPv6",
+    "currency": "USD",
+    "price": 1.79,
+    "billingMonths": 1,
+    "priceLabel": "US$1.79/月（新客码理论价；原价$1.99）",
+    "renewal": "商家声明新客循环9折，实际结算及长期锁价未核",
+    "lastChecked": "2027-01-01",
+    "observedStock": "曾可购",
+    "notes": "01-01 23:09轮次官网两次显示 Available、月付US$1.99；新商家1月1日正式开业，商家论坛公告新客码 Aiarks-90% 循环9折理论US$1.79/月至01-08 23:59（公告未标时区），实际结算及叠加未核；IP定位有不一致，特价或用码订单不退款，流量超额可能暂停；不建议长期预付。",
+    "source": "https://aiarks.io/shop/server?areaId=11&nodeId=28&planId=97&type=traffic",
+    "routeSource": "https://mjjit.com/review/1169870/"
   }
 ]
