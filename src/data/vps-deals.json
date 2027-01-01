@@ -867,9 +867,9 @@
     "billingMonths": 12,
     "priceLabel": "US$45/年",
     "renewal": "未确认续费锁价",
-    "lastChecked": "2026-12-31",
-    "observedStock": "曾可购",
-    "notes": "12-31 00:09轮次官网1台、12:09复核仍1台，13:09售罄，17:09重新确认官网10台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。",
+    "lastChecked": "2027-01-01",
+    "observedStock": "缺货",
+    "notes": "12-31 00:09轮次官网1台、12:09复核仍1台，13:09售罄，17:09重新确认官网10台；01-01 12:09 官网两次确认再次0台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。",
     "source": "https://greencloudvps.com/billing/store/budget-kvm-sale"
   },
   {
@@ -892,5 +892,26 @@
     "observedStock": "缺货",
     "notes": "12-31 12:09两次核实官网3台、13:09再确认0台，17:09重新确认官网1台、18:09再售罄；E5v4、1次备份/快照，不退款；磁盘略小于40GB参考，无已核实适用新客码，续费锁价未确认。",
     "source": "https://greencloudvps.com/billing/store/budget-kvm-sale"
+  },
+  {
+    "id": "elypsecloud-starter-ny2027",
+    "name": "ElypseCloud Starter",
+    "region": "OTHER",
+    "purpose": "建站",
+    "routeFamilies": [
+      "普通国际"
+    ],
+    "evidence": "官网规格与现货；商家公开折扣，结算未验证",
+    "route": "法国巴黎 Equinix PA6，普通国际，无大陆优化承诺",
+    "configuration": "2C/4G DDR4 ECC/50G SSD；1Gbps共享 / 不限量（公平使用）；1 IPv4、可选1 IPv6",
+    "currency": "EUR",
+    "price": 3.59,
+    "billingMonths": 1,
+    "priceLabel": "€3.59/月（需码；另€33.59/年）",
+    "renewal": "商家声明循环6折，实际结算及长期锁价未确认",
+    "lastChecked": "2027-01-01",
+    "observedStock": "曾可购",
+    "notes": "01-01 12:09 官网两次确认17台；原价€5.99/月、€55.99/年，商家公告 LDNY2027 循环6折至01-06（具体时刻未公布），新老用户均可，实际结算未验证；同价续费为商家声明，长期锁价未确认；无免费备份，退款以消费者法定权利和服务条款为准。",
+    "source": "https://manager.elypsecloud.com/store/vps-linux"
   }
 ]

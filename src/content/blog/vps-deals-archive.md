@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2027-01-01 11:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2027-01-01 12:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -210,7 +210,7 @@ draft: false
 
 ## 建站型 VPS（独立统计）
 
-建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。2026-12-23 12:33（北京时间）建立6款基线；12-24 新增3款公开圣诞活动报价，12-25 新增3款圣诞公开报价，12-31新增凤凰城8GB对比档及4GB补货档，共14个独立 SKU，不计入上方27个优化线路套餐统计（含3款实时库存待确认）。其中 GreenCloud 洛杉矶、东京两线路三款4GB档仍缺货；凤凰城4GB档12-31 12:09两次核实官网3台，13:09再确认售罄（8GB对比档亦售罄）；Servitro 折扣与工单升级规则有商家公开确认、库存数量和实际结算待核实；CloudCone 两款为官方报价，具体部署区库存待核实。
+建站机关注稳定性、CPU、内存、SSD、独立公网地址及续费，不必为中国大陆精品线路溢价。2026-12-23 12:33（北京时间）建立6款基线；12-24 新增3款公开圣诞活动报价，12-25 新增3款圣诞公开报价，12-31新增凤凰城8GB对比档及4GB补货档，01-01新增法国巴黎 ElypseCloud Starter 元旦循环折扣，共15个独立 SKU，不计入上方27个优化线路套餐统计（含3款实时库存待确认）。其中 GreenCloud 洛杉矶、东京两线路三款4GB档仍缺货；凤凰城4GB档12-31 12:09两次核实官网3台，13:09再确认售罄（8GB对比档亦售罄）；Servitro 折扣与工单升级规则有商家公开确认、库存数量和实际结算待核实；CloudCone 两款为官方报价，具体部署区库存待核实。01-01 12:09 GreenCloud 凤凰城8GB对比档再次售罄，ElypseCloud Starter 官网两次显示17台可购；月付€3.59或年付€33.59为商家公开的循环折后价，实际结算未验证。
 
 | 商家 / 套餐 | 地区 / 线路 | 配置；带宽 / 月流量 | 实付挂牌价 | 库存、优惠与限制 |
 | --- | --- | --- | --- | --- |
@@ -226,8 +226,9 @@ draft: false
 | [ServerHost Boxing Day 4 GB Linux KVM](https://serverhost.com/blackfriday/2026/ad.html) | 多机房，普通国际，具体可选地区待核 | 2C/4G/60G NVMe；1Gbps 共享不限量；具体机房与IPv4待核 | US$26.99/年 | 官网Boxing Day专场标每档限量100（并非实时剩余库存），截至美东12-26结束或售完，订单链接自带优惠码；当前可用库存及机房未验证；72小时退款有条款例外；活动页未明确续费同价；实际结算待核；12-29 00:09 官网原活动页换为2027元旦专场，同规格US$26.99/年、订单链接码 BOX4GBLX；标美东2027-01-01 23:59止（北京时间01-02 12:59），每档限100，非实时库存；未核实购买地区、可购余量、结算与续费同价 |
 | [NaranjaTech Christmas #1 Xeon](https://lowendtalk.com/discussion/225515/naranjatech-christmas-2026-flash-sales-thread) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/50G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-XEON29，12-24至12-31，计划限4台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
 | [NaranjaTech Christmas #4 EPYC](https://lowendspirit.com/discussion/11879/naranjatech-christmas-2026-flash-sales) | 荷兰阿姆斯特丹，普通国际 | 2C/4G/75G NVMe RAID10；1Gbps / 10TB；1 IPv4 | €29/年（未含适用VAT，需码） | 商家公开码 CH26-EPYC29，12-24至12-31，计划限16台，库存不在结算自动验证；不退款（法定权利除外），未确认当前库存；商家公开标循环价，促销有效期间；实际结算待核 |
-| [GreenCloud BudgetKVMAZ-3](https://greencloudvps.com/billing/store/budget-kvm-sale) | 凤凰城，普通国际 | 4C/8G/60G SSD RAID-10；10Gbps / 8TB；1 IPv4、IPv6 /64 | US$45/年 | 12-31 00:09轮次官网1台、12:09复核仍1台，13:09售罄，17:09重新确认官网10台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。 |
+| [GreenCloud BudgetKVMAZ-3](https://greencloudvps.com/billing/store/budget-kvm-sale) | 凤凰城，普通国际 | 4C/8G/60G SSD RAID-10；10Gbps / 8TB；1 IPv4、IPv6 /64 | US$45/年 | 12-31 00:09轮次官网1台、12:09复核仍1台，13:09售罄，17:09重新确认官网10台；01-01 12:09 官网两次确认再次0台；E5v4、1次备份/快照，不退款。高于2C4G低价目标，仅作更大内存的对比；无已核实适用新客码。 |
 | [GreenCloud BudgetKVMAZ-2](https://greencloudvps.com/billing/store/budget-kvm-sale) | 凤凰城，普通国际 | 2C/4G/35G SSD RAID-10；10Gbps / 4TB；1 IPv4、IPv6 /64 | US$25/年 | 12-31 12:09两次核实官网3台、13:09再确认0台，17:09重新确认官网1台、18:09再售罄；E5v4、1次备份/快照，不退款；磁盘略小于40GB参考，无已核实适用新客码，续费锁价未确认。 |
+| [ElypseCloud Starter](https://manager.elypsecloud.com/store/vps-linux) | 法国巴黎 Equinix PA6，普通国际 | 2C/4G DDR4 ECC/50G SSD；1Gbps共享 / 不限量（公平使用）；1 IPv4、可选1 IPv6 | €3.59/月或€33.59/年（需码） | 01-01 12:09 官网两次确认17台；原价€5.99/月、€55.99/年，商家公告 LDNY2027 循环6折至01-06（具体时刻未公布），新老用户均可，实际结算未验证；同价续费为商家声明，长期锁价未确认；无免费备份，退款以消费者法定权利和服务条款为准。 |
 
 建站类首次基线：GreenCloud 官方 [Holiday Sale 2026](https://greencloudvps.com/billing/store/holiday-sale-2026) 暂无公开商品，不能据此判断开售时间。
 
@@ -253,6 +254,7 @@ draft: false
 | 12-31 17:09 | GreenCloud 凤凰城4GB与8GB再次补货 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 两次核实 BudgetKVMAZ-2 1台、BudgetKVMAZ-3 10台，仍为US$25/年、US$45/年；跟踪站16:31记录新批次。普通国际线路、不可退款，续费锁价和额外优惠未确认。 |
 | 12-31 18:09 | GreenCloud 凤凰城4GB再次售罄 | [官网](https://greencloudvps.com/billing/store/budget-kvm-sale) BudgetKVMAZ-2 再次0台，US$25/年；BudgetKVMAZ-3 仍有9台，US$45/年。跟踪站显示4GB本批约39分钟，仅作历史参考。 |
 | 01-01 00:09 | ServerHost 跨年夜 Ryzen/i9 4GB 闪购线索 | [商家跨年公告](https://lowendtalk.com/discussion/223853/serverhost-black-friday-7-yr-linux-vps-19-99-yr-ryzen-i9-1000-in-prizes/p46)新报2C/4G/100GB NVMe、1Gbps共享不限量、US$39.99/年，码 NYE4GBRYZ（每档计划100台，并非实时余量），相比[官方元旦专场](https://serverhost.com/blackfriday/2026/ad.html)同配置US$41.99/年低US$2；原2C/4G/60GB Xeon US$26.99/年仍在公开页面。独立IPv4、部署地、实际可用库存、闪购截止及续费同价未核，直接访问订购目录返回403；按[退款条款](https://serverhost.com/terms.php)须满足72小时有条件规则，不保证活动单可退。此款高于低价年付参考，仅留高性能比较线索，不计入结构化确认记录。 |
+| 01-01 12:09 | GreenCloud 凤凰城8GB再次售罄；ElypseCloud Starter 元旦活动 | [GreenCloud官网](https://greencloudvps.com/billing/store/budget-kvm-sale) 两次确认 BudgetKVMAZ-3 为0台，US$45/年不变，4GB预算档仍0台。[ElypseCloud官网](https://manager.elypsecloud.com/store/vps-linux) 两次显示Starter 17台；[商家元旦公告](https://lowendtalk.com/discussion/225746/happy-new-year-2027-official-deals-megathread/p13) 确认新老用户均适用 LDNY2027，€5.99/月或€55.99/年降至€3.59/月或€33.59/年，循环优惠至01-06，法兰西巴黎普通国际KVM，2C/4G/50GB SSD、1Gbps共享不限量（公平使用）、独立IPv4及可选1 IPv6，无免费备份；[服务条款](https://elypsecloud.com/cp-vps) 规定用户自行备份及有条件撤回权；实际折扣结算未验证，长期锁价不保证。 |
 
 ## 如何阅读和维护本档案
 
