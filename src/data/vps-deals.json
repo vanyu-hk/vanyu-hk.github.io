@@ -1095,5 +1095,26 @@
     "currency": "CNY",
     "billingMonths": 1,
     "lastChecked": "2027-01-02"
+  },
+  {
+    "id": "cstonecloud-cuii-9929-a",
+    "name": "CstoneCloud 美国 CUII-9929-A",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "9929"
+    ],
+    "evidence": "厂商标称回程，独立实测待核",
+    "route": "官网标五网9929回程；去程具体路由与晚高峰未核",
+    "configuration": "1C/1G/20GB SSD；100Mbps / 1TB；默认1个IP",
+    "currency": "CNY",
+    "price": 35,
+    "billingMonths": 1,
+    "priceLabel": "¥35/月起（挂牌）",
+    "renewal": "第三方转述循环优惠，官网适用性及实际续费未核",
+    "lastChecked": "2027-01-02",
+    "observedStock": "缺货",
+    "notes": "01-02 22:09两次官网确认售罄，第三方称 Christmas-mon 月付8折理论¥28、Christmas-year 年付6折至01-31；实际账期、优惠码、续费未验证。非住宅双ISP。官方退款24小时内、每日一次，原路退扣10%（USDT另加1U），余额不可提现，续费不退。",
+    "source": "https://www.cstonecloud.com/store/cuii9929"
   }
 ]
