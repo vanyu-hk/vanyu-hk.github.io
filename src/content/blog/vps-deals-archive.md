@@ -9,7 +9,7 @@ category: "network"
 draft: false
 ---
 
-> 最近整理：2027-01-02 12:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
+> 最近整理：2027-01-02 14:09（北京时间）。本文是历史档案，不是实时库存承诺。所有链接均为公开来源，购买入口不含返利参数。价格为原币种、原账期；未确认续费条款时不承诺续费同价。
 
 > **交互版：** [VPS 价格与线路档案（筛选、最多三款对比）](/tools/vps-deals/) · [费用与流量计算器](/tools/vps-calculator/) · [官方测速入口](/tools/looking-glass/)
 
@@ -53,7 +53,7 @@ draft: false
 | [VPS.Taxi LA Premium LA 1G](https://my.vps.taxi/order/main/packages/vps/?group_id=4) | US$5/月（未含适用税费） | 1C/1G/15G SSD；500Mbps / 1TB双向；1 IPv4、IPv6 /64 | 联通去回程9929、移动去回程CMIN2；电信去程163、回程9929；晚高峰未核（商家公布，独立验证待核） | 12-31 00:08轮次官网显示1台，00:09复查售罄；未确认新客码或折扣，月流量耗尽限1Mbps。官方7天首单退款有条件（≤50GB且不超过配额20%、平均CPU≤20%等）；路由可变化，晚高峰未核。 [退款条款](https://vps.taxi/legal/refund/)；01-01 19:09 官网两次确认补货11台，US$5/月；官网年付说明为月付10倍（理论US$50/年，实际结算待核），未核实额外优惠或续费锁价；七天首单退款有条件；01-01 21:09 官网两次确认再次售罄。 |
 | [ZGO Los Angeles AMD Optimised VPS Starter](https://clients.zgovps.com/index.php?/cart/los-angeles-amd-optimised-vps/) | US$20/季、$38/半年、$72/年（无月付） | 1C/1G/10GB NVMe；200Mbps / 500GB；1 IPv4 | 厂商标GIA、9929、CMIN2，去回程未分别确认 | 01-01 18:09 官网两次由缺货转可购；库存数量、优惠、续费锁价、实际结算和晚高峰未核；较高价比较款，Fair Use；01-01 19:09 官网再次售罄，原价不变；Standard 同批仍可购。 |
 | [ZGO Los Angeles AMD Optimised VPS Standard](https://clients.zgovps.com/index.php?/cart/los-angeles-amd-optimised-vps/) | US$38/季、$72/半年、$132/年（无月付） | 2C/2G/20GB NVMe；200Mbps / 1TB；1 IPv4 | 厂商标GIA、9929、CMIN2，去回程未分别确认 | 01-01 18:09 官网两次由缺货转可购；库存数量、优惠、续费锁价、实际结算和晚高峰未核；较高价比较款，Fair Use；01-01 22:09 官网两次确认再次售罄。 |
-| [光锥云 美国精品-A 2C2G](https://www.lightcone.hk/cart?fid=3&gid=8) | ¥28.28/月（挂牌） | 2C/2G/60GB SSD；1Gbps峰值 / 500GB双向；广播IP | 官方标电信/联通9929、移动CMIN2，方向及晚高峰待核 | 01-02 07:09轮次官网0台，第三方传 us90 码理论¥25.45/月，但该系列官网未列此码，未核实适用 |
+| [光锥云 美国精品-A 2C2G](https://www.lightcone.hk/cart?fid=3&gid=8) | ¥28.28/月（挂牌） | 2C/2G/60GB SSD；1Gbps峰值 / 500GB双向；广播IP | 官方标电信/联通9929、移动CMIN2，方向及晚高峰待核 | 01-02 07:09轮次官网0台，第三方传 us90 码理论¥25.45/月，但该系列官网未列此码，未核实适用 ；01-02 14:09 官网两次确认恢复1台，挂牌¥28.28/月不变；续费锁价、新客码及退款未核 |
 | [光锥云 美国精品-A 2C4G](https://www.lightcone.hk/cart?fid=3&gid=8) | ¥40.40/月（挂牌） | 2C/4G/70GB SSD；1Gbps峰值 / 1000GB双向；广播IP | 同系列官网标电信/联通9929、移动CMIN2，方向待核 | 01-02 07:09轮次官网2台，第三方传折后¥36.36/月、精品-A官网未列该码；稳定及退款待核 |
 | [光锥云 美国精品-B 2C2G](https://www.lightcone.hk/cart?fid=3&gid=20) | ¥35.35/月（挂牌）；用码理论¥31.82/月 | 2C/2G/60GB NVMe；500Mbps（名称写1G，按规格500Mbps） / 512GB双向；广播IP，IPv6待核 | 官网标电信CN2 GIA、联通9929、移动CMIN2；去回程未标，[12-14 19:55历史同规格测试](https://www.nodeseek.com/post-1129426-1)非当前晚高峰验证 | 01-02 07:09轮次官网两次显示574台，官网列 us90 循环9折，实际结算、续费锁价及截止待核；[公开服务条款](https://www.lightcone.hk/newsview?id=2)正文不可读；仅观察，勿长期预付 |
 
@@ -64,7 +64,7 @@ draft: false
 | [ZoroCloud JP-TRI-Mini](https://my.zorocloud.com/store/jp-tri) | ¥29.90/月 | 1C/1G/10G；50Mbps / 500GB | 标称三网优化回程；[第三方同系列实测](https://mjjit.com/review/1042770/) 联通10099→4837、移动CMI，去程未确认 | 12-23 20:00轮次官网0可用；20:32第三方记录补货，21:06轮次官网1可用，22:00轮次再次官网0可用；码未验证适用；Mini仅退账户余额 |
 | [Akile JPIIJ-Lite](https://akile.io/zh-cn/vps/japan) | ¥24.99/月 | 1C/1G/10G；1Gbps / 1TB | IIJ/SoftBank 上游；不等于联通、移动双向优化 | 12-21 检查曾有货20+，当前库存待确认 |
 | [StoneHD 日本中国优化 Tiny](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) | US$2.50/月（另年付 $22） | 1C/512MB/10G SSD；1Gbps共享 / 500GB出向；独立IPv4+IPv6 | 商家标 IIJ/SoftBank/Lumen；[同型号历史实测](https://www.pickmyvps.com/app/m/stonehd-nrt-co-tiny) 广东回程联通4837、移动CMI；去程与当前晚高峰未核 | 12-27 14:09 官网显示售罄；15:09 官网页面重新显示立即订购，仍 US$2.50/月，季付$6.50、半年$11.90、年付$22；未确认新客码、续费锁价或实际结算；500GB耗尽限速5Mbps；12-27 16:09 官网页面由已可购变为售罄，挂牌 US$2.50/月不变；01-01 01:09 官方目录及对应配置页重新开放订购，原价不变，库存台数未公布，额外折扣及续费锁价未核；01-01 07:09 官网两次确认再售罄，挂牌不变 |
-| [StoneHD 日本中国优化 Mini](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) | US$4.89/月（另年付 $48.90） | 1C/1G/20G SSD；2Gbps共享 / 1TB出向；独立IPv4+IPv6 | 商家标 IIJ/SoftBank/Lumen；[2026-09历史同型号实测](https://mjjit.com/review/945172/) 回程联通4837、移动CMI（31省均值95/99ms）；去程及当前晚高峰未核 | 12-27 13:09 官网页面售罄（US$3.50/月）；14:09 显示立即订购、US$4.89/月或$48.90/年（涨价）；季付$13.90、半年$26.50，未核实新客优惠或循环码、续费锁价和实际结算；流量耗尽限速5Mbps；12-28 21:10 官网再次售罄，US$4.89/月或$48.90/年不变；01-01 01:09 官方目录及对应配置页重新开放订购，原价不变，库存台数未公布，额外折扣及续费锁价未核 |
+| [StoneHD 日本中国优化 Mini](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) | US$4.89/月（另年付 $48.90） | 1C/1G/20G SSD；2Gbps共享 / 1TB出向；独立IPv4+IPv6 | 商家标 IIJ/SoftBank/Lumen；[2026-09历史同型号实测](https://mjjit.com/review/945172/) 回程联通4837、移动CMI（31省均值95/99ms）；去程及当前晚高峰未核 | 12-27 13:09 官网页面售罄（US$3.50/月）；14:09 显示立即订购、US$4.89/月或$48.90/年（涨价）；季付$13.90、半年$26.50，未核实新客优惠或循环码、续费锁价和实际结算；流量耗尽限速5Mbps；12-28 21:10 官网再次售罄，US$4.89/月或$48.90/年不变；01-01 01:09 官方目录及对应配置页重新开放订购，原价不变，库存台数未公布，额外折扣及续费锁价未核 ；01-02 14:09 官网两次确认再次售罄，原价不变 |
 | [Aiarks 日本 JPP Special](https://aiarks.io/shop/server?areaId=11&nodeId=28&planId=97&type=traffic) | US$1.99/月；新客码理论US$1.79/月 | 1C/512MB/5GB；500Mbps / 512GB；1 IPv4 + 1 IPv6 | 官网标普通国际多线；[12-31 同型号晨间回程实测](https://mjjit.com/review/1169870/) 联通4837、移动CMI，浙江55/62ms、0%重传；去程/当前晚高峰未核，[12-28另一次实测](https://mjjit.com/review/1164191/) 联通重传偏高 | 01-01 23:09轮次官网两次显示 Available、月付US$1.99；新商家1月1日正式开业，商家论坛公告新客码 Aiarks-90% 循环9折理论US$1.79/月至01-08 23:59（公告未标时区），实际结算及叠加未核；IP定位有不一致，特价或用码订单不退款，流量超额可能暂停；不建议长期预付。 [商家活动](https://www.nodeseek.com/post-1173296-1) · [退款条款](https://aiarks.io/refund) |
 | [TCSCloud TPE-P Lite](https://billing.tcscloud.net/index.php?rp=/store/taipei-premium) | US$5.83/月 | 1C/1G/10G；1Gbps / 750GB双向 | 官方称大陆基础优化、无SLA；历史回程观察联通4837、移动CMI；去程未证实 | 12-22 曾确认可购；12-23 仍列产品，库存随结算变化 |
 
@@ -229,6 +229,8 @@ draft: false
 | 01-02 03:09 | FlawlessNode 元旦活动及线路实测线索 | [官网公开价目（搜索索引）](https://www.flawlessnode.com/en_US/pricing/) 列 Plus 新年特殊款 1C/2G/15GB NVMe、1Gbps/2TB出向 US$79/年；BFP 2C/4G/20GB NVMe、4Gbps/4TB出向 US$199/年。依[活动整理](https://stock.pickmyvps.com/deals/479-flawlessnode)，限量年付标续费同价，01-07 23:59北京时间或售完；PLUS2027 首期8折（订单US$110–1100，不含特殊款），PLUS12M 符合条件月付首12个月85折，第13个月恢复原价，每码限40次；[商家原帖](https://t.me/FlawlessNode/77)及实时订购页无法直接核验，库存、码适用及结算未确认。[官方线路说明](https://www.flawlessnode.com/docs/purchasing-and-plan-selection/) Plus 标4837回程、纯IPv4；[第三方同系列实测](https://www.nodeseek.com/post-1173974-1) 晚高峰波动、单线程约50Mbps，不能以闲时带宽推定晚高峰稳定性。高额预付且不符合低价优先，仅保留线索，不作为确认可购。 |
 | 01-02 03:09 | VMISS US.LA.9929.Basic 元旦回程参考 | [01-01 14:44同型号 TQ 样本](https://mjjit.com/review/1173256/) 浙江联通10099→9929、152ms，移动CMIN2、161ms，均0%重传；其它联通省份仍有4837样本，不能推定全网9929；联通/移动单线程回程均值282/244Mbps，仅该时段样本，去程和晚高峰未核。非 TRI Basic 的实测；官网相关目录访问受限，实时库存与优惠未证实，不计入现货。 |
 | 01-02 07:09 | 光锥云美国精品-A/B 与 CUVIP 官网复核 | [精品-A](https://www.lightcone.hk/cart?fid=3&gid=8) 2C2G 0台、2C4G 2台；挂牌¥28.28/¥40.40，us90 未在A系列公开列出。[精品-B](https://www.lightcone.hk/cart?fid=3&gid=20) 2C2G 两次显示574台，¥35.35/月、us90 循环9折理论¥31.82/月，500Mbps/512GB双向，官网标CN2 GIA/9929/CMIN2、去回程未标，未核实结算和当前晚高峰。[CUVIP](https://www.lightcone.hk/cart?fid=3&gid=26) 2H1G 0台、4H4G 16台，挂牌及 us85% 循环码不变；[服务条款](https://www.lightcone.hk/newsview?id=2)和[退款相关公告](https://www.lightcone.hk/newsview?id=4)公开正文未能读取，退款、售后及长期稳定性待核，暂不作优先推荐。 |
+
+| 01-02 14:09 | 光锥云美国精品-A 2C2G恢复库存；StoneHD日本Mini再售罄 | [光锥云官网](https://www.lightcone.hk/cart?fid=3&gid=8) 两次直查由0台恢复1台，挂牌¥28.28/月，2C/2G/60GB SSD，1Gbps峰值、500GB双向，广播IP；标称联通9929、移动CMIN2，去回程及晚高峰未核；未确认新客券、续费锁价或退款，精品-B公开的us90不能自动套用。 [StoneHD官网](https://stonehd.net/order/main/packages/jp_co_vps/?group_id=4) 两次确认日本Mini再次售罄，US$4.89/月、$48.90/年不变。 |
 
 ## 建站型 VPS（独立统计）
 
