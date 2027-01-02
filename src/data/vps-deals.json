@@ -282,6 +282,29 @@
     "source": "https://ccp.nosla.cloud/order/main/packages/lax-winter26/?group_id=64"
   },
   {
+    "id": "nosla-ny27-lax-small",
+    "name": "NoSLA 洛杉矶27新年-小杯",
+    "region": "US",
+    "purpose": "优化线路",
+    "routeFamilies": [
+      "9929",
+      "CMIN2"
+    ],
+    "evidence": "厂商标称双向（有条件）",
+    "route": "联通9929、移动CMIN2常规双向；电信CN2去程、9929/CMIN2回程；平均入向超过阈值时去程临时降级，晚高峰未核",
+    "configuration": "1C/1G/10GB NVMe；200Mbps共享 / 500GB双向；IPv4+IPv6 /64",
+    "currency": "CNY",
+    "price": 279,
+    "billingMonths": 12,
+    "priceLabel": "¥279/年（须年付）",
+    "renewal": "续费金额、额外券、截止均未核",
+    "lastChecked": "2027-01-02",
+    "observedStock": "曾可购",
+    "notes": "01-02 20:09两次官网显示71台；双向流量耗尽限1Mbps；2分钟内平均入向超过150–200Mbps时去程降级40分钟；24小时内流量低于10GB且IPv4与SSH端口通过检测可按规则原路退款，超流量仅余额，满24小时不退；官网禁止自行测速，违规限10Mbps，不建议自主测速场景。与FLASH27-S不可混同。",
+    "source": "https://ccp.nosla.cloud/order/main/packages/lax-ny27/?group_id=82",
+    "routeSource": "https://ccp.nosla.cloud/"
+  },
+  {
     "id": "cstone-cuii-a",
     "name": "CstoneCloud CUII-9929-A",
     "region": "US",
@@ -992,7 +1015,7 @@
       "CMI"
     ],
     "evidence": "同型号第三方回程实测；官网标国际多线",
-    "route": "2026-12-31 晨间实测联通4837、移动CMI回程，浙江55/62ms、0%重传；另有较差早期样本；去程、当前晚高峰未核",
+    "route": "2026-12-31 晨间实测联通4837、移动CMI回程，浙江55/62ms、0%重传；另有较差早期样本；去程、当前晚高峰未核；01-02晨间浙江联通52ms/0%重传、移动60ms/4%重传",
     "configuration": "1C/512MB/5GB；500Mbps / 512GB；1 IPv4 + 1 IPv6",
     "currency": "USD",
     "price": 1.79,
@@ -1001,7 +1024,7 @@
     "renewal": "商家声明新客循环9折，实际结算及长期锁价未核",
     "lastChecked": "2027-01-01",
     "observedStock": "曾可购",
-    "notes": "01-01 23:09轮次官网两次显示 Available、月付US$1.99；新商家1月1日正式开业，商家论坛公告新客码 Aiarks-90% 循环9折理论US$1.79/月至01-08 23:59（公告未标时区），实际结算及叠加未核；IP定位有不一致，特价或用码订单不退款，流量超额可能暂停；不建议长期预付。",
+    "notes": "01-01 23:09轮次官网两次显示 Available、月付US$1.99；新商家1月1日正式开业，商家论坛公告新客码 Aiarks-90% 循环9折理论US$1.79/月至01-08 23:59（公告未标时区），实际结算及叠加未核；IP定位有不一致，特价或用码订单不退款，流量超额可能暂停；不建议长期预付。 01-02 10:46第三方同型号回程样本 https://mjjit.com/review/1174756/ ：浙江联通4837 52ms/0%重传，移动CMI 60ms/4%重传；两网全国平均80ms，电信16.8%重传；未验证当前库存、去程或晚高峰。",
     "source": "https://aiarks.io/shop/server?areaId=11&nodeId=28&planId=97&type=traffic",
     "routeSource": "https://mjjit.com/review/1169870/"
   },
