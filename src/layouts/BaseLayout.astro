@@ -73,7 +73,7 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
     )}
     <meta name="twitter:card" content="summary_large_image" />
 
-    {privateTool && <meta name="referrer" content="no-referrer" />}
+    <meta name="referrer" content={privateTool ? "no-referrer" : "strict-origin-when-cross-origin"} />
     {!privateTool && <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
@@ -288,6 +288,53 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site || SITE.siteUrl);
           beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
           beacon.setAttribute('data-cf-beacon', JSON.stringify({token: '3b863ee6a7a34375885c3056f6cc3161'}));
           document.body.appendChild(beacon);
+
+          // Public website ID only; no account/API credentials.
+          const websiteId = '3b2680df-b53c-44b8-87c9-7c1fdb616d75';
+          const trackerUrl = 'https://cloud.umami.is/script.js';
+          try {
+            if (localStorage.getItem('umami.disabled')) return;
+          } catch { return; }
+          // Keep only the fields necessary for anonymous pageviews; never pass event data.
+          window.blogUmamiBeforeSend = (type, payload) => {
+            if (type !== 'event' || payload.name || payload.data || payload.id ||
+                navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+                hasSensitiveQuery(location.search)) return false;
+            let referrer = '';
+            if (document.referrer) {
+              try {
+                const source = new URL(document.referrer);
+                if (source.protocol === 'https:' || source.protocol === 'http:') {
+                  referrer = source.origin + (source.origin === location.origin ? source.pathname : '/');
+                }
+              } catch { return false; }
+            }
+            return {
+              website: websiteId,
+              hostname: location.hostname,
+              url: location.pathname,
+              title: document.title,
+              language: payload.language,
+              screen: payload.screen,
+              referrer
+            };
+          };
+          const tracker = document.createElement('script');
+          tracker.src = trackerUrl;
+          tracker.async = true;
+          tracker.referrerPolicy = 'strict-origin';
+          tracker.setAttribute('data-website-id', websiteId);
+          tracker.setAttribute('data-domains', 'vanyu-hk.github.io');
+          tracker.setAttribute('data-exclude-search', 'true');
+          tracker.setAttribute('data-exclude-hash', 'true');
+          tracker.setAttribute('data-do-not-track', 'true');
+          tracker.setAttribute('data-auto-track', 'false');
+          tracker.setAttribute('data-fetch-credentials', 'omit');
+          tracker.setAttribute('data-errors', 'false');
+          tracker.setAttribute('data-performance', 'false');
+          tracker.setAttribute('data-before-send', 'blogUmamiBeforeSend');
+          tracker.onload = () => window.umami?.track();
+          document.body.appendChild(tracker);
         })();
       </script>
     )}

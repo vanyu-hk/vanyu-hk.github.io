@@ -107,23 +107,41 @@ assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/404(?:\.html|\/)?<\/loc>/, 'Sitemap
 
 // Private analytics guard: block sensitive queries/referrers while allowing benign filter parameters.
 const analyticsCode = home.match(/<script[^>]*id="blog-analytics"[^>]*>([\s\S]*?)<\/script>/)[1];
-function beaconLoads({hostname = 'vanyu-hk.github.io', search = '', referrer = '', doNotTrack, globalPrivacyControl} = {}) {
+function beaconLoads({hostname = 'vanyu-hk.github.io', search = '', referrer = '', doNotTrack, globalPrivacyControl, selfExcluded = false} = {}) {
   const appended = [];
+  const window = {};
   runInNewContext(analyticsCode, {
-    URL, URLSearchParams, location: {hostname, search, origin: `https://${hostname}`},
+    URL, URLSearchParams, window, localStorage: {getItem: () => selfExcluded ? '1' : null},
+    location: {hostname, search, pathname: '/posts/', origin: `https://${hostname}`},
     navigator: {doNotTrack, globalPrivacyControl},
-    document: {referrer, createElement(){ return {setAttribute(k,v){this[k]=v;}}; },
+    document: {referrer, title: 'Public article', createElement(){ return {setAttribute(k,v){this[k]=v;}}; },
       body: {appendChild(el){appended.push(el);}}},
   });
-  return appended;
+  return Object.assign(appended, {beforeSend: window.blogUmamiBeforeSend});
 }
 const beacons = beaconLoads();
-assert.equal(beacons.length, 1, 'Public site should load one beacon');
+assert.equal(beacons.length, 2, 'Public site should load Cloudflare and Umami');
 assert.equal(beacons[0].src, 'https://static.cloudflareinsights.com/beacon.min.js');
 assert.match(JSON.parse(beacons[0]['data-cf-beacon']).token, /^[a-f0-9]{32}$/);
+assert.equal(beacons[1]['data-website-id'], '3b2680df-b53c-44b8-87c9-7c1fdb616d75');
+assert.equal(beacons[1].src, 'https://cloud.umami.is/script.js');
+for (const key of ['data-exclude-search','data-exclude-hash','data-do-not-track']) assert.equal(beacons[1][key], 'true');
+assert.equal(beacons[1]['data-auto-track'], 'false');
+assert.equal(beacons[1]['data-fetch-credentials'], 'omit');
+assert.equal(beacons[1]['data-errors'], 'false');
+assert.equal(beacons[1]['data-performance'], 'false');
+assert.equal(beacons[1]['data-domains'], 'vanyu-hk.github.io');
+assert.equal(beaconLoads({selfExcluded:true}).length, 1);
+const external = beaconLoads({search:'?column=network',referrer:'https://example.com/private?secret=synthetic#fragment'});
+const payload = external.beforeSend('event', {url:'/posts/?column=network#fragment',referrer:'https://example.com/private?secret=synthetic',language:'zh-CN',screen:'1920x1080'});
+assert.equal(payload.url, '/posts/');
+assert.equal(payload.referrer, 'https://example.com/');
+assert.equal(external.beforeSend('event', {name:'irrelevant',data:{value:'synthetic'}}), false);
+assert.equal(external.beforeSend('identify', {}), false);
+assert.equal(beaconLoads({referrer:'https://vanyu-hk.github.io/posts/?column=network#fragment'}).beforeSend('event', {}).referrer, 'https://vanyu-hk.github.io/posts/');
 for (const benign of [{search:'?column=network'}, {search:'?tag=VPS&utm_source=share'},
   {referrer:'https://vanyu-hk.github.io/posts/?column=network'}]) {
-  assert.equal(beaconLoads(benign).length, 1, `Benign filter query should remain countable: ${JSON.stringify(benign)}`);
+  assert.equal(beaconLoads(benign).length, 2, `Benign filter query should remain countable: ${JSON.stringify(benign)}`);
 }
 for (const scenario of [{hostname:'localhost'}, {search:'?q=test'}, {search:'?token=abc'},
   {referrer:'https://vanyu-hk.github.io/search/?q=test'}, {referrer:'https://vanyu-hk.github.io/search/'},

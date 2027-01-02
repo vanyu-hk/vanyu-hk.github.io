@@ -29,8 +29,9 @@
   - 未决定公开的草稿（真正私密的内容放在独立私有仓库，不依赖 `draft: true` 留在本仓库）。
 - **示例数据脱敏**：教程、测试脚本和图解中的域名、节点、密钥与配置一律使用虚构示例数据。
 - **统计与第三方脚本最小化**：
-  - 访问统计使用私有 Cloudflare Web Analytics（仅管理员后台查看，不在页面展示公开阅读计数器）；
+  - 访问统计使用私有 Cloudflare Web Analytics 和 Umami Cloud（仅管理员后台查看，不在页面展示公开阅读计数器）；
   - 不在 `/search/`、工具敏感输入页和本地预览环境加载统计脚本，尊重 `Do Not Track` 与 `Global Privacy Control`；
+  - Umami 仅记录一次页面浏览；来源保留外部域名或站内公开路径，不传查询、片段、表单输入及用户识别。保留公开网站标识，不存任何 API 凭据；不公开统计分享链接。测试浏览器可在该站点设置 `localStorage.setItem('umami.disabled', 1)`，不影响 Cloudflare。
   - 不引入第三方社交分享追踪脚本。
 
 ---

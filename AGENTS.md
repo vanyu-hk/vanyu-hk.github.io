@@ -14,7 +14,7 @@
 
 - **文章 Frontmatter**：新文章位于 `src/content/blog/<kebab-case>.md`，同时写 `pubDate` 与带 `+08:00` 的 `publishedAt`；后续修订只更新 `updatedDate`，不改首次发布时间。全站时间按北京时间（`Asia/Shanghai`）处理。
 - **图片与 SVG**：教程图解放 `public/images/guide/` 或 `public/images/network-guide/`；新增或修改 SVG 后须实际渲染检查无截断和连线重叠。
-- **统计隐私**：Cloudflare Web Analytics 仅用于私有后台，不在页面展示公开计数，不在 `/search/`、敏感工具页或本地预览加载。
+- **统计隐私**：Cloudflare Web Analytics 和 Umami Cloud 仅用于私有后台，不在页面展示公开计数，不在 `/search/`、敏感工具页或本地预览加载。
 
 ## 构建验证与版本 Tag 规则
 
